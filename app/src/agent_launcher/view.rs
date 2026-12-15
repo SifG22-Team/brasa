@@ -43,6 +43,8 @@ const TITLE: &str = "New session";
 const CONTENT_MAX_WIDTH: f32 = 860.;
 const PROMPT_FONT_SIZE: f32 = 28.;
 const AGENT_ICON_SIZE: f32 = 30.;
+/// Tallest the prompt grows as it wraps; past it the text scrolls inside.
+const PROMPT_MAX_HEIGHT: f32 = 200.;
 /// Space between the agent icon and the prompt, which the controls below the prompt line up with.
 const PROMPT_INDENT: f32 = AGENT_ICON_SIZE + 16.;
 const DETAIL_FONT_SIZE: f32 = 14.;
@@ -119,9 +121,12 @@ impl AgentLauncherView {
                 // Makes Tab reach this view, to switch agent, instead of typing a tab.
                 propagate_and_no_op_vertical_navigation_keys:
                     PropagateAndNoOpNavigationKeys::Always,
+                soft_wrap: true,
                 ..Default::default()
             };
-            EditorView::single_line(options, ctx)
+            let mut editor = EditorView::single_line(options, ctx);
+            editor.set_autogrow(true);
+            editor
         });
         ctx.subscribe_to_view(&editor, |me, _, event, ctx| match event {
             EditorEvent::Enter => me.start_agent(ctx),
@@ -382,7 +387,15 @@ impl AgentLauncherView {
             .with_spacing(PROMPT_INDENT - AGENT_ICON_SIZE)
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_child(agent_icon)
-            .with_child(Expanded::new(1., input).finish())
+            .with_child(
+                Expanded::new(
+                    1.,
+                    ConstrainedBox::new(input)
+                        .with_max_height(PROMPT_MAX_HEIGHT)
+                        .finish(),
+                )
+                .finish(),
+            )
             .finish()
     }
 

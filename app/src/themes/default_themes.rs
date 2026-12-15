@@ -261,8 +261,8 @@ pub(super) fn adeberry_colors() -> TerminalColors {
 /// Default bundled themes
 pub fn dark_theme() -> BrasaTheme {
     BrasaTheme::new(
-        Fill::Solid(ColorU::from_u32(0x0D0B0AFF)),
-        ColorU::from_u32(0xEFE6E1FF),
+        Fill::Solid(ColorU::from_u32(0x000000FF)),
+        ColorU::from_u32(0xEDEDEDFF),
         Fill::Solid(ColorU::from_u32(0xF97316FF)),
         None,
         Some(Details::Darker),

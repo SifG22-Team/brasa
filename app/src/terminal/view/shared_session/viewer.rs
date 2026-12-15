@@ -3,7 +3,7 @@ use brasaui::{ViewContext, ViewHandle};
 use session_sharing_protocol::common::{Role, WindowSize};
 
 use super::adapter::Participant;
-use crate::menu::{Menu, MenuItem, MenuItemFields};
+use crate::menu::{Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::{PaneHeaderAction, PaneHeaderCustomAction};
 use crate::terminal::view::{TerminalAction, TerminalView};
 use crate::ui_components::icons::Icon;
@@ -63,6 +63,7 @@ impl Viewer {
                 // TODO: this should still dispatch an action that eventually no-ops
                 MenuItemFields::new("View")
                     .with_icon(Icon::Check)
+                    .with_icon_tint(MenuIconTint::Yellow)
                     .with_disabled(is_reconnecting)
                     .into_item(),
                 MenuItemFields::new("Edit")
@@ -83,6 +84,7 @@ impl Viewer {
                 // TODO: this should still dispatch an action that eventually no-ops
                 MenuItemFields::new("Edit")
                     .with_icon(Icon::Check)
+                    .with_icon_tint(MenuIconTint::Yellow)
                     .with_disabled(is_reconnecting)
                     .into_item(),
             ]),

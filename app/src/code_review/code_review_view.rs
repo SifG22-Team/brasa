@@ -112,7 +112,7 @@ use crate::code_review::telemetry_event::{
 };
 use crate::coding_panel_enablement_state::CodingPanelEnablementState;
 use crate::editor::InteractionState;
-use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::PaneId;
 use crate::pane_group::focus_state::{PaneFocusHandle, PaneGroupFocusEvent};
 use crate::pane_group::pane::{BackingView, PaneEvent, view};
@@ -5264,8 +5264,18 @@ impl CodeReviewView {
                 theme,
             )
         } else if let Some(editor_state) = file.editor_state.as_ref() {
+            let is_loaded = editor_state.is_loaded();
             Hoverable::new(editor_state.editor_mouse_state.clone(), |_| {
-                Container::new(ChildView::new(&editor_state.editor).finish())
+                let editor = ChildView::new(&editor_state.editor).finish();
+                let content = if is_loaded {
+                    editor
+                } else {
+                    Flex::column()
+                        .with_child(Self::render_file_loading_row(appearance))
+                        .with_child(editor)
+                        .finish()
+                };
+                Container::new(content)
                     .with_corner_radius(CornerRadius::with_bottom(Radius::Pixels(8.)))
                     .with_background(theme.background())
                     .with_border(
@@ -5294,6 +5304,35 @@ impl CodeReviewView {
                 theme,
             )
         }
+    }
+
+    /// Status row shown in a file's body until its editor has loaded the file.
+    fn render_file_loading_row(appearance: &Appearance) -> Box<dyn Element> {
+        let theme = appearance.theme();
+        let color = theme.sub_text_color(theme.background());
+        let icon_size = appearance.ui_font_size();
+        let icon = ConstrainedBox::new(Icon::Loading.to_brasaui_icon(color).finish())
+            .with_height(icon_size)
+            .with_width(icon_size)
+            .finish();
+        Container::new(
+            Flex::row()
+                .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                .with_child(Container::new(icon).with_margin_right(8.).finish())
+                .with_child(
+                    Text::new(
+                        "Loading file...",
+                        appearance.ui_font_family(),
+                        appearance.ui_font_size(),
+                    )
+                    .with_color(color.into())
+                    .finish(),
+                )
+                .finish(),
+        )
+        .with_vertical_padding(8.)
+        .with_horizontal_padding(16.)
+        .finish()
     }
 
     fn revert_hunk_toast_id(&self, ctx: &mut ViewContext<Self>) -> String {
@@ -6691,6 +6730,7 @@ impl CodeReviewView {
     fn commit_menu_item(disabled: bool) -> MenuItem<CodeReviewAction> {
         MenuItemFields::new("Commit")
             .with_icon(Icon::GitCommit)
+            .with_icon_tint(MenuIconTint::Accent)
             .with_on_select_action(CodeReviewAction::OpenCommitDialog)
             .with_disabled(disabled)
             .into_item()
@@ -6703,12 +6743,14 @@ impl CodeReviewView {
         if has_upstream {
             MenuItemFields::new("Push")
                 .with_icon(Icon::ArrowUp)
+                .with_icon_tint(MenuIconTint::Blue)
                 .with_on_select_action(CodeReviewAction::OpenPushDialog)
                 .with_disabled(disabled)
                 .into_item()
         } else {
             MenuItemFields::new("Publish")
                 .with_icon(Icon::UploadCloud)
+                .with_icon_tint(MenuIconTint::Blue)
                 .with_on_select_action(CodeReviewAction::PublishBranch)
                 .with_disabled(disabled)
                 .into_item()
@@ -6725,6 +6767,7 @@ impl CodeReviewView {
         if let Some(pr_info) = self.pr_info(app) {
             MenuItemFields::new(format!("PR #{}", pr_info.number))
                 .with_icon(Icon::Github)
+                .with_icon_tint(MenuIconTint::Blue)
                 .with_on_select_action(CodeReviewAction::ViewPr(pr_info.url))
                 .with_disabled(is_pr_info_refreshing)
                 .into_item()
@@ -6734,6 +6777,7 @@ impl CodeReviewView {
             let upstream_differs_from_main = diff_state.upstream_differs_from_main(app);
             MenuItemFields::new("Create PR")
                 .with_icon(Icon::Github)
+                .with_icon_tint(MenuIconTint::Accent)
                 .with_on_select_action(CodeReviewAction::OpenCreatePrDialog)
                 .with_disabled(
                     is_pr_info_refreshing
@@ -6808,20 +6852,26 @@ impl CodeReviewView {
             items.push(
                 MenuItemFields::new("Add diff set as context")
                     .with_icon(Icon::Paperclip)
+                    .with_icon_tint(MenuIconTint::Magenta)
                     .with_on_select_action(CodeReviewAction::AddDiffSetAsContext(DiffSetScope::All))
                     .into_item(),
             );
         }
 
-        let (comment_label, comment_icon) = if self.get_existing_diffset_comment(ctx).is_some() {
-            ("Show saved comment", Icon::MessageText)
-        } else {
-            ("Add comment", Icon::MessagePlusSquare)
-        };
+        let (comment_label, comment_icon, comment_tint) =
+            if self.get_existing_diffset_comment(ctx).is_some() {
+                (
+                    "Show saved comment",
+                    Icon::MessageText,
+                    MenuIconTint::Yellow,
+                )
+            } else {
+                ("Add comment", Icon::MessagePlusSquare, MenuIconTint::Accent)
+            };
 
         items.push(
             MenuItemFields::new(comment_label)
-                .with_icon(comment_icon)
+                .with_tinted_icon(comment_icon, comment_tint)
                 .with_on_select_action(CodeReviewAction::OpenCommentComposerFromHeader)
                 .into_item(),
         );
@@ -6843,22 +6893,27 @@ impl CodeReviewView {
             items.push(
                 MenuItemFields::new("Add diff set as context")
                     .with_icon(Icon::Paperclip)
+                    .with_icon_tint(MenuIconTint::Magenta)
                     .with_on_select_action(CodeReviewAction::AddDiffSetAsContext(DiffSetScope::All))
                     .into_item(),
             );
         }
 
         if FeatureFlag::FileAndDiffSetComments.is_enabled() && has_changes {
-            let (comment_label, comment_icon) = if self.get_existing_diffset_comment(ctx).is_some()
-            {
-                ("Show saved comment", Icon::MessageText)
-            } else {
-                ("Add comment", Icon::MessagePlusSquare)
-            };
+            let (comment_label, comment_icon, comment_tint) =
+                if self.get_existing_diffset_comment(ctx).is_some() {
+                    (
+                        "Show saved comment",
+                        Icon::MessageText,
+                        MenuIconTint::Yellow,
+                    )
+                } else {
+                    ("Add comment", Icon::MessagePlusSquare, MenuIconTint::Accent)
+                };
 
             items.push(
                 MenuItemFields::new(comment_label)
-                    .with_icon(comment_icon)
+                    .with_tinted_icon(comment_icon, comment_tint)
                     .with_on_select_action(CodeReviewAction::OpenCommentComposerFromHeader)
                     .into_item(),
             );
@@ -6868,6 +6923,7 @@ impl CodeReviewView {
             items.push(
                 MenuItemFields::new("Discard all")
                     .with_icon(Icon::ReverseLeft)
+                    .with_icon_tint(MenuIconTint::Red)
                     .with_on_select_action(CodeReviewAction::ShowDiscardConfirmDialog(None))
                     .into_item(),
             );

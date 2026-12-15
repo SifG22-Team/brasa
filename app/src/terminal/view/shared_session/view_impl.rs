@@ -38,7 +38,7 @@ use crate::auth::UserUid;
 use crate::context_chips::ContextChipKind;
 use crate::drive::sharing::ShareableObject;
 use crate::editor::{InteractionState, ReplicaId};
-use crate::menu::{Event as MenuEvent, MenuItem, MenuItemFields};
+use crate::menu::{Event as MenuEvent, MenuIconTint, MenuItem, MenuItemFields};
 use crate::server::telemetry::SharingDialogSource;
 use crate::settings::InputModeSettings;
 use crate::terminal::TerminalModel;
@@ -67,6 +67,7 @@ use crate::terminal::view::{
     RichContentInsertionPosition, SharedSessionBanners, SizeUpdateBuilder, TerminalAction,
     TerminalView,
 };
+use crate::ui_components::icons::Icon;
 use crate::view_components::{DismissibleToast, ToastFlavor};
 use crate::{TelemetryEvent, send_telemetry_from_ctx};
 
@@ -1958,6 +1959,7 @@ impl TerminalView {
         if !model.shared_session_status().is_sharer_or_viewer() {
             items.push(
                 MenuItemFields::new("Share session...")
+                    .with_tinted_icon(Icon::Share, MenuIconTint::Blue)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::OpenShareSessionModal,
                     ))
@@ -1967,6 +1969,7 @@ impl TerminalView {
         } else if model.shared_session_status().is_active_sharer() {
             items.push(
                 MenuItemFields::new("Stop sharing")
+                    .with_tinted_icon(Icon::Stop, MenuIconTint::Red)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::StopSharing,
                     ))
@@ -1977,6 +1980,7 @@ impl TerminalView {
         if model.shared_session_status().is_sharer_or_viewer() {
             items.push(
                 MenuItemFields::new("Copy session sharing link")
+                    .with_tinted_icon(Icon::Link, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::CopySharedSessionLink {
                         source: SharedSessionActionSource::RightClickMenu,
                     })

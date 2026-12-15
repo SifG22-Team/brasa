@@ -9,6 +9,8 @@ use super::{
     TerminalView, Tip, TipHint, Vector2F, ViewContext, fork_label_for_query,
     mark_feature_used_and_write_to_user_defaults,
 };
+use crate::menu::MenuIconTint;
+use crate::ui_components::icons::Icon;
 
 impl TerminalView {
     pub(super) fn ai_block_copying_menu_items(
@@ -21,16 +23,19 @@ impl TerminalView {
     ) -> Vec<MenuItem<TerminalAction>> {
         let mut items = vec![
             MenuItemFields::new("Copy")
+                .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::CopyAIBlock { ai_block_view_id },
                 ))
                 .into_item(),
             MenuItemFields::new("Copy prompt")
+                .with_tinted_icon(Icon::Prompt, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::CopyAIBlockQuery { ai_block_view_id },
                 ))
                 .into_item(),
             MenuItemFields::new("Copy output as Markdown")
+                .with_tinted_icon(Icon::TextBlock, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::CopyAIBlockOutput { ai_block_view_id },
                 ))
@@ -42,6 +47,7 @@ impl TerminalView {
                 RichContentLink::Url(url) => {
                     items.push(
                         MenuItemFields::new("Copy URL")
+                            .with_tinted_icon(Icon::Link, MenuIconTint::Cyan)
                             .with_on_select_action(TerminalAction::ContextMenu(
                                 ContextMenuAction::CopyUrl { url_content: url },
                             ))
@@ -52,6 +58,7 @@ impl TerminalView {
                 RichContentLink::FilePath { absolute_path, .. } => {
                     items.push(
                         MenuItemFields::new("Copy path")
+                            .with_tinted_icon(Icon::Folder, MenuIconTint::Cyan)
                             .with_on_select_action(TerminalAction::ContextMenu(
                                 ContextMenuAction::CopyUrl {
                                     url_content: absolute_path.to_string_lossy().into_owned(),
@@ -78,6 +85,7 @@ impl TerminalView {
         if num_requested_commands > 0 {
             items.push(
                 MenuItemFields::new(String::from("Copy command"))
+                    .with_tinted_icon(Icon::Terminal, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopyAgentCommand { ai_block_view_id },
                     ))
@@ -112,6 +120,7 @@ impl TerminalView {
         if has_git_branch {
             items.push(
                 MenuItemFields::new(String::from("Copy git branch"))
+                    .with_tinted_icon(Icon::GitBranch, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopyAgentGitBranch { ai_block_view_id },
                     ))
@@ -133,6 +142,7 @@ impl TerminalView {
         if has_query_timestamp {
             items.push(
                 MenuItemFields::new("Copy timestamp")
+                    .with_tinted_icon(Icon::Clock, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopyAIBlockTimestamp { ai_block_view_id },
                     ))
@@ -142,6 +152,7 @@ impl TerminalView {
         items.push(MenuItem::Separator);
         items.push(
             MenuItemFields::new("Save as prompt")
+                .with_tinted_icon(Icon::Save, MenuIconTint::Accent)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::SavePromptAsAgentModeWorkflow { ai_block_view_id },
                 ))
@@ -154,6 +165,7 @@ impl TerminalView {
             if history_model.can_conversation_be_shared(&ai_conversation_id) {
                 items.push(
                     MenuItemFields::new("Copy share link")
+                        .with_tinted_icon(Icon::Link, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::CopyConversationShareLink {
                                 conversation_id: ai_conversation_id,
@@ -163,6 +175,7 @@ impl TerminalView {
                 );
                 items.push(
                     MenuItemFields::new("Share conversation")
+                        .with_tinted_icon(Icon::Share, MenuIconTint::Blue)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::OpenConversationShareDialog {
                                 conversation_id: ai_conversation_id,
@@ -175,6 +188,7 @@ impl TerminalView {
 
         items.push(
             MenuItemFields::new("Copy conversation text")
+                .with_tinted_icon(Icon::MessageText, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::CopyAIBlockConversation { ai_block_view_id },
                 ))
@@ -338,6 +352,7 @@ impl TerminalView {
         {
             items.push(
                 MenuItemFields::new("Copy share link")
+                    .with_tinted_icon(Icon::Link, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopyConversationShareLink { conversation_id },
                     ))
@@ -347,6 +362,7 @@ impl TerminalView {
 
         items.push(
             MenuItemFields::new("Copy conversation text")
+                .with_tinted_icon(Icon::MessageText, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::CopyConversationText { conversation_id },
                 ))
@@ -355,6 +371,7 @@ impl TerminalView {
 
         items.push(
             MenuItemFields::new("Fork")
+                .with_tinted_icon(Icon::ArrowSplit, MenuIconTint::Magenta)
                 .with_on_select_action(TerminalAction::ContextMenu(
                     ContextMenuAction::ForkAIConversation { conversation_id },
                 ))
@@ -372,6 +389,7 @@ impl TerminalView {
                 for (button_text, action) in debugging_items {
                     items.push(
                         MenuItemFields::new(button_text)
+                            .with_tinted_icon(Icon::Bug, MenuIconTint::Yellow)
                             .with_on_select_action(TerminalAction::ContextMenu(action))
                             .into_item(),
                     );
@@ -437,6 +455,7 @@ impl TerminalView {
             );
             menu_items.push(
                 MenuItemFields::new(fork_label)
+                    .with_tinted_icon(Icon::ArrowSplit, MenuIconTint::Magenta)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::ForkAIConversationFromBlock {
                             ai_block_view_id,
@@ -450,6 +469,7 @@ impl TerminalView {
             if ChannelState::channel().is_dogfood() {
                 menu_items.push(
                     MenuItemFields::new("Fork from here")
+                        .with_tinted_icon(Icon::ArrowSplit, MenuIconTint::Magenta)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::ForkAIConversationFromExactExchange {
                                 ai_block_view_id,
@@ -466,6 +486,7 @@ impl TerminalView {
         if FeatureFlag::RevertToCheckpoints.is_enabled() && !is_restored {
             menu_items.push(
                 MenuItemFields::new("Rewind to before here")
+                    .with_tinted_icon(Icon::ClockRewind, MenuIconTint::Magenta)
                     .with_on_select_action(TerminalAction::RewindAIConversation {
                         ai_block_view_id,
                         exchange_id: ai_exchange_id,
@@ -485,6 +506,7 @@ impl TerminalView {
             for (button_text, action) in debugging_items {
                 menu_items.push(
                     MenuItemFields::new(button_text)
+                        .with_tinted_icon(Icon::Bug, MenuIconTint::Yellow)
                         .with_on_select_action(TerminalAction::ContextMenu(action))
                         .into_item(),
                 );

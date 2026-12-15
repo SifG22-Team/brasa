@@ -59,7 +59,7 @@ use crate::ai::mcp::TemplatableMCPServerManager;
 use crate::cmd_or_ctrl_shift;
 use crate::code::editor::view::{CodeEditorEvent, CodeEditorRenderOptions, CodeEditorView};
 use crate::editor::InteractionState;
-use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields, MenuVariant};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItem, MenuItemFields, MenuVariant};
 use crate::settings::InputModeSettings;
 use crate::terminal::TerminalModel;
 use crate::terminal::block_list_viewport::InputMode;
@@ -749,10 +749,12 @@ impl RequestedCommandView {
                 REQUESTED_COMMAND_ACCEPT_LABEL,
                 accept_keystroke.as_str(),
             )
+            .with_tinted_icon(Icon::Check, MenuIconTint::Green)
             .with_on_select_action(RequestedCommandViewAction::Accept)
             .into_item();
 
             let auto_item = MenuItemFields::new_with_label("Auto-approve", auto_keystroke.as_str())
+                .with_tinted_icon(Icon::FastForward, MenuIconTint::Magenta)
                 .with_on_select_action(RequestedCommandViewAction::AcceptAndAutoExecute)
                 .into_item();
 
@@ -2144,6 +2146,7 @@ impl TypedActionView for RequestedCommandView {
                     .is_some_and(|t| !t.is_empty());
 
                 let copy_item: MenuItem<RequestedCommandViewAction> = MenuItemFields::new("Copy")
+                    .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                     .with_on_select_action(RequestedCommandViewAction::CopyMcpSelection)
                     .with_disabled(!has_selection)
                     .into_item();
@@ -2151,6 +2154,7 @@ impl TypedActionView for RequestedCommandView {
                 let json_for_menu = json_text.clone();
                 let copy_json_item: MenuItem<RequestedCommandViewAction> =
                     MenuItemFields::new("Copy JSON")
+                        .with_tinted_icon(Icon::Code1, MenuIconTint::Cyan)
                         .with_on_select_action(RequestedCommandViewAction::CopyJsonToClipboard {
                             text: json_for_menu,
                         })

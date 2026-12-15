@@ -339,7 +339,7 @@ use crate::env_vars::env_var_collection_block::{
 };
 use crate::env_vars::{CloudEnvVarCollection, EnvVar, EnvVarExt};
 use crate::features::FeatureFlag;
-use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::{
     CodeReviewPanelArg, PaneConfiguration, PaneEvent, PaneGroupAction, PaneHeaderAction,
@@ -17615,6 +17615,7 @@ impl TerminalView {
                             .map(|url_content| {
                                 vec![
                                     MenuItemFields::new("Copy URL")
+                                        .with_tinted_icon(icons::Icon::Link, MenuIconTint::Cyan)
                                         .with_on_select_action(TerminalAction::ContextMenu(
                                             ContextMenuAction::CopyUrl { url_content },
                                         ))
@@ -17634,6 +17635,7 @@ impl TerminalView {
                         path.map(|path| {
                             let mut items = vec![
                                 MenuItemFields::new("Copy path")
+                                    .with_tinted_icon(icons::Icon::Copy, MenuIconTint::Cyan)
                                     .with_on_select_action(TerminalAction::ContextMenu(
                                         ContextMenuAction::CopyUrl {
                                             url_content: path.to_string_lossy().into(),
@@ -17641,6 +17643,7 @@ impl TerminalView {
                                     ))
                                     .into_item(),
                                 MenuItemFields::new(show_in_file_explorer_menu_item_label)
+                                    .with_tinted_icon(icons::Icon::Folder, MenuIconTint::Blue)
                                     .with_on_select_action(TerminalAction::ShowInFileExplorer(
                                         path.clone(),
                                     ))
@@ -17650,6 +17653,7 @@ impl TerminalView {
                             if renders_in_brasa_notebook_viewer(&path) {
                                 items.push(
                                     MenuItemFields::new("Open in Brasa")
+                                        .with_tinted_icon(icons::Icon::Code1, MenuIconTint::Accent)
                                         .with_on_select_action(TerminalAction::OpenFileInBrasa(
                                             path,
                                         ))
@@ -17659,6 +17663,10 @@ impl TerminalView {
                                 // have an open-in-editor option.
                                 items.push(
                                     MenuItemFields::new("Open in editor")
+                                        .with_tinted_icon(
+                                            icons::Icon::LinkExternal,
+                                            MenuIconTint::Blue,
+                                        )
                                         .with_on_select_action(TerminalAction::OpenGridLink(
                                             highlighted_link.clone(),
                                         ))
@@ -17676,11 +17684,13 @@ impl TerminalView {
                         // `OpenGridLink`.
                         vec![
                             MenuItemFields::new("Open link")
+                                .with_tinted_icon(icons::Icon::LinkExternal, MenuIconTint::Blue)
                                 .with_on_select_action(TerminalAction::OpenGridLink(
                                     highlighted_link.clone(),
                                 ))
                                 .into_item(),
                             MenuItemFields::new("Copy link")
+                                .with_tinted_icon(icons::Icon::Link, MenuIconTint::Cyan)
                                 .with_on_select_action(TerminalAction::ContextMenu(
                                     ContextMenuAction::CopyUrl {
                                         url_content: uri.clone(),
@@ -17706,6 +17716,7 @@ impl TerminalView {
             ) => {
                 let mut fields = vec![
                     MenuItemFields::new("Copy")
+                        .with_tinted_icon(icons::Icon::Copy, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::CopySelectedText,
                         ))
@@ -17715,6 +17726,7 @@ impl TerminalView {
                         ))
                         .into_item(),
                     MenuItemFields::new("Insert into input")
+                        .with_tinted_icon(icons::Icon::TerminalInput, MenuIconTint::Green)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::InsertSelectedText,
                         ))
@@ -17728,6 +17740,7 @@ impl TerminalView {
                         } else {
                             ASK_AI_ASSISTANT_TEXT
                         })
+                        .with_tinted_icon(icons::Icon::Paperclip, MenuIconTint::Magenta)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::AskAI(if FeatureFlag::AgentMode.is_enabled() {
                                 AskAISource::SelectedTerminalText
@@ -17821,6 +17834,7 @@ impl TerminalView {
 
                 let mut items = vec![
                     MenuItemFields::new(copy_str)
+                        .with_tinted_icon(icons::Icon::Copy, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::CopyBlocks,
                         ))
@@ -17831,6 +17845,7 @@ impl TerminalView {
                         .with_disabled(is_copy_both_disabled)
                         .into_item(),
                     MenuItemFields::new(copy_commands_str)
+                        .with_tinted_icon(icons::Icon::Terminal, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::CopyBlockCommands,
                         ))
@@ -17844,6 +17859,7 @@ impl TerminalView {
 
                 if is_single_selection {
                     let mut copy_output_menu_item = MenuItemFields::new("Copy output")
+                        .with_tinted_icon(icons::Icon::TextBlock, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::CopyBlockOutputs,
                         ))
@@ -17855,6 +17871,7 @@ impl TerminalView {
                         items.insert(
                             1,
                             MenuItemFields::new("Copy filtered output")
+                                .with_tinted_icon(icons::Icon::FilterFunnel, MenuIconTint::Cyan)
                                 .with_on_select_action(TerminalAction::ContextMenu(
                                     ContextMenuAction::CopyBlockFilteredOutputs,
                                 ))
@@ -17887,6 +17904,7 @@ impl TerminalView {
                     items.push(MenuItem::Separator);
                     items.push(
                         MenuItemFields::new(claude_label)
+                            .with_tinted_icon(icons::Icon::ClaudeLogo, MenuIconTint::Accent)
                             .with_on_select_action(TerminalAction::ContextMenu(
                                 ContextMenuAction::FixWithClaude,
                             ))
@@ -17899,6 +17917,7 @@ impl TerminalView {
                     };
                     items.push(
                         MenuItemFields::new(local_ai_label)
+                            .with_tinted_icon(icons::Icon::Lightbulb, MenuIconTint::Magenta)
                             .with_on_select_action(TerminalAction::ContextMenu(
                                 ContextMenuAction::ExplainWithLocalAi,
                             ))
@@ -17915,6 +17934,7 @@ impl TerminalView {
                 items.push(MenuItem::Separator);
                 items.push(
                     MenuItemFields::new(share_block_label)
+                        .with_tinted_icon(icons::Icon::Share, MenuIconTint::Blue)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::OpenShareBlockModal {
                                 block_index: tail_block_index,
@@ -17951,6 +17971,7 @@ impl TerminalView {
                     items.push(MenuItem::Separator);
                     items.push(
                         MenuItemFields::new("Save as workflow")
+                            .with_tinted_icon(icons::Icon::Workflow, MenuIconTint::Accent)
                             .with_on_select_action(TerminalAction::ContextMenu(
                                 ContextMenuAction::OpenWorkflowModal,
                             ))
@@ -17969,6 +17990,7 @@ impl TerminalView {
                             items.extend([
                                 MenuItem::Separator,
                                 MenuItemFields::new(*ATTACH_AS_AGENT_MODE_CONTEXT_TEXT)
+                                    .with_tinted_icon(icons::Icon::Paperclip, MenuIconTint::Magenta)
                                     .with_on_select_action(TerminalAction::ContextMenu(
                                         ContextMenuAction::AskAI(AskAISource::SelectedBlocks),
                                     ))
@@ -17983,6 +18005,7 @@ impl TerminalView {
                         items.extend([
                             MenuItem::Separator,
                             MenuItemFields::new("Ask Brasa AI")
+                                .with_tinted_icon(icons::Icon::AiAssistant, MenuIconTint::Magenta)
                                 .with_on_select_action(TerminalAction::ContextMenu(
                                     ContextMenuAction::AskAI(AskAISource::SelectedBlockOrText),
                                 ))
@@ -17999,6 +18022,7 @@ impl TerminalView {
                 items.append(&mut vec![
                     MenuItem::Separator,
                     MenuItemFields::new(find_str)
+                        .with_tinted_icon(icons::Icon::Find, MenuIconTint::Blue)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::FindWithinBlock,
                         ))
@@ -18010,6 +18034,7 @@ impl TerminalView {
                 ]);
                 items.append(&mut vec![
                     MenuItemFields::new("Toggle block filter")
+                        .with_tinted_icon(icons::Icon::FilterFunnel, MenuIconTint::Yellow)
                         .with_on_select_action(
                             TerminalAction::ToggleBlockFilterOnSelectedOrLastBlock(
                                 ToggleBlockFilterSource::ContextMenu,
@@ -18023,6 +18048,7 @@ impl TerminalView {
                 ]);
                 items.append(&mut vec![
                     MenuItemFields::new("Toggle bookmark")
+                        .with_tinted_icon(icons::Icon::Pin, MenuIconTint::Yellow)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::ToggleBookmark,
                         ))
@@ -18036,6 +18062,7 @@ impl TerminalView {
                 items.append(&mut vec![
                     MenuItem::Separator,
                     MenuItemFields::new(scroll_to_top_str)
+                        .with_tinted_icon(icons::Icon::ArrowUp, MenuIconTint::Blue)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::ScrollToTopOfBlock,
                         ))
@@ -18047,6 +18074,7 @@ impl TerminalView {
                 ]);
                 items.append(&mut vec![
                     MenuItemFields::new(scroll_to_bottom_str)
+                        .with_tinted_icon(icons::Icon::ArrowDown, MenuIconTint::Blue)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::ScrollToBottomOfBlock,
                         ))
@@ -18091,6 +18119,7 @@ impl TerminalView {
                             for (button_text, action) in debugging_items {
                                 items.push(
                                     MenuItemFields::new(button_text)
+                                        .with_tinted_icon(icons::Icon::Bug, MenuIconTint::Yellow)
                                         .with_on_select_action(TerminalAction::ContextMenu(action))
                                         .into_item(),
                                 );
@@ -18158,6 +18187,10 @@ impl TerminalView {
                             );
                             items.push(
                                 MenuItemFields::new(fork_label)
+                                    .with_tinted_icon(
+                                        icons::Icon::ArrowSplit,
+                                        MenuIconTint::Magenta,
+                                    )
                                     .with_on_select_action(TerminalAction::ContextMenu(
                                         ContextMenuAction::ForkAIConversationFromBlock {
                                             ai_block_view_id: *rich_content_view_id,
@@ -18171,6 +18204,7 @@ impl TerminalView {
                             if ChannelState::channel().is_dogfood() {
                                 items.push(
                                     MenuItemFields::new("Fork from here (dev only)")
+                                        .with_tinted_icon(icons::Icon::ArrowSplit, MenuIconTint::Magenta)
                                         .with_on_select_action(TerminalAction::ContextMenu(
                                             ContextMenuAction::ForkAIConversationFromExactExchange {
                                                 ai_block_view_id: *rich_content_view_id,
@@ -18189,6 +18223,10 @@ impl TerminalView {
                         {
                             items.push(
                                 MenuItemFields::new("Rewind to before here")
+                                    .with_tinted_icon(
+                                        icons::Icon::ClockRewind,
+                                        MenuIconTint::Magenta,
+                                    )
                                     .with_on_select_action(TerminalAction::RewindAIConversation {
                                         ai_block_view_id: *rich_content_view_id,
                                         exchange_id: ai_metadata.exchange_id,
@@ -18211,6 +18249,7 @@ impl TerminalView {
                             for (button_text, action) in debugging_items {
                                 items.push(
                                     MenuItemFields::new(button_text)
+                                        .with_tinted_icon(icons::Icon::Bug, MenuIconTint::Yellow)
                                         .with_on_select_action(TerminalAction::ContextMenu(action))
                                         .into_item(),
                                 );
@@ -18268,6 +18307,7 @@ impl TerminalView {
     fn paste_menu_item(&self, ctx: &mut ViewContext<Self>) -> MenuItem<TerminalAction> {
         let is_clipboard_empty = ctx.clipboard().read().is_empty();
         MenuItemFields::new("Paste")
+            .with_tinted_icon(icons::Icon::Import, MenuIconTint::Cyan)
             .with_on_select_action(TerminalAction::Paste)
             .with_key_shortcut_label(keybinding_name_to_display_string("terminal:paste", ctx))
             .with_disabled(is_clipboard_empty)
@@ -18288,6 +18328,7 @@ impl TerminalView {
         }
         Some(
             MenuItemFields::new("Clear Blocks")
+                .with_tinted_icon(icons::Icon::Trash, MenuIconTint::Red)
                 .with_on_select_action(TerminalAction::ClearBuffer)
                 .with_key_shortcut_label(keybinding_name_to_display_string(
                     "terminal:clear_blocks",
@@ -18305,6 +18346,7 @@ impl TerminalView {
     ) -> Vec<MenuItem<TerminalAction>> {
         let mut items = vec![
             MenuItemFields::new("Copy prompt")
+                .with_tinted_icon(icons::Icon::Prompt, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(ContextMenuAction::CopyPrompt {
                     position,
                     part: PromptPart::EntirePrompt,
@@ -18315,6 +18357,7 @@ impl TerminalView {
         if is_rprompt_shown {
             items.push(
                 MenuItemFields::new("Copy right prompt")
+                    .with_tinted_icon(icons::Icon::Prompt, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopyRprompt,
                     ))
@@ -18324,6 +18367,7 @@ impl TerminalView {
 
         items.push(
             MenuItemFields::new("Copy working directory")
+                .with_tinted_icon(icons::Icon::Folder, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::ContextMenu(ContextMenuAction::CopyPrompt {
                     position,
                     part: PromptPart::Pwd,
@@ -18334,6 +18378,7 @@ impl TerminalView {
         if is_on_git_branch {
             items.push(
                 MenuItemFields::new("Copy git branch")
+                    .with_tinted_icon(icons::Icon::GitBranch, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopyPrompt {
                             position,
@@ -18356,6 +18401,7 @@ impl TerminalView {
         if ContextFlag::CreateNewSession.is_enabled() {
             items.extend(vec![
                 MenuItemFields::new("Split pane right")
+                    .with_tinted_icon(icons::Icon::ArrowRight, MenuIconTint::Accent)
                     .with_on_select_action(TerminalAction::SplitRight(shell.clone()))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_right",
@@ -18363,6 +18409,7 @@ impl TerminalView {
                     ))
                     .into_item(),
                 MenuItemFields::new("Split pane left")
+                    .with_tinted_icon(icons::Icon::ArrowLeft, MenuIconTint::Accent)
                     .with_on_select_action(TerminalAction::SplitLeft(shell.clone()))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_left",
@@ -18370,6 +18417,7 @@ impl TerminalView {
                     ))
                     .into_item(),
                 MenuItemFields::new("Split pane down")
+                    .with_tinted_icon(icons::Icon::ArrowDown, MenuIconTint::Accent)
                     .with_on_select_action(TerminalAction::SplitDown(shell.clone()))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_down",
@@ -18377,6 +18425,7 @@ impl TerminalView {
                     ))
                     .into_item(),
                 MenuItemFields::new("Split pane up")
+                    .with_tinted_icon(icons::Icon::ArrowUp, MenuIconTint::Accent)
                     .with_on_select_action(TerminalAction::SplitUp(shell))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_up",
@@ -18401,6 +18450,7 @@ impl TerminalView {
 
             items.push(
                 MenuItemFields::new("Close pane")
+                    .with_tinted_icon(icons::Icon::X, MenuIconTint::Red)
                     .with_on_select_action(TerminalAction::Close)
                     .with_key_shortcut_label(
                         custom_tag_to_keystroke(CustomAction::CloseCurrentSession.into())
@@ -18450,6 +18500,7 @@ impl TerminalView {
 
     fn prompt_context_menu_items(&self, ctx: &AppContext) -> Vec<MenuItem<TerminalAction>> {
         let copy_prompt = MenuItemFields::new("Copy prompt")
+            .with_tinted_icon(icons::Icon::Prompt, MenuIconTint::Cyan)
             .with_on_select_action(TerminalAction::ContextMenu(ContextMenuAction::CopyPrompt {
                 position: PromptPosition::Input,
                 part: PromptPart::EntirePrompt,
@@ -18467,6 +18518,7 @@ impl TerminalView {
         let edit_menu_item = if has_cli_agent_session {
             FeatureFlag::AgentToolbarEditor.is_enabled().then(|| {
                 MenuItemFields::new("Edit CLI agent toolbelt")
+                    .with_tinted_icon(icons::Icon::Tool, MenuIconTint::Green)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::EditCLIAgentToolbar,
                     ))
@@ -18475,6 +18527,7 @@ impl TerminalView {
         } else if is_agent_view_active {
             FeatureFlag::AgentToolbarEditor.is_enabled().then(|| {
                 MenuItemFields::new("Edit agent toolbelt")
+                    .with_tinted_icon(icons::Icon::Tool, MenuIconTint::Green)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::EditAgentToolbar,
                     ))
@@ -18483,6 +18536,7 @@ impl TerminalView {
         } else {
             Some(
                 MenuItemFields::new("Edit prompt")
+                    .with_tinted_icon(icons::Icon::Pencil, MenuIconTint::Green)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::EditPrompt,
                     ))
@@ -18496,6 +18550,7 @@ impl TerminalView {
             if self.is_rprompt_shown(&self.model.lock()) {
                 items.push(
                     MenuItemFields::new("Copy right prompt")
+                        .with_tinted_icon(icons::Icon::Prompt, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::ContextMenu(
                             ContextMenuAction::CopyRprompt,
                         ))
@@ -18555,11 +18610,13 @@ impl TerminalView {
         if !selected_input_text.is_empty() {
             items.extend([
                 MenuItemFields::new("Cut")
+                    .with_tinted_icon(icons::Icon::Minus, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::InputContextMenuItem(
                         InputContextMenuAction::CutSelectedText,
                     ))
                     .into_item(),
                 MenuItemFields::new("Copy")
+                    .with_tinted_icon(icons::Icon::Copy, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::InputContextMenuItem(
                         InputContextMenuAction::CopySelectedText,
                     ))
@@ -18574,6 +18631,7 @@ impl TerminalView {
         if !all_current_input_text.is_empty() & selected_input_text.is_empty() {
             items.push(
                 MenuItemFields::new("Select all")
+                    .with_tinted_icon(icons::Icon::CornersOfBox, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::InputContextMenuItem(
                         InputContextMenuAction::SelectAll,
                     ))
@@ -18588,6 +18646,7 @@ impl TerminalView {
 
         items.push(
             MenuItemFields::new("Paste")
+                .with_tinted_icon(icons::Icon::Import, MenuIconTint::Cyan)
                 .with_on_select_action(TerminalAction::InputContextMenuItem(
                     InputContextMenuAction::Paste,
                 ))
@@ -18608,6 +18667,7 @@ impl TerminalView {
         items.extend([
             MenuItem::Separator,
             MenuItemFields::new("Command search")
+                .with_tinted_icon(icons::Icon::Search, MenuIconTint::Blue)
                 .with_on_select_action(TerminalAction::InputContextMenuItem(
                     InputContextMenuAction::ShowCommandSearch,
                 ))
@@ -18622,6 +18682,7 @@ impl TerminalView {
         if AISettings::as_ref(ctx).is_any_ai_enabled(ctx) {
             items.push(
                 MenuItemFields::new("AI command search")
+                    .with_tinted_icon(icons::Icon::Stars, MenuIconTint::Magenta)
                     .with_on_select_action(TerminalAction::InputContextMenuItem(
                         InputContextMenuAction::ShowAICommandSearch,
                     ))
@@ -18636,6 +18697,7 @@ impl TerminalView {
             if !selected_input_text.is_empty() && !FeatureFlag::AgentMode.is_enabled() {
                 items.push(
                     MenuItemFields::new("Ask Brasa AI")
+                        .with_tinted_icon(icons::Icon::AiAssistant, MenuIconTint::Magenta)
                         .with_on_select_action(TerminalAction::InputContextMenuItem(
                             InputContextMenuAction::AskBrasaAI,
                         ))
@@ -18649,6 +18711,7 @@ impl TerminalView {
             items.extend([
                 MenuItem::Separator,
                 MenuItemFields::new("Save as workflow")
+                    .with_tinted_icon(icons::Icon::Workflow, MenuIconTint::Accent)
                     .with_on_select_action(TerminalAction::InputContextMenuItem(
                         InputContextMenuAction::SaveAsWorkflow,
                     ))
@@ -18667,6 +18730,7 @@ impl TerminalView {
             items.push(MenuItem::Separator);
             items.push(
                 MenuItemFields::new(format!("{inverse_action} input hint text"))
+                    .with_tinted_icon(icons::Icon::Eye, MenuIconTint::Yellow)
                     .with_on_select_action(TerminalAction::InputContextMenuItem(
                         InputContextMenuAction::ToggleInputHintText,
                     ))
@@ -18813,6 +18877,7 @@ impl TerminalView {
         if selection_string.is_some() {
             menu_items.push(
                 MenuItemFields::new("Copy")
+                    .with_tinted_icon(icons::Icon::Copy, MenuIconTint::Cyan)
                     .with_on_select_action(TerminalAction::ContextMenu(
                         ContextMenuAction::CopySelectedText,
                     ))
@@ -18827,6 +18892,7 @@ impl TerminalView {
                     } else {
                         ASK_AI_ASSISTANT_TEXT
                     })
+                    .with_tinted_icon(icons::Icon::Paperclip, MenuIconTint::Magenta)
                     .with_on_select_action(TerminalAction::ContextMenu(ContextMenuAction::AskAI(
                         AskAISource::SelectedTerminalText,
                     )))

@@ -19,7 +19,7 @@ use session_sharing_protocol::sharer::RoleUpdateReason;
 
 use super::render_util::non_hoverable_participant_avatar;
 use crate::appearance::Appearance;
-use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::{PaneHeaderAction, PaneHeaderCustomAction};
 use crate::terminal::view::TerminalAction;
 use crate::ui_components::buttons::icon_button;
@@ -160,18 +160,21 @@ impl ParticipantAvatarView {
         let participant_id = self.participant_id.clone();
         let mut items = vec![
             MenuItemFields::new(self.display_name.clone())
+                .with_tinted_icon(Icon::User, MenuIconTint::Yellow)
                 .with_disabled(true)
                 .into_item(),
         ];
 
         match self.role {
             Some(Role::Reader) => items.extend([MenuItemFields::new("Make editor")
+                .with_tinted_icon(Icon::Pencil, MenuIconTint::Green)
                 .with_on_select_action(ParticipantAvatarAction::UpdateRole {
                     participant_id,
                     role: Role::Executor,
                 })
                 .into_item()]),
             Some(Role::Executor) => items.extend([MenuItemFields::new("Make viewer")
+                .with_tinted_icon(Icon::Eye, MenuIconTint::Green)
                 .with_on_select_action(ParticipantAvatarAction::UpdateRole {
                     participant_id,
                     role: Role::Reader,

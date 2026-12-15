@@ -44,7 +44,7 @@ use crate::editor::{
     PlainTextEditorViewAction as EditorAction, PropagateAndNoOpNavigationKeys, TextOptions,
     TextStyleOperation,
 };
-use crate::menu::{Event, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::network::NetworkStatus;
 use crate::server::cloud_objects::update_manager::UpdateManager;
 use crate::server::ids::{ClientId, ServerId, SyncId};
@@ -678,6 +678,7 @@ impl WorkflowModal {
             MenuItemFields::new("Copy workflow text")
                 .with_on_select_action(WorkflowModalAction::CopyObjectToClipboard)
                 .with_icon(Icon::CopyMenuItem)
+                .with_icon_tint(MenuIconTint::Cyan)
                 .into_item(),
         );
 
@@ -687,6 +688,7 @@ impl WorkflowModal {
                 MenuItemFields::new("Trash")
                     .with_on_select_action(WorkflowModalAction::TrashObject)
                     .with_icon(Icon::Trash)
+                    .with_icon_tint(MenuIconTint::Red)
                     .into_item(),
             );
         }

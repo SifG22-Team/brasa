@@ -1,5 +1,12 @@
 # Novedades de Brasa
 
+## 0.5.0
+
+- **Rediseño más sobrio**: un único fondo negro, una sola familia de grises, pestañas planas arriba y líneas finas bien unidas, sin colores de acento en los bordes de la interfaz.
+- **Menús con iconos de color**: todos los menús contextuales llevan icono, con un color según la acción (crear, copiar, renombrar, compartir, cerrar...).
+- **Cambios grandes en el panel de código**: los archivos con hasta 25.000 líneas añadidas o 20.000 borradas se muestran desplegados, con el aviso *Loading file...* mientras cargan, y las líneas ocultas se despliegan de 100 en 100.
+- **Brasa Drive oculto**: ya no aparece en el panel de herramientas, la paleta de comandos, la búsqueda ni los ajustes.
+
 ## 0.4.2
 
 - **Aviso de sesión en Claude Code sin salirse de la tarjeta**: el mensaje cuando caduca la sesión de Claude Code ahora hace salto de línea dentro de su tarjeta en *Agent usage* sin invadir la tarjeta de Codex.

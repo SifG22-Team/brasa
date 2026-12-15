@@ -30,7 +30,7 @@ use crate::ai::blocklist::orchestration_topology::orchestration_aware_conversati
 use crate::appearance::Appearance;
 use crate::drive::sharing::ShareableObject;
 use crate::features::FeatureFlag;
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::focus_state::{PaneFocusHandle, PaneGroupFocusEvent, PaneGroupFocusState};
 use crate::pane_group::pane::view::PaneHeaderAction;
 use crate::pane_group::pane::view::header::components::{
@@ -706,6 +706,7 @@ impl BackingView for TerminalView {
                     Manager::as_ref(ctx).has_session_link(&self.view_id, shared_session_status);
                 items.push(
                     MenuItemFields::new("Copy link")
+                        .with_tinted_icon(icons::Icon::Link, MenuIconTint::Cyan)
                         .with_on_select_action(TerminalAction::CopySharedSessionLink { source })
                         .with_disabled(!has_session_link)
                         .into_item(),
@@ -715,6 +716,7 @@ impl BackingView for TerminalView {
             if shared_session_status.is_sharer() {
                 items.push(
                     MenuItemFields::new("Stop sharing session")
+                        .with_tinted_icon(icons::Icon::Stop, MenuIconTint::Red)
                         .with_on_select_action(TerminalAction::StopSharingCurrentSession { source })
                         .into_item(),
                 );
@@ -727,6 +729,7 @@ impl BackingView for TerminalView {
             {
                 items.push(
                     MenuItemFields::new("Open on Desktop")
+                        .with_tinted_icon(icons::Icon::LinkExternal, MenuIconTint::Blue)
                         .with_on_select_action(TerminalAction::OpenSharedSessionOnDesktop {
                             source,
                         })
@@ -738,6 +741,7 @@ impl BackingView for TerminalView {
         {
             items.push(
                 MenuItemFields::new("Share session")
+                    .with_tinted_icon(icons::Icon::Share, MenuIconTint::Blue)
                     .with_on_select_action(TerminalAction::OpenShareSessionModal { source })
                     .into_item(),
             );

@@ -29,13 +29,13 @@ const MAX_CHARACTERS_PER_LINE: usize = 5000;
  * Current line-based limit for auto-expansion in code review.
  * This exists separately from the new size-based limits.
  */
-const DIFF_LINE_RENDER_LIMIT: usize = 10_000;
+const DIFF_LINE_RENDER_LIMIT: usize = 25_000;
 
 /**
  * We have a lower deletion line limit since rendering deleted chunks are more
  * performance intensive.
  */
-const DELETION_LINE_RENDER_LIMIT: usize = 8000;
+const DELETION_LINE_RENDER_LIMIT: usize = 20_000;
 
 #[derive(Copy, Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum DiffSize {

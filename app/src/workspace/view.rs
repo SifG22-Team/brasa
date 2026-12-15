@@ -302,8 +302,8 @@ use crate::experiments::{BlockOnboarding, Experiment};
 use crate::launch_configs::launch_config::WindowTemplate;
 use crate::launch_configs::save_modal::{LaunchConfigModalEvent, LaunchConfigSaveModal};
 use crate::menu::{
-    Event as MenuEvent, MENU_VERTICAL_PADDING, Menu, MenuItem, MenuItemFields, MenuSelectionSource,
-    MenuVariant,
+    Event as MenuEvent, MENU_VERTICAL_PADDING, Menu, MenuIconTint, MenuItem, MenuItemFields,
+    MenuSelectionSource, MenuVariant,
 };
 use crate::modal::{Modal, ModalEvent, ModalViewState};
 use crate::network::{NetworkStatus, NetworkStatusEvent};
@@ -311,15 +311,14 @@ use crate::notebooks::CloudNotebook;
 use crate::notebooks::manager::{NotebookManager, NotebookSource};
 use crate::notification::NotificationContext;
 use crate::palette::PaletteMode;
-use crate::pane_group::BesidePlacement;
 #[cfg(feature = "local_fs")]
 use crate::pane_group::FilePane;
 use crate::pane_group::pane::ActionOrigin;
 use crate::pane_group::{
-    self, AIFactPane, AnyPaneContent, ChildAgentOrigin, CodeDiffPane, CodePane, CodeReviewPanelArg,
-    CustomRouterEditorPane, Direction as PaneGroupDirection, Direction, EnvironmentManagementPane,
-    ExecutionProfileEditorPane, NetworkLogPane, NewTerminalOptions, PaneGroup, PaneId, PanesLayout,
-    TabBarHoverIndex, TerminalPaneId,
+    self, AIFactPane, AnyPaneContent, BesidePlacement, ChildAgentOrigin, CodeDiffPane, CodePane,
+    CodeReviewPanelArg, CustomRouterEditorPane, Direction as PaneGroupDirection, Direction,
+    EnvironmentManagementPane, ExecutionProfileEditorPane, NetworkLogPane, NewTerminalOptions,
+    PaneGroup, PaneId, PanesLayout, TabBarHoverIndex, TerminalPaneId,
 };
 use crate::persistence::ModelEvent;
 use crate::projects::ProjectManagementModel;
@@ -509,8 +508,7 @@ use crate::workflows::{
     AIWorkflowOrigin, CloudWorkflow, WorkflowSelectionSource, WorkflowSource, WorkflowType,
     WorkflowViewMode,
 };
-use crate::workspace::action::BesideChoice;
-use crate::workspace::action::CommandSearchOptions;
+use crate::workspace::action::{BesideChoice, CommandSearchOptions};
 use crate::workspace::bonus_grant_notification_model::BonusGrantNotificationEvent;
 #[cfg(target_os = "macos")]
 use crate::workspace::cli_install;
@@ -592,7 +590,7 @@ const MAX_FONT_SIZE: f32 = 25.0;
 /// The increment for increasing/decreasing the font size.
 const FONT_SIZE_INCREMENT: f32 = 1.0;
 
-pub const TAB_BAR_HEIGHT: f32 = 34.;
+pub const TAB_BAR_HEIGHT: f32 = 36.;
 /// Height for all panel headers (tab bar, brasa drive, resource center, theme chooser, etc.).
 /// This ensures consistent header heights across all UI panels.
 pub const PANEL_HEADER_HEIGHT: f32 = TAB_BAR_HEIGHT;
@@ -6407,6 +6405,7 @@ impl Workspace {
             items.push(
                 MenuItemFields::new("Browse teams")
                     .with_icon(icons::Icon::Search)
+                    .with_icon_tint(MenuIconTint::Blue)
                     .with_right_side_label(
                         format!("{joinable_team_count} available"),
                         Properties::default(),
@@ -6534,6 +6533,7 @@ impl Workspace {
         }
         let items = vec![
             MenuItemFields::new("Re-arrange toolbar items")
+                .with_tinted_icon(icons::Icon::Sliders, MenuIconTint::Yellow)
                 .with_on_select_action(WorkspaceAction::OpenHeaderToolbarEditor)
                 .into_item(),
         ];
@@ -7036,7 +7036,8 @@ impl Workspace {
         if is_any_ai_enabled {
             let mut agent_item = MenuItemFields::new("Agent")
                 .with_on_select_action(WorkspaceAction::AddAgentTab)
-                .with_icon(icons::Icon::LayoutAlt01);
+                .with_icon(icons::Icon::LayoutAlt01)
+                .with_icon_tint(MenuIconTint::Magenta);
             if effective_default == DefaultSessionMode::Agent {
                 agent_item = agent_item.with_key_shortcut_label(shortcut_label.clone());
             }
@@ -7054,7 +7055,8 @@ impl Workspace {
                     .with_on_select_action(WorkspaceAction::AddTerminalTab {
                         hide_homepage: false,
                     })
-                    .with_icon(icons::Icon::LayoutAlt01);
+                    .with_icon(icons::Icon::LayoutAlt01)
+                    .with_icon_tint(MenuIconTint::Accent);
                 if is_terminal_default {
                     terminal_item = terminal_item.with_key_shortcut_label(shortcut_label.clone());
                 }
@@ -7077,7 +7079,8 @@ impl Workspace {
                                     shell: shell.clone(),
                                     source: AddTabWithShellSource::ShellSelectorMenu,
                                 })
-                                .with_icon(icon);
+                                .with_icon(icon)
+                                .with_icon_tint(MenuIconTint::Accent);
                             menu_items.push(item.into_item());
                         }
                     });
@@ -7091,7 +7094,8 @@ impl Workspace {
                     .with_on_select_action(WorkspaceAction::AddTerminalTab {
                         hide_homepage: false,
                     })
-                    .with_icon(icons::Icon::LayoutAlt01);
+                    .with_icon(icons::Icon::LayoutAlt01)
+                    .with_icon_tint(MenuIconTint::Accent);
                 if effective_default == DefaultSessionMode::Terminal {
                     terminal_item = terminal_item.with_key_shortcut_label(shortcut_label.clone());
                 }
@@ -7106,7 +7110,8 @@ impl Workspace {
         {
             let mut cloud_item = MenuItemFields::new("Cloud Agent")
                 .with_on_select_action(WorkspaceAction::AddAmbientAgentTab)
-                .with_icon(icons::Icon::LayoutAlt01);
+                .with_icon(icons::Icon::LayoutAlt01)
+                .with_icon_tint(MenuIconTint::Magenta);
             if effective_default == DefaultSessionMode::CloudAgent {
                 cloud_item = cloud_item.with_key_shortcut_label(shortcut_label.clone());
             }
@@ -7117,7 +7122,8 @@ impl Workspace {
         if FeatureFlag::LocalDockerSandbox.is_enabled() {
             let mut docker_item = MenuItemFields::new("Local Docker Sandbox")
                 .with_on_select_action(WorkspaceAction::AddDockerSandboxTab)
-                .with_icon(icons::Icon::Docker);
+                .with_icon(icons::Icon::Docker)
+                .with_icon_tint(MenuIconTint::Accent);
             if effective_default == DefaultSessionMode::DockerSandbox {
                 docker_item = docker_item.with_key_shortcut_label(shortcut_label.clone());
             }
@@ -7163,7 +7169,8 @@ impl Workspace {
 
                 let mut item = MenuItemFields::new(display_name)
                     .with_on_select_action(WorkspaceAction::SelectTabConfig(tab_config))
-                    .with_icon(icon);
+                    .with_icon(icon)
+                    .with_icon_tint(MenuIconTint::Accent);
                 if is_default_config {
                     item = item.with_key_shortcut_label(shortcut_label.clone());
                 }
@@ -7177,6 +7184,7 @@ impl Workspace {
             menu_items.push(
                 MenuItemFields::new_submenu("New worktree config")
                     .with_icon(icons::Icon::Dataflow02)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
 
@@ -7187,6 +7195,7 @@ impl Workspace {
                         NewSessionMenuItem::CreateNewTabConfig,
                     ))
                     .with_icon(icons::Icon::Plus)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
         }
@@ -7201,6 +7210,7 @@ impl Workspace {
                         NewSessionMenuItem::CreateNewTabGroup,
                     ))
                     .with_icon(icons::Icon::LayersThree01)
+                    .with_icon_tint(MenuIconTint::Magenta)
                     .into_item(),
             );
         }
@@ -7208,6 +7218,7 @@ impl Workspace {
         menu_items.push(MenuItem::Separator);
         menu_items.push(
             MenuItemFields::new("Reopen closed session")
+                .with_tinted_icon(icons::Icon::History, MenuIconTint::Accent)
                 .with_on_select_action(WorkspaceAction::ReopenClosedSession)
                 .with_key_shortcut_label(reopen_closed_session_shortcut_label)
                 .with_disabled(UndoCloseStack::handle(ctx).as_ref(ctx).is_empty())
@@ -8303,6 +8314,7 @@ impl Workspace {
         {
             menu_items.push(
                 MenuItemFields::new(format!("Current version is {version}"))
+                    .with_tinted_icon(icons::Icon::Info, MenuIconTint::Yellow)
                     .with_disabled(true)
                     .into_item(),
             );
@@ -8310,16 +8322,19 @@ impl Workspace {
                 AutoupdateStage::UpdateReady { new_version, .. }
                 | AutoupdateStage::UpdatedPendingRestart { new_version } => menu_items.push(
                     MenuItemFields::new(format!("Install update ({})", new_version.version))
+                        .with_tinted_icon(icons::Icon::Download, MenuIconTint::Accent)
                         .with_on_select_action(WorkspaceAction::ApplyUpdate)
                         .into_item(),
                 ),
                 AutoupdateStage::Updating { new_version, .. } => menu_items.push(
                     MenuItemFields::new(format!("Updating to ({})", new_version.version))
+                        .with_tinted_icon(icons::Icon::Refresh, MenuIconTint::Accent)
                         .with_disabled(true)
                         .into_item(),
                 ),
                 AutoupdateStage::UnableToUpdateToNewVersion { .. } => menu_items.push(
                     MenuItemFields::new("Update Brasa manually")
+                        .with_tinted_icon(icons::Icon::LinkExternal, MenuIconTint::Blue)
                         .with_on_select_action(WorkspaceAction::DownloadNewVersion)
                         .into_item(),
                 ),
@@ -10072,7 +10087,12 @@ impl Workspace {
         let mut items = Vec::new();
         if !self.auth_state.is_anonymous_or_logged_out() {
             let name = self.auth_state.username_for_display().unwrap_or_default();
-            items.push(MenuItemFields::new(name).with_disabled(true).into_item())
+            items.push(
+                MenuItemFields::new(name)
+                    .with_tinted_icon(icons::Icon::User, MenuIconTint::Yellow)
+                    .with_disabled(true)
+                    .into_item(),
+            )
         }
 
         let appearance = Appearance::as_ref(app);
@@ -10091,6 +10111,7 @@ impl Workspace {
                 {
                     items.push(
                         MenuItemFields::new("Update and relaunch Brasa")
+                            .with_tinted_icon(icons::Icon::Download, MenuIconTint::Accent)
                             .with_on_select_action(WorkspaceAction::ApplyUpdate)
                             .with_override_text_color(appearance.theme().ansi_fg_red())
                             .into_item(),
@@ -10103,6 +10124,7 @@ impl Workspace {
                 {
                     items.push(
                         MenuItemFields::new(format!("Updating to ({})", new_version.version))
+                            .with_tinted_icon(icons::Icon::Refresh, MenuIconTint::Accent)
                             .with_disabled(true)
                             .into_item(),
                     )
@@ -10114,6 +10136,7 @@ impl Workspace {
                 {
                     items.push(
                         MenuItemFields::new("Update Brasa manually")
+                            .with_tinted_icon(icons::Icon::LinkExternal, MenuIconTint::Blue)
                             .with_on_select_action(WorkspaceAction::DownloadNewVersion)
                             .with_override_text_color(appearance.theme().ansi_fg_red())
                             .into_item(),
@@ -10125,16 +10148,20 @@ impl Workspace {
 
         items.extend([
             MenuItemFields::new("What's new")
+                .with_tinted_icon(icons::Icon::Gift, MenuIconTint::Yellow)
                 .with_on_select_action(WorkspaceAction::ViewLatestChangelog)
                 .into_item(),
             MenuItemFields::new("Settings")
+                .with_tinted_icon(icons::Icon::Gear, MenuIconTint::Yellow)
                 .with_on_select_action(WorkspaceAction::ShowSettings)
                 .into_item(),
             MenuItemFields::new("Keyboard shortcuts")
+                .with_tinted_icon(icons::Icon::Keyboard, MenuIconTint::Yellow)
                 .with_on_select_action(WorkspaceAction::ToggleKeybindingsPage)
                 .into_item(),
             MenuItem::Separator,
             MenuItemFields::new("Feedback")
+                .with_tinted_icon(icons::Icon::MessageText, MenuIconTint::Blue)
                 .with_on_select_action(WorkspaceAction::SendFeedback)
                 .into_item(),
         ]);
@@ -10142,6 +10169,7 @@ impl Workspace {
         #[cfg(not(target_family = "wasm"))]
         items.push(
             MenuItemFields::new("View Brasa logs")
+                .with_tinted_icon(icons::Icon::File, MenuIconTint::Blue)
                 .with_on_select_action(WorkspaceAction::ViewLogs)
                 .into_item(),
         );
@@ -10282,25 +10310,27 @@ impl Workspace {
         let move_section = {
             let mut items = vec![];
             if can_move_up {
-                let label = if is_vertical {
-                    "Move group up"
+                let (label, icon) = if is_vertical {
+                    ("Move group up", icons::Icon::ArrowUp)
                 } else {
-                    "Move group left"
+                    ("Move group left", icons::Icon::ArrowLeft)
                 };
                 items.push(
                     MenuItemFields::new(label)
+                        .with_tinted_icon(icon, MenuIconTint::Green)
                         .with_on_select_action(WorkspaceAction::MoveTabGroupUp(group_id))
                         .into_item(),
                 );
             }
             if can_move_down {
-                let label = if is_vertical {
-                    "Move group down"
+                let (label, icon) = if is_vertical {
+                    ("Move group down", icons::Icon::ArrowDown)
                 } else {
-                    "Move group right"
+                    ("Move group right", icons::Icon::ArrowRight)
                 };
                 items.push(
                     MenuItemFields::new(label)
+                        .with_tinted_icon(icon, MenuIconTint::Green)
                         .with_on_select_action(WorkspaceAction::MoveTabGroupDown(group_id))
                         .into_item(),
                 );
@@ -10311,12 +10341,14 @@ impl Workspace {
         let close_section = {
             let mut items = vec![
                 MenuItemFields::new("Close all tabs in group")
+                    .with_tinted_icon(icons::Icon::X, MenuIconTint::Red)
                     .with_on_select_action(WorkspaceAction::CloseTabGroup(group_id))
                     .into_item(),
             ];
             if has_tabs_outside {
                 items.push(
                     MenuItemFields::new("Close other tabs")
+                        .with_tinted_icon(icons::Icon::XCircle, MenuIconTint::Red)
                         .with_on_select_action(WorkspaceAction::CloseTabsOutsideGroup(group_id))
                         .into_item(),
                 );
@@ -10329,6 +10361,7 @@ impl Workspace {
                 };
                 items.push(
                     MenuItemFields::new(label)
+                        .with_tinted_icon(icons::Icon::Trash, MenuIconTint::Red)
                         .with_on_select_action(WorkspaceAction::CloseTabsAboveGroup(group_id))
                         .into_item(),
                 );
@@ -10341,6 +10374,7 @@ impl Workspace {
                 };
                 items.push(
                     MenuItemFields::new(label)
+                        .with_tinted_icon(icons::Icon::Trash, MenuIconTint::Red)
                         .with_on_select_action(WorkspaceAction::CloseTabsBelowGroup(group_id))
                         .into_item(),
                 );
@@ -10349,13 +10383,23 @@ impl Workspace {
         };
 
         let pin_section = if FeatureFlag::PinnedTabs.is_enabled() {
-            let (label, action) = if self.tab_groups.get(&group_id).is_some_and(|g| g.pinned) {
-                ("Unpin group", WorkspaceAction::UnpinTabGroup(group_id))
+            let (label, icon, action) = if self.tab_groups.get(&group_id).is_some_and(|g| g.pinned)
+            {
+                (
+                    "Unpin group",
+                    icons::Icon::PinFilled,
+                    WorkspaceAction::UnpinTabGroup(group_id),
+                )
             } else {
-                ("Pin group", WorkspaceAction::PinTabGroup(group_id))
+                (
+                    "Pin group",
+                    icons::Icon::Pin,
+                    WorkspaceAction::PinTabGroup(group_id),
+                )
             };
             vec![
                 MenuItemFields::new(label)
+                    .with_tinted_icon(icon, MenuIconTint::Yellow)
                     .with_on_select_action(action)
                     .into_item(),
             ]
@@ -10382,15 +10426,18 @@ impl Workspace {
             pin_section,
             vec![
                 MenuItemFields::new("Ungroup tabs")
+                    .with_tinted_icon(icons::Icon::MinusCircle, MenuIconTint::Magenta)
                     .with_on_select_action(WorkspaceAction::UngroupTabs(group_id))
                     .into_item(),
                 MenuItemFields::new("New tab in group")
+                    .with_tinted_icon(icons::Icon::Plus, MenuIconTint::Accent)
                     .with_on_select_action(WorkspaceAction::NewTabInGroup(group_id))
                     .into_item(),
             ],
             move_section,
             vec![
                 MenuItemFields::new("Rename")
+                    .with_tinted_icon(icons::Icon::Rename, MenuIconTint::Green)
                     .with_on_select_action(WorkspaceAction::RenameTabGroup(group_id))
                     .into_item(),
             ],
@@ -12958,23 +13005,26 @@ impl Workspace {
             right_side_fields: None,
         }];
         for agent in AgentLauncherModel::as_ref(ctx).agents() {
-            let mut fields = MenuItemFields::new(agent.display_name())
+            let fields = MenuItemFields::new(agent.display_name())
+                .with_tinted_icon(
+                    agent.cli_agent().icon().unwrap_or(icons::Icon::Agent),
+                    MenuIconTint::Magenta,
+                )
                 .with_on_select_action(WorkspaceAction::OpenBeside(BesideChoice::Agent(agent)));
-            if let Some(logo) = agent.cli_agent().icon() {
-                fields = fields.with_icon(logo);
-            }
             items.push(fields.into_item());
         }
         items.push(MenuItem::Separator);
         items.push(
             MenuItemFields::new("Terminal")
                 .with_icon(icons::Icon::Terminal)
+                .with_icon_tint(MenuIconTint::Accent)
                 .with_on_select_action(WorkspaceAction::OpenBeside(BesideChoice::Terminal))
                 .into_item(),
         );
         items.push(
             MenuItemFields::new("New session…")
                 .with_icon(icons::Icon::NewConversation)
+                .with_icon_tint(MenuIconTint::Accent)
                 .with_on_select_action(WorkspaceAction::OpenBeside(BesideChoice::NewSession))
                 .into_item(),
         );
@@ -21991,10 +22041,7 @@ impl Workspace {
                 && Self::tabs_panel_side(&config) == PanelPosition::Left
             {
                 ConstrainedBox::new(tab_bar.finish())
-                    .with_min_width(
-                        (self.vertical_tabs_panel.width() + WORKSPACE_PADDING - left_padding)
-                            .max(0.),
-                    )
+                    .with_min_width((self.vertical_tabs_panel.width() - left_padding).max(0.))
                     .finish()
             } else {
                 tab_bar.finish()
@@ -24803,7 +24850,9 @@ impl Workspace {
                 entry_focus: GlobalSearchEntryFocus::Results,
             });
         }
-        if *BrasaDriveSettings::as_ref(ctx).enable_brasa_drive {
+        if FeatureFlag::BrasaDrive.is_enabled()
+            && *BrasaDriveSettings::as_ref(ctx).enable_brasa_drive
+        {
             views.push(ToolPanelView::BrasaDrive);
         }
         views

@@ -29,7 +29,7 @@ use pathfinder_geometry::vector::{Vector2F, vec2f};
 
 use crate::appearance::Appearance;
 use crate::safe_triangle::SafeTriangle;
-use crate::themes::theme::Fill;
+use crate::themes::theme::{AnsiColorIdentifier, Fill};
 use crate::ui_components::buttons::icon_button_with_color;
 use crate::ui_components::icons;
 use crate::util::time_format::format_approx_duration_from_now_sentence_case;
@@ -167,6 +167,46 @@ pub type CustomMenuItemLabelFn =
 
 pub type PinnedFooterBuilder = dyn Fn(&AppContext) -> Box<dyn Element>;
 pub type PinnedHeaderBuilder = dyn Fn(&AppContext) -> Box<dyn Element>;
+
+/// Theme-derived color for a menu item's leading icon, used to tell kinds of actions apart at a
+/// glance. The item's text keeps its regular color.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MenuIconTint {
+    /// Creating, opening or saving something.
+    Accent,
+    /// Destructive actions: closing, deleting, stopping, clearing.
+    Red,
+    /// Pinning, bookmarking, settings and view toggles.
+    Yellow,
+    /// Editing in place: renaming, moving, inserting, running.
+    Green,
+    /// Clipboard and selection.
+    Cyan,
+    /// Sharing, links, search and navigation.
+    Blue,
+    /// AI and agent actions, and grouping.
+    Magenta,
+}
+
+impl MenuIconTint {
+    fn fill(self, appearance: &Appearance) -> Fill {
+        let theme = appearance.theme();
+        // The raw terminal colors, not the theme's text variants of them, which are pulled
+        // towards the foreground and read as nearly white at icon size.
+        let ansi = |color: AnsiColorIdentifier| {
+            Fill::from(color.to_ansi_color(&theme.terminal_colors().normal))
+        };
+        match self {
+            MenuIconTint::Accent => theme.accent(),
+            MenuIconTint::Red => ansi(AnsiColorIdentifier::Red),
+            MenuIconTint::Yellow => ansi(AnsiColorIdentifier::Yellow),
+            MenuIconTint::Green => ansi(AnsiColorIdentifier::Green),
+            MenuIconTint::Cyan => ansi(AnsiColorIdentifier::Cyan),
+            MenuIconTint::Blue => ansi(AnsiColorIdentifier::Blue),
+            MenuIconTint::Magenta => ansi(AnsiColorIdentifier::Magenta),
+        }
+    }
+}
 
 #[derive(Clone)]
 pub enum MenuItemLabel {
@@ -448,6 +488,7 @@ pub struct MenuItemFields<A: Action + Clone> {
     /// When set, the icon is rendered via [`Image::new`] preserving original colors.
     image_icon: Option<&'static str>,
     override_icon_color: Option<Fill>,
+    icon_tint: Option<MenuIconTint>,
     override_text_color: Option<ColorU>,
     override_font_family: Option<FamilyId>,
     override_font_size: Option<f32>,
@@ -498,6 +539,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -528,6 +570,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -561,6 +604,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -597,6 +641,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -631,6 +676,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -664,6 +710,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -694,6 +741,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: None,
             image_icon: None,
             override_icon_color: None,
+            icon_tint: None,
             override_font_family: None,
             override_font_size: None,
             override_text_color: None,
@@ -714,11 +762,12 @@ impl<A: Action + Clone> MenuItemFields<A> {
     }
 
     pub fn toggle_pane_action(is_maximized: bool) -> Self {
-        Self::new(if is_maximized {
-            "Minimize pane"
+        let (label, icon) = if is_maximized {
+            ("Minimize pane", icons::Icon::Minimize)
         } else {
-            "Maximize pane"
-        })
+            ("Maximize pane", icons::Icon::Maximize)
+        };
+        Self::new(label).with_tinted_icon(icon, MenuIconTint::Yellow)
     }
 
     /// Creates a [`MenuItemFields`] where the `on_select_action` is of a
@@ -740,6 +789,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
             icon: self.icon,
             image_icon: self.image_icon,
             override_icon_color: self.override_icon_color,
+            icon_tint: self.icon_tint,
             override_font_family: self.override_font_family,
             override_font_size: self.override_font_size,
             override_text_color: self.override_text_color,
@@ -851,6 +901,20 @@ impl<A: Action + Clone> MenuItemFields<A> {
 
     pub fn with_indent(mut self) -> Self {
         self.indent = true;
+        self
+    }
+
+    /// Tint the leading icon set by [`Self::with_icon`].
+    pub fn with_icon_tint(mut self, tint: MenuIconTint) -> Self {
+        self.icon_tint = Some(tint);
+        self
+    }
+
+    /// Set the leading icon together with its tint. A disabled item ignores the tint and draws
+    /// its icon in the disabled text color.
+    pub fn with_tinted_icon(mut self, icon: icons::Icon, tint: MenuIconTint) -> Self {
+        self.icon = Some(icon);
+        self.icon_tint = Some(tint);
         self
     }
 
@@ -981,7 +1045,11 @@ impl<A: Action + Clone> MenuItemFields<A> {
             let icon_size = self
                 .icon_size_override
                 .unwrap_or_else(|| appearance.ui_font_size());
-            let icon_color = self.override_icon_color.unwrap_or(color);
+            let tint = self
+                .icon_tint
+                .filter(|_| !self.disabled)
+                .map(|tint| tint.fill(appearance));
+            let icon_color = self.override_icon_color.or(tint).unwrap_or(color);
             Some(
                 Shrinkable::new(
                     1.,

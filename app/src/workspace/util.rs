@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::OneTimeModalModel;
 use crate::appearance::Appearance;
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::PaneId;
 use crate::server::ids::ServerId;
 use crate::terminal::TerminalView;
@@ -432,7 +432,7 @@ pub fn team_switcher_menu_items(
         let mut fields = MenuItemFields::new(team.name.clone())
             .with_on_select_action(WorkspaceAction::OpenNewWindowForTeam { team_uid: team.uid });
         fields = if Some(team.uid) == current_team_uid {
-            fields.with_icon(Icon::Check)
+            fields.with_tinted_icon(Icon::Check, MenuIconTint::Accent)
         } else {
             fields.with_indent()
         };

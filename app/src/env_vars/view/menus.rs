@@ -10,7 +10,7 @@ use crate::drive::drive_helpers::has_feature_gated_anonymous_user_reached_env_va
 use crate::drive::export::ExportManager;
 use crate::env_vars::active_env_var_collection_data::TrashStatus;
 use crate::external_secrets::SecretManager;
-use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::PaneEvent;
 use crate::server::cloud_objects::update_manager::UpdateManager;
 use crate::ui_components::icons::Icon;
@@ -34,35 +34,38 @@ impl EnvVarCollectionView {
             "Command",
             EnvVarCollectionAction::DisplayCommandDialog,
             None,
-            Some(Icon::Terminal),
+            Icon::Terminal,
+            MenuIconTint::Accent,
         );
 
-        let one_password_item = Self::item(
-            "1Password",
-            EnvVarCollectionAction::SelectSecretManager(SecretManager::OnePassword),
-            None,
-            Some(Icon::OnePassword),
-        );
+        let one_password_item = MenuItemFields::new("1Password")
+            .with_icon(Icon::OnePassword)
+            .with_on_select_action(EnvVarCollectionAction::SelectSecretManager(
+                SecretManager::OnePassword,
+            ))
+            .into_item();
 
-        let lastpass_item = Self::item(
-            "LastPass",
-            EnvVarCollectionAction::SelectSecretManager(SecretManager::LastPass),
-            None,
-            Some(Icon::LastPass),
-        );
+        let lastpass_item = MenuItemFields::new("LastPass")
+            .with_icon(Icon::LastPass)
+            .with_on_select_action(EnvVarCollectionAction::SelectSecretManager(
+                SecretManager::LastPass,
+            ))
+            .into_item();
 
         let edit_item = Self::item(
             "Edit",
             EnvVarCollectionAction::EditCommand,
             None,
-            Some(Icon::Terminal),
+            Icon::Terminal,
+            MenuIconTint::Green,
         );
 
         let clear_secret_item = Self::item(
             "Clear secret",
             EnvVarCollectionAction::ClearSecret,
             None,
-            Some(Icon::Trash),
+            Icon::Trash,
+            MenuIconTint::Red,
         );
 
         let separator = MenuItem::Separator;
@@ -131,28 +134,32 @@ impl EnvVarCollectionView {
             "Split pane right",
             EnvVarCollectionAction::EmitPaneEvent(PaneEvent::SplitRight(None)),
             keybinding_name_to_display_string("pane_group:add_right", ctx),
-            None,
+            Icon::ArrowRight,
+            MenuIconTint::Accent,
         );
 
         let split_pane_left = Self::item(
             "Split pane left",
             EnvVarCollectionAction::EmitPaneEvent(PaneEvent::SplitLeft(None)),
             keybinding_name_to_display_string("pane_group:add_left", ctx),
-            None,
+            Icon::ArrowLeft,
+            MenuIconTint::Accent,
         );
 
         let split_pane_down = Self::item(
             "Split pane down",
             EnvVarCollectionAction::EmitPaneEvent(PaneEvent::SplitDown(None)),
             keybinding_name_to_display_string("pane_group:add_down", ctx),
-            None,
+            Icon::ArrowDown,
+            MenuIconTint::Accent,
         );
 
         let split_pane_up = Self::item(
             "Split pane up",
             EnvVarCollectionAction::EmitPaneEvent(PaneEvent::SplitUp(None)),
             keybinding_name_to_display_string("pane_group:add_up", ctx),
-            None,
+            Icon::ArrowUp,
+            MenuIconTint::Accent,
         );
 
         let is_maximized = self
@@ -167,7 +174,12 @@ impl EnvVarCollectionView {
             },
             EnvVarCollectionAction::EmitPaneEvent(PaneEvent::ToggleMaximized),
             keybinding_name_to_display_string("pane_group:toggle_maximize_pane", ctx),
-            None,
+            if is_maximized {
+                Icon::Minimize
+            } else {
+                Icon::Maximize
+            },
+            MenuIconTint::Yellow,
         );
 
         let close_pane = Self::item(
@@ -175,7 +187,8 @@ impl EnvVarCollectionView {
             EnvVarCollectionAction::EmitPaneEvent(PaneEvent::Close),
             trigger_to_keystroke(&Trigger::Custom(CustomAction::CloseCurrentSession.into()))
                 .map(|keystroke| keystroke.displayed()),
-            None,
+            Icon::X,
+            MenuIconTint::Red,
         );
 
         let mut items = Vec::new();
@@ -339,17 +352,14 @@ impl EnvVarCollectionView {
         name: &str,
         action: EnvVarCollectionAction,
         key_shortcut: Option<String>,
-        icon: Option<Icon>,
+        icon: Icon,
+        tint: MenuIconTint,
     ) -> MenuItem<EnvVarCollectionAction> {
-        let mut field = MenuItemFields::new(name)
+        MenuItemFields::new(name)
+            .with_tinted_icon(icon, tint)
             .with_on_select_action(action)
-            .with_key_shortcut_label(key_shortcut);
-
-        if let Some(icon) = icon {
-            field = field.with_icon(icon);
-        }
-
-        field.into_item()
+            .with_key_shortcut_label(key_shortcut)
+            .into_item()
     }
 
     // Used for duplicate, copy link, trash etc
@@ -375,6 +385,7 @@ impl EnvVarCollectionView {
                 MenuItemFields::new("Copy link")
                     .with_on_select_action(EnvVarCollectionAction::CopyLink(link))
                     .with_icon(Icon::Link)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
         }
@@ -385,6 +396,7 @@ impl EnvVarCollectionView {
                 MenuItemFields::new("Duplicate")
                     .with_on_select_action(EnvVarCollectionAction::Duplicate)
                     .with_icon(Icon::Duplicate)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
         }
@@ -397,6 +409,7 @@ impl EnvVarCollectionView {
                 MenuItemFields::new("Trash")
                     .with_on_select_action(EnvVarCollectionAction::Trash)
                     .with_icon(Icon::Trash)
+                    .with_icon_tint(MenuIconTint::Red)
                     .into_item(),
             );
         }
@@ -406,6 +419,7 @@ impl EnvVarCollectionView {
             MenuItemFields::new("Export")
                 .with_on_select_action(EnvVarCollectionAction::Export)
                 .with_icon(Icon::Download)
+                .with_icon_tint(MenuIconTint::Accent)
                 .into_item(),
         );
 

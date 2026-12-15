@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use brasa_core::channel::{Channel, ChannelState};
 use brasa_core::features::FeatureFlag;
 use brasa_core::ui::appearance::Appearance;
-use brasa_core::ui::icons::ICON_DIMENSIONS;
+use brasa_core::ui::icons::{ICON_DIMENSIONS, Icon};
 use brasa_editor::render::element::VerticalExpansionBehavior;
 use brasa_util::path::LineAndColumnArg;
 #[cfg(feature = "local_fs")]
@@ -44,7 +44,7 @@ use crate::code::local_code_editor::ShowFindReferencesCard;
 use crate::code::{EditorTabBarDropTargetData, ImmediateSaveError, SaveOutcome, SaveStatus};
 use crate::editor::InteractionState;
 use crate::input::Vector2F;
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::notebooks::file::{
     MARKDOWN_DISPLAY_MODE_TOGGLE_CONTEXT, MarkdownDisplayMode,
     TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_DESCRIPTION, TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_NAME,
@@ -2145,6 +2145,7 @@ impl CodeView {
 
         let mut items = vec![
             MenuItemFields::new_with_label("Close saved", &format!("{modifier_keys} U"))
+                .with_tinted_icon(Icon::XCircle, MenuIconTint::Red)
                 .with_on_select_action(CodeViewAction::CloseSaved)
                 .into_item(),
             MenuItemFields::toggle_pane_action(is_maximized)
@@ -2163,6 +2164,7 @@ impl CodeView {
                 items.push(MenuItem::Separator);
                 items.push(
                     MenuItemFields::new("Copy file path")
+                        .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                         .with_on_select_action(CodeViewAction::CopyFilePath)
                         .into_item(),
                 );
@@ -2178,6 +2180,7 @@ impl CodeView {
                 };
                 items.push(
                     MenuItemFields::new(reveal_label)
+                        .with_tinted_icon(Icon::Folder, MenuIconTint::Blue)
                         .with_on_select_action(CodeViewAction::RevealInFinder)
                         .into_item(),
                 );
@@ -2198,6 +2201,7 @@ impl CodeView {
             if renders_in_notebook_viewer {
                 items.push(
                     MenuItemFields::new("View Markdown preview")
+                        .with_tinted_icon(Icon::Eye, MenuIconTint::Yellow)
                         .with_on_select_action(CodeViewAction::RenderMarkdown)
                         .into_item(),
                 );

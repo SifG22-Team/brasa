@@ -47,10 +47,11 @@ impl BrasaDriveSettings {
     /// feature remains unavailable until then.
     pub fn is_brasa_drive_available(app: &brasaui::AppContext) -> bool {
         use brasaui::SingletonEntity as _;
-        !FeatureFlag::SkipFirebaseAnonymousUser.is_enabled()
-            || !crate::auth::AuthStateProvider::as_ref(app)
-                .get()
-                .is_anonymous_or_logged_out()
+        FeatureFlag::BrasaDrive.is_enabled()
+            && (!FeatureFlag::SkipFirebaseAnonymousUser.is_enabled()
+                || !crate::auth::AuthStateProvider::as_ref(app)
+                    .get()
+                    .is_anonymous_or_logged_out())
     }
     /// Returns whether Brasa Drive should be considered enabled.
     /// Returns `false` when the user is anonymous or fully logged out,

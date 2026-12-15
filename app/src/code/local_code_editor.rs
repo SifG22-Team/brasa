@@ -67,7 +67,7 @@ use crate::code::footer::{CodeFooterView, CodeFooterViewEvent};
 use crate::code::global_buffer_model::{BufferState, GlobalBufferModel, GlobalBufferModelEvent};
 use crate::code::{SaveOutcome, ShowFindReferencesCardProvider};
 use crate::code_review::comments::CommentId;
-use crate::menu::{Event, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::settings::{AISettings, CodeSettings};
 use crate::terminal::TerminalView;
 
@@ -2116,9 +2116,11 @@ impl LocalCodeEditorView {
     fn context_menu_items(&self) -> Vec<MenuItem<LocalCodeEditorAction>> {
         vec![
             MenuItemFields::new("Go to definition")
+                .with_tinted_icon(Icon::ArrowRight, MenuIconTint::Blue)
                 .with_on_select_action(LocalCodeEditorAction::GotoDefinition)
                 .into_item(),
             MenuItemFields::new("Find references")
+                .with_tinted_icon(Icon::Find, MenuIconTint::Blue)
                 .with_on_select_action(LocalCodeEditorAction::FindReferences)
                 .into_item(),
         ]

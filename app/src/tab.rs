@@ -36,7 +36,7 @@ use crate::appearance::Appearance;
 use crate::editor::EditorView;
 use crate::features::FeatureFlag;
 use crate::launch_configs::launch_config::LaunchConfig;
-use crate::menu::{MenuAction, MenuItem, MenuItemFields};
+use crate::menu::{MenuAction, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::pane::IPaneType;
 use crate::pane_group::{PaneGroup, PaneId};
 use crate::shell_indicator::ShellIndicatorType;
@@ -456,16 +456,43 @@ impl TabData {
         let terminal_colors = appearance.theme().terminal_colors().normal;
         let mut menu_items = vec![];
 
-        for section_items in [
-            self.pin_menu_items(index),
-            self.tab_group_menu_items(index, tab_groups, is_only_member_of_group),
-            self.session_sharing_menu_items(index, ctx),
-            self.copy_metadata_menu_items(pane_name_target, ctx),
-            self.modify_tab_menu_items(index, can_move_left, can_move_right, pane_name_target, ctx),
-            self.close_tab_menu_items(index, tabs_len, ctx),
-            Self::save_config_menu_items(index),
-            self.color_option_menu_items(index, terminal_colors),
+        // Each section gets its own icon color, so the groups of actions can be told apart at a
+        // glance. The color picker row already is nothing but color.
+        for (section_items, icon_tint) in [
+            (self.pin_menu_items(index), Some(MenuIconTint::Yellow)),
+            (
+                self.tab_group_menu_items(index, tab_groups, is_only_member_of_group),
+                Some(MenuIconTint::Magenta),
+            ),
+            (self.session_sharing_menu_items(index, ctx), None),
+            (
+                self.copy_metadata_menu_items(pane_name_target, ctx),
+                Some(MenuIconTint::Cyan),
+            ),
+            (
+                self.modify_tab_menu_items(
+                    index,
+                    can_move_left,
+                    can_move_right,
+                    pane_name_target,
+                    ctx,
+                ),
+                Some(MenuIconTint::Green),
+            ),
+            (
+                self.close_tab_menu_items(index, tabs_len, ctx),
+                Some(MenuIconTint::Red),
+            ),
+            (
+                Self::save_config_menu_items(index),
+                Some(MenuIconTint::Accent),
+            ),
+            (self.color_option_menu_items(index, terminal_colors), None),
         ] {
+            let section_items = match icon_tint {
+                Some(tint) => Self::tint_menu_section_icons(section_items, tint),
+                None => section_items,
+            };
             // Skip empty sections so we don't emit a trailing separator (e.g.
             // when a grouped tab hides the color picker).
             if section_items.is_empty() {
@@ -480,6 +507,23 @@ impl TabData {
             menu_items.extend(section_items);
         }
         menu_items
+    }
+
+    fn tint_menu_section_icons(
+        items: Vec<MenuItem<WorkspaceAction>>,
+        tint: MenuIconTint,
+    ) -> Vec<MenuItem<WorkspaceAction>> {
+        items
+            .into_iter()
+            .map(|item| match item {
+                MenuItem::Item(fields) => MenuItem::Item(fields.with_icon_tint(tint)),
+                MenuItem::Submenu { fields, menu } => MenuItem::Submenu {
+                    fields: fields.with_icon_tint(tint),
+                    menu,
+                },
+                MenuItem::Separator | MenuItem::ItemsRow { .. } | MenuItem::Header { .. } => item,
+            })
+            .collect()
     }
 
     fn session_sharing_menu_items(
@@ -507,6 +551,7 @@ impl TabData {
                 {
                     menu_items.push(
                         MenuItemFields::new("Stop sharing")
+                            .with_tinted_icon(Icon::Stop, MenuIconTint::Red)
                             .with_on_select_action(WorkspaceAction::StopSharingSessionFromTabMenu {
                                 terminal_view_id: focused_session_view.id(),
                             })
@@ -515,6 +560,7 @@ impl TabData {
                 } else {
                     menu_items.push(
                         MenuItemFields::new("Share session")
+                            .with_tinted_icon(Icon::Share, MenuIconTint::Blue)
                             .with_on_select_action(WorkspaceAction::OpenShareSessionModal(index))
                             .into_item(),
                     );
@@ -525,6 +571,7 @@ impl TabData {
             if !shared_session_view_ids.is_empty() {
                 menu_items.push(
                     MenuItemFields::new("Stop sharing all")
+                        .with_tinted_icon(Icon::StopFilled, MenuIconTint::Red)
                         .with_on_select_action(WorkspaceAction::StopSharingAllSessionsInTab {
                             pane_group: self.pane_group.downgrade(),
                         })
@@ -557,6 +604,7 @@ impl TabData {
                 });
             menu_items.push(
                 MenuItemFields::new("Copy link")
+                    .with_tinted_icon(Icon::Link, MenuIconTint::Cyan)
                     .with_on_select_action(WorkspaceAction::CopySharedSessionLinkFromTab {
                         tab_index: index,
                     })
@@ -592,7 +640,12 @@ impl TabData {
         let mut menu_items = vec![];
         let tab_title = Self::copyable_metadata_value(Some(pane_group.display_title(ctx)));
         if !uses_vertical_tabs(ctx) {
-            Self::push_copy_metadata_menu_item(&mut menu_items, "Copy tab title", tab_title);
+            Self::push_copy_metadata_menu_item(
+                &mut menu_items,
+                "Copy tab title",
+                Icon::Copy,
+                tab_title,
+            );
             return menu_items;
         }
 
@@ -631,12 +684,14 @@ impl TabData {
             Self::push_copy_metadata_menu_item(
                 &mut menu_items,
                 "Copy branch",
+                Icon::GitBranch,
                 Self::copyable_metadata_value(terminal_view.current_git_branch(ctx)),
             );
-            Self::push_copy_metadata_menu_item(&mut menu_items, title_label, title);
+            Self::push_copy_metadata_menu_item(&mut menu_items, title_label, Icon::Copy, title);
             Self::push_copy_metadata_menu_item(
                 &mut menu_items,
                 "Copy working directory",
+                Icon::Folder,
                 Self::copyable_metadata_value(
                     terminal_view
                         .pwd()
@@ -646,10 +701,11 @@ impl TabData {
             Self::push_copy_metadata_menu_item(
                 &mut menu_items,
                 "Copy pull request link",
+                Icon::Github,
                 Self::copyable_metadata_value(terminal_view.current_pull_request_url(ctx)),
             );
         } else {
-            Self::push_copy_metadata_menu_item(&mut menu_items, title_label, title);
+            Self::push_copy_metadata_menu_item(&mut menu_items, title_label, Icon::Copy, title);
         }
 
         menu_items
@@ -658,11 +714,13 @@ impl TabData {
     fn push_copy_metadata_menu_item(
         menu_items: &mut Vec<MenuItem<WorkspaceAction>>,
         label: &'static str,
+        icon: Icon,
         value: Option<String>,
     ) {
         if let Some(value) = value {
             menu_items.push(
                 MenuItemFields::new(label)
+                    .with_icon(icon)
                     .with_on_select_action(WorkspaceAction::CopyTextToClipboard(value))
                     .into_item(),
             );
@@ -692,6 +750,7 @@ impl TabData {
             // the actual keybinding (based on the user's preferences etc.)
             menu_items.append(&mut vec![
                 MenuItemFields::new("Rename tab")
+                    .with_icon(Icon::Rename)
                     .with_on_select_action(WorkspaceAction::RenameTab(index))
                     .into_item(),
             ]);
@@ -701,6 +760,7 @@ impl TabData {
             if title.is_some() {
                 menu_items.push(
                     MenuItemFields::new("Reset tab name")
+                        .with_icon(Icon::ReverseLeft)
                         .with_on_select_action(WorkspaceAction::ResetTabName(index))
                         .into_item(),
                 );
@@ -719,6 +779,11 @@ impl TabData {
                 } else {
                     "Move Tab Right"
                 })
+                .with_icon(if uses_vertical_tabs {
+                    Icon::ArrowDown
+                } else {
+                    Icon::ArrowRight
+                })
                 .with_on_select_action(WorkspaceAction::MoveTabRight(index))
                 .into_item(),
             );
@@ -729,6 +794,11 @@ impl TabData {
                     "Move Tab Up"
                 } else {
                     "Move Tab Left"
+                })
+                .with_icon(if uses_vertical_tabs {
+                    Icon::ArrowUp
+                } else {
+                    Icon::ArrowLeft
                 })
                 .with_on_select_action(WorkspaceAction::MoveTabLeft(index))
                 .into_item(),
@@ -757,12 +827,14 @@ impl TabData {
 
         let mut menu_items = vec![
             MenuItemFields::new(target.rename_label)
+                .with_icon(Icon::Pencil)
                 .with_on_select_action(WorkspaceAction::RenamePane(target.locator))
                 .into_item(),
         ];
         if has_custom_name {
             menu_items.push(
                 MenuItemFields::new(target.reset_label)
+                    .with_icon(Icon::ReverseLeft)
                     .with_on_select_action(WorkspaceAction::ResetPaneName(target.locator))
                     .into_item(),
             );
@@ -782,6 +854,7 @@ impl TabData {
         if ContextFlag::CloseWindow.is_enabled() || tabs_len != 1 {
             menu_items.push(
                 MenuItemFields::new("Close tab")
+                    .with_icon(Icon::X)
                     .with_on_select_action(WorkspaceAction::CloseTab(index))
                     .into_item(),
             );
@@ -789,6 +862,7 @@ impl TabData {
         if tabs_len > 1 {
             menu_items.push(
                 MenuItemFields::new("Close other tabs")
+                    .with_icon(Icon::XCircle)
                     .with_on_select_action(WorkspaceAction::CloseOtherTabs(index))
                     .into_item(),
             );
@@ -801,6 +875,7 @@ impl TabData {
                 } else {
                     "Close Tabs to the Right"
                 })
+                .with_icon(Icon::Trash)
                 .with_on_select_action(WorkspaceAction::CloseTabsRight(index))
                 .into_item(),
             );
@@ -814,6 +889,7 @@ impl TabData {
         }
         vec![
             MenuItemFields::new("Save as new config")
+                .with_icon(Icon::Save)
                 .with_on_select_action(WorkspaceAction::SaveCurrentTabAsNewConfig(index))
                 .into_item(),
         ]
@@ -825,13 +901,18 @@ impl TabData {
             return vec![];
         }
 
-        let (label, action) = if self.pinned {
-            ("Unpin tab", WorkspaceAction::UnpinTab(index))
+        let (label, icon, action) = if self.pinned {
+            (
+                "Unpin tab",
+                Icon::PinFilled,
+                WorkspaceAction::UnpinTab(index),
+            )
         } else {
-            ("Pin tab", WorkspaceAction::PinTab(index))
+            ("Pin tab", Icon::Pin, WorkspaceAction::PinTab(index))
         };
         vec![
             MenuItemFields::new(label)
+                .with_icon(icon)
                 .with_on_select_action(action)
                 .into_item(),
         ]
@@ -860,16 +941,22 @@ impl TabData {
         if show_new_group {
             menu_items.push(
                 MenuItemFields::new("New group with tab")
+                    .with_icon(Icon::LayersThree01)
                     .with_on_select_action(WorkspaceAction::NewTabGroupFromTab(index))
                     .into_item(),
             );
         }
         if show_move_to_group {
-            menu_items.push(MenuItemFields::new_submenu(MOVE_TO_GROUP_LABEL).into_item());
+            menu_items.push(
+                MenuItemFields::new_submenu(MOVE_TO_GROUP_LABEL)
+                    .with_icon(Icon::Move)
+                    .into_item(),
+            );
         }
         if show_remove_from_group {
             menu_items.push(
                 MenuItemFields::new("Remove from group")
+                    .with_icon(Icon::MinusCircle)
                     .with_on_select_action(WorkspaceAction::RemoveTabFromGroup(index))
                     .into_item(),
             );
@@ -1866,13 +1953,7 @@ impl<'a> TabComponent<'a> {
                 Fill::None
             };
 
-            let border = if is_active {
-                internal_colors::fg_overlay_4(theme)
-            } else {
-                internal_colors::fg_overlay_3(theme)
-            };
-
-            (bg, border)
+            (bg, theme.outline())
         } else {
             let tab_opacity = if is_active || is_hovered {
                 BRASA_2_HOVERED_TAB_COLOR_OPACITY
@@ -2136,7 +2217,9 @@ impl<'a> TabComponent<'a> {
             tab = tab.with_border(
                 Border::all(1.)
                     // We only include a left border on the very first tab to avoid double borders.
-                    .with_sides(false, is_first_tab, false, true)
+                    // An active first tab leaves it out: its fill already ends on that edge, in
+                    // the same color as the line.
+                    .with_sides(false, is_first_tab && !is_active, false, true)
                     .with_border_fill(border_fill),
             );
         } else {

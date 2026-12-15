@@ -809,6 +809,9 @@ pub enum FeatureFlag {
     /// login-gated features are disabled until they sign in.
     SkipFirebaseAnonymousUser,
 
+    /// Enables Brasa Drive: its tools panel tab, its settings and its search results.
+    BrasaDrive,
+
     /// Enables tab configs — user-definable TOML templates for launching custom tab layouts.
     TabConfigs,
 

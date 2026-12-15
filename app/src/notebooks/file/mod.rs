@@ -41,7 +41,7 @@ use crate::appearance::Appearance;
 #[cfg(feature = "local_fs")]
 use crate::code::editor_management::CodeSource;
 use crate::editor::InteractionState;
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::notebooks::editor::model::NotebooksEditorModel;
 use crate::notebooks::editor::rich_text_styles;
 use crate::pane_group::focus_state::PaneFocusHandle;
@@ -1210,6 +1210,7 @@ impl BackingView for FileNotebookView {
             actions.push(MenuItem::Separator);
             actions.push(
                 MenuItemFields::new("Refresh file")
+                    .with_tinted_icon(Icon::Refresh, MenuIconTint::Green)
                     .with_on_select_action(FileNotebookAction::ReloadFile)
                     .into_item(),
             );
@@ -1220,12 +1221,14 @@ impl BackingView for FileNotebookView {
                 // not duplicated here. "Open in editor" stays available for local files.
                 actions.push(
                     MenuItemFields::new("Open in editor")
+                        .with_tinted_icon(Icon::Code1, MenuIconTint::Accent)
                         .with_on_select_action(FileNotebookAction::OpenInEditor)
                         .into_item(),
                 );
                 actions.extend([
                     MenuItem::Separator,
                     MenuItemFields::new("Copy file path")
+                        .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                         .with_on_select_action(FileNotebookAction::CopyFilePath)
                         .into_item(),
                 ]);

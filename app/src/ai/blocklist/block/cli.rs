@@ -75,7 +75,7 @@ use crate::ai::execution_profiles::profiles::{
 use crate::code::editor::view::{CodeEditorEvent, CodeEditorRenderOptions, CodeEditorView};
 use crate::code::editor_management::CodeSource;
 use crate::editor::InteractionState;
-use crate::menu::{Event as MenuEvent, Menu, MenuItemFields, MenuVariant};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItemFields, MenuVariant};
 use crate::server::telemetry::TelemetryEvent;
 use crate::settings::AISettings;
 use crate::settings_view::SettingsSection;
@@ -302,10 +302,12 @@ impl CLISubagentView {
             menu.set_items(
                 vec![
                     MenuItemFields::new("Accept".to_string())
+                        .with_tinted_icon(Icon::Check, MenuIconTint::Green)
                         .with_key_shortcut_label(Some(ACCEPT_KEYSTROKE.displayed()))
                         .with_on_select_action(CLISubagentAction::ExecuteBlockedAction)
                         .into_item(),
                     MenuItemFields::new("Auto-approve".to_string())
+                        .with_tinted_icon(Icon::FastForward, MenuIconTint::Magenta)
                         .with_key_shortcut_label(Some(AUTO_APPROVE_KEYSTROKE.displayed()))
                         .with_on_select_action(CLISubagentAction::ExecuteAndAutoApprove)
                         .into_item(),

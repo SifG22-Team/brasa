@@ -5,8 +5,9 @@ use brasaui::{EntityId, UpdateView, ViewContext};
 use itertools::{Either, Itertools};
 
 use super::{Workspace, group_member_indices};
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::tab::{MOVE_TO_GROUP_LABEL, TabData};
+use crate::ui_components::icons::Icon;
 use crate::workspace::action::{TabContextMenuAnchor, WorkspaceAction};
 use crate::workspace::tab_group::{TabGroup, TabGroupId};
 use crate::workspace::util::PaneViewLocator;
@@ -526,6 +527,7 @@ impl Workspace {
         let shared_group = self.selection_shared_group();
         let mut menu_items = vec![
             MenuItemFields::new("Create group from tabs")
+                .with_tinted_icon(Icon::LayersThree01, MenuIconTint::Magenta)
                 .with_on_select_action(WorkspaceAction::NewTabGroupFromSelectedTabs)
                 .into_item(),
         ];
@@ -534,6 +536,7 @@ impl Workspace {
         if shared_group.is_some() {
             menu_items.push(
                 MenuItemFields::new("Remove from group")
+                    .with_tinted_icon(Icon::MinusCircle, MenuIconTint::Magenta)
                     .with_on_select_action(WorkspaceAction::RemoveSelectedTabsFromGroup)
                     .into_item(),
             );
@@ -545,7 +548,11 @@ impl Workspace {
             .keys()
             .any(|group_id| Some(*group_id) != shared_group);
         if has_destination_group {
-            menu_items.push(MenuItemFields::new_submenu(MOVE_TO_GROUP_LABEL).into_item());
+            menu_items.push(
+                MenuItemFields::new_submenu(MOVE_TO_GROUP_LABEL)
+                    .with_tinted_icon(Icon::Move, MenuIconTint::Magenta)
+                    .into_item(),
+            );
         }
         menu_items
     }

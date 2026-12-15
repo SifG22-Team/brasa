@@ -66,7 +66,7 @@ use crate::editor::{
     PlainTextEditorViewAction as EditorAction, PropagateAndNoOpNavigationKeys,
     SingleLineEditorOptions, TextOptions, TextStyleOperation,
 };
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::network::NetworkStatus;
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::pane::view;
@@ -3185,6 +3185,7 @@ impl BackingView for WorkflowView {
                 MenuItemFields::new("Copy link")
                     .with_on_select_action(WorkflowAction::CopyLink(link))
                     .with_icon(Icon::Link)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
         }
@@ -3197,6 +3198,7 @@ impl BackingView for WorkflowView {
                 MenuItemFields::new("Open on Desktop")
                     .with_on_select_action(WorkflowAction::OpenLinkOnDesktop(url))
                     .with_icon(Icon::Laptop)
+                    .with_icon_tint(MenuIconTint::Blue)
                     .into_item(),
             );
         }
@@ -3209,6 +3211,7 @@ impl BackingView for WorkflowView {
                 MenuItemFields::new("Duplicate")
                     .with_on_select_action(WorkflowAction::Duplicate)
                     .with_icon(Icon::Duplicate)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
         }
@@ -3222,6 +3225,7 @@ impl BackingView for WorkflowView {
                 MenuItemFields::new("Trash")
                     .with_on_select_action(WorkflowAction::Trash)
                     .with_icon(Icon::Trash)
+                    .with_icon_tint(MenuIconTint::Red)
                     .into_item(),
             );
         }

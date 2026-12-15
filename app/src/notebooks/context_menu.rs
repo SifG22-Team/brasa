@@ -12,9 +12,10 @@ use super::editor::keys::custom_action_to_display;
 use super::editor::view::RichTextEditorView;
 use super::telemetry::ActionEntrypoint;
 use crate::editor::EditorView;
-use crate::menu::{self, Menu, MenuItem, MenuItemFields};
+use crate::menu::{self, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::{PaneEvent, SplitPaneState};
+use crate::ui_components::icons::Icon;
 use crate::util::bindings::{
     CustomAction, keybinding_name_to_display_string, trigger_to_keystroke,
 };
@@ -129,18 +130,21 @@ where
 
         if has_selection && can_edit {
             let item = MenuItemFields::new("Cut")
+                .with_tinted_icon(Icon::Minus, MenuIconTint::Cyan)
                 .with_on_select_action(V::Action::from(ContextMenuAction::CutSelectedText))
                 .with_key_shortcut_label(custom_action_to_display(CustomAction::Cut));
             items.push(item.into_item());
         }
         if has_selection {
             let item = MenuItemFields::new("Copy")
+                .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                 .with_on_select_action(V::Action::from(ContextMenuAction::CopySelectedText))
                 .with_key_shortcut_label(custom_action_to_display(CustomAction::Copy));
             items.push(item.into_item());
         }
         if can_edit {
             let item = MenuItemFields::new("Paste")
+                .with_tinted_icon(Icon::Import, MenuIconTint::Cyan)
                 .with_on_select_action(V::Action::from(ContextMenuAction::Paste))
                 .with_key_shortcut_label(custom_action_to_display(CustomAction::Paste));
             items.push(item.into_item());
@@ -153,6 +157,7 @@ where
             }
             items.push(
                 MenuItemFields::new("Copy file path")
+                    .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                     .with_on_select_action(V::Action::from(ContextMenuAction::CopyFilePath))
                     .into_item(),
             );
@@ -180,6 +185,7 @@ where
         if ContextFlag::CreateNewSession.is_enabled() {
             items.extend([
                 MenuItemFields::new("Split pane right")
+                    .with_tinted_icon(Icon::ArrowRight, MenuIconTint::Accent)
                     .with_on_select_action(V::Action::from(ContextMenuAction::EmitPaneEvent(
                         PaneEvent::SplitRight(None),
                     )))
@@ -189,6 +195,7 @@ where
                     ))
                     .into_item(),
                 MenuItemFields::new("Split pane left")
+                    .with_tinted_icon(Icon::ArrowLeft, MenuIconTint::Accent)
                     .with_on_select_action(V::Action::from(ContextMenuAction::EmitPaneEvent(
                         PaneEvent::SplitLeft(None),
                     )))
@@ -198,6 +205,7 @@ where
                     ))
                     .into_item(),
                 MenuItemFields::new("Split pane down")
+                    .with_tinted_icon(Icon::ArrowDown, MenuIconTint::Accent)
                     .with_on_select_action(V::Action::from(ContextMenuAction::EmitPaneEvent(
                         PaneEvent::SplitDown(None),
                     )))
@@ -207,6 +215,7 @@ where
                     ))
                     .into_item(),
                 MenuItemFields::new("Split pane up")
+                    .with_tinted_icon(Icon::ArrowUp, MenuIconTint::Accent)
                     .with_on_select_action(V::Action::from(ContextMenuAction::EmitPaneEvent(
                         PaneEvent::SplitUp(None),
                     )))
@@ -238,6 +247,7 @@ where
 
             items.push(
                 MenuItemFields::new("Close pane")
+                    .with_tinted_icon(Icon::X, MenuIconTint::Red)
                     .with_on_select_action(V::Action::from(ContextMenuAction::EmitPaneEvent(
                         PaneEvent::Close,
                     )))

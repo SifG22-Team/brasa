@@ -70,7 +70,7 @@ use crate::drive::panel::DrivePanelAction;
 use crate::editor::{EditorView, Event as EditorEvent, SingleLineEditorOptions};
 use crate::env_vars::CloudEnvVarCollection;
 use crate::features::FeatureFlag;
-use crate::menu::{Event, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::network::NetworkStatus;
 use crate::notebooks::CloudNotebookModel;
 use crate::server::cloud_objects::update_manager::{
@@ -3755,6 +3755,7 @@ impl DriveIndex {
                             None,
                         ))
                         .with_icon(Icon::Folder)
+                        .with_icon_tint(MenuIconTint::Accent)
                         .into_item(),
                 );
             }
@@ -3767,6 +3768,7 @@ impl DriveIndex {
                         None,
                     ))
                     .with_icon(Icon::Workflow)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
 
@@ -3779,6 +3781,7 @@ impl DriveIndex {
                             None,
                         ))
                         .with_icon(Icon::Prompt)
+                        .with_icon_tint(MenuIconTint::Accent)
                         .into_item(),
                 );
             }
@@ -3793,6 +3796,7 @@ impl DriveIndex {
                         None,
                     ))
                     .with_icon(Icon::Notebook)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
 
@@ -3804,6 +3808,7 @@ impl DriveIndex {
                         None,
                     ))
                     .with_icon(Icon::EnvVarCollection)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
 
@@ -3814,6 +3819,7 @@ impl DriveIndex {
                         initial_folder_id: None,
                     })
                     .with_icon(Icon::Import)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
 
@@ -4509,6 +4515,7 @@ impl DriveIndex {
                                     Some(*folder_id),
                                 ))
                                 .with_icon(Icon::Folder)
+                                .with_icon_tint(MenuIconTint::Accent)
                                 .into_item(),
                         );
                         menu_items.push(
@@ -4519,6 +4526,7 @@ impl DriveIndex {
                                     Some(*folder_id),
                                 ))
                                 .with_icon(Icon::Workflow)
+                                .with_icon_tint(MenuIconTint::Accent)
                                 .into_item(),
                         );
 
@@ -4531,6 +4539,7 @@ impl DriveIndex {
                                         Some(*folder_id),
                                     ))
                                     .with_icon(Icon::Prompt)
+                                    .with_icon_tint(MenuIconTint::Accent)
                                     .into_item(),
                             );
                         }
@@ -4545,6 +4554,7 @@ impl DriveIndex {
                                     Some(*folder_id),
                                 ))
                                 .with_icon(Icon::Notebook)
+                                .with_icon_tint(MenuIconTint::Accent)
                                 .into_item(),
                         );
 
@@ -4556,6 +4566,7 @@ impl DriveIndex {
                                     Some(*folder_id),
                                 ))
                                 .with_icon(Icon::EnvVarCollection)
+                                .with_icon_tint(MenuIconTint::Accent)
                                 .into_item(),
                         );
 
@@ -4573,6 +4584,7 @@ impl DriveIndex {
                                     },
                                 )
                                 .with_icon(Icon::Rename)
+                                .with_icon_tint(MenuIconTint::Green)
                                 .into_item(),
                         );
                     }
@@ -4587,6 +4599,7 @@ impl DriveIndex {
                                 object_link,
                             ))
                             .with_icon(Icon::Link)
+                            .with_icon_tint(MenuIconTint::Blue)
                             .into_item(),
                     );
                     if editability.can_edit() {
@@ -4596,6 +4609,7 @@ impl DriveIndex {
                                     brasa_drive_item_id: *brasa_drive_item_id,
                                 })
                                 .with_icon(Icon::Share)
+                                .with_icon_tint(MenuIconTint::Blue)
                                 .into_item(),
                         );
                     }
@@ -4609,6 +4623,7 @@ impl DriveIndex {
                                 initial_folder_id: Some(*folder_id),
                             })
                             .with_icon(Icon::Import)
+                            .with_icon_tint(MenuIconTint::Accent)
                             .into_item(),
                     );
                 }
@@ -4618,6 +4633,7 @@ impl DriveIndex {
                             CloudObjectLocation::Folder(*folder_id),
                         ))
                         .with_icon(Icon::ListCollapsed)
+                        .with_icon_tint(MenuIconTint::Yellow)
                         .into_item(),
                 );
 
@@ -4631,6 +4647,7 @@ impl DriveIndex {
                                 cloud_object_type_and_id: *cloud_object_type_and_id,
                             })
                             .with_icon(Icon::Minus)
+                            .with_icon_tint(MenuIconTint::Red)
                             .into_item(),
                     )
                 }
@@ -4644,6 +4661,7 @@ impl DriveIndex {
                                 *cloud_object_type_and_id,
                             ))
                             .with_icon(Icon::Refresh)
+                            .with_icon_tint(MenuIconTint::Green)
                             .into_item(),
                     );
 
@@ -4654,6 +4672,7 @@ impl DriveIndex {
                                     server_id,
                                 ))
                                 .with_icon(Icon::ReverseLeft)
+                                .with_icon_tint(MenuIconTint::Red)
                                 .into_item(),
                         );
                     }
@@ -4676,6 +4695,7 @@ impl DriveIndex {
                                     ai_document_id,
                                 ))
                                 .with_icon(Icon::Paperclip)
+                                .with_icon_tint(MenuIconTint::Magenta)
                                 .into_item(),
                         );
                     }
@@ -4728,6 +4748,7 @@ impl DriveIndex {
                                     *cloud_object_type_and_id,
                                 ))
                                 .with_icon(Icon::CopyMenuItem)
+                                .with_icon_tint(MenuIconTint::Cyan)
                                 .into_item(),
                         );
                         if workflow.model().data.is_agent_mode_workflow() {
@@ -4737,6 +4758,7 @@ impl DriveIndex {
                                         *cloud_object_type_and_id,
                                     ))
                                     .with_icon(Icon::CopyMenuItem)
+                                    .with_icon_tint(MenuIconTint::Cyan)
                                     .into_item(),
                             );
                         }
@@ -4750,6 +4772,7 @@ impl DriveIndex {
                                     *cloud_object_type_and_id,
                                 ))
                                 .with_icon(Icon::CopyMenuItem)
+                                .with_icon_tint(MenuIconTint::Cyan)
                                 .into_item(),
                         );
                         menu_items.push(
@@ -4760,6 +4783,7 @@ impl DriveIndex {
                                     ),
                                 )
                                 .with_icon(Icon::Terminal)
+                                .with_icon_tint(MenuIconTint::Green)
                                 .into_item(),
                         );
                     }
@@ -4787,6 +4811,7 @@ impl DriveIndex {
                                                 new_space: *space,
                                             })
                                             .with_icon(Icon::Move)
+                                            .with_icon_tint(MenuIconTint::Green)
                                             .into_item(),
                                     ),
                                 }
@@ -4814,6 +4839,7 @@ impl DriveIndex {
                                         DriveIndexAction::CopyObjectLinkToClipboard(object_link),
                                     )
                                     .with_icon(Icon::Link)
+                                    .with_icon_tint(MenuIconTint::Blue)
                                     .into_item(),
                             );
                         }
@@ -4824,6 +4850,7 @@ impl DriveIndex {
                                         brasa_drive_item_id: *brasa_drive_item_id,
                                     })
                                     .with_icon(Icon::Share)
+                                    .with_icon_tint(MenuIconTint::Blue)
                                     .into_item(),
                             );
                         }
@@ -4842,6 +4869,7 @@ impl DriveIndex {
                                         DriveIndexAction::OpenObjectLinkOnDesktop(url),
                                     )
                                     .with_icon(Icon::Laptop)
+                                    .with_icon_tint(MenuIconTint::Blue)
                                     .into_item(),
                             );
                         }
@@ -4855,6 +4883,7 @@ impl DriveIndex {
                                         *cloud_object_type_and_id,
                                     ))
                                     .with_icon(Icon::Duplicate)
+                                    .with_icon_tint(MenuIconTint::Cyan)
                                     .into_item(),
                             );
                         }
@@ -4870,6 +4899,7 @@ impl DriveIndex {
                                 *cloud_object_type_and_id,
                             ))
                             .with_icon(Icon::Download)
+                            .with_icon_tint(MenuIconTint::Accent)
                             .into_item(),
                     )
                 }
@@ -4881,6 +4911,7 @@ impl DriveIndex {
                                 cloud_object_type_and_id: *cloud_object_type_and_id,
                             })
                             .with_icon(Icon::Minus)
+                            .with_icon_tint(MenuIconTint::Red)
                             .into_item(),
                     )
                 }
@@ -4896,6 +4927,7 @@ impl DriveIndex {
                         cloud_object_type_and_id: *cloud_object_type_and_id,
                     })
                     .with_icon(Icon::Trash)
+                    .with_icon_tint(MenuIconTint::Red)
                     .into_item(),
             );
         }
@@ -4912,9 +4944,9 @@ impl DriveIndex {
         prefer_open: bool,
     ) -> MenuItemFields<DriveIndexAction> {
         if (FeatureFlag::SharedWithMe.is_enabled() && !editability.can_edit()) || prefer_open {
-            MenuItemFields::new("Open").with_icon(Icon::Eye)
+            MenuItemFields::new("Open").with_tinted_icon(Icon::Eye, MenuIconTint::Accent)
         } else {
-            MenuItemFields::new("Edit").with_icon(Icon::Rename)
+            MenuItemFields::new("Edit").with_tinted_icon(Icon::Rename, MenuIconTint::Green)
         }
     }
 
@@ -4944,6 +4976,7 @@ impl DriveIndex {
                         *cloud_object_type_and_id,
                     ))
                     .with_icon(Icon::Refresh)
+                    .with_icon_tint(MenuIconTint::Green)
                     .into_item(),
             );
 
@@ -4952,6 +4985,7 @@ impl DriveIndex {
                     MenuItemFields::new("Revert to server")
                         .with_on_select_action(DriveIndexAction::RevertFailedObject(server_id))
                         .with_icon(Icon::ReverseLeft)
+                        .with_icon_tint(MenuIconTint::Red)
                         .into_item(),
                 );
             }
@@ -4965,6 +4999,7 @@ impl DriveIndex {
                             cloud_object_type_and_id: *cloud_object_type_and_id,
                         })
                         .with_icon(Icon::ReverseLeft)
+                        .with_icon_tint(MenuIconTint::Green)
                         .into_item(),
                 );
             }
@@ -4975,6 +5010,7 @@ impl DriveIndex {
                             cloud_object_type_and_id: *cloud_object_type_and_id,
                         })
                         .with_icon(Icon::AlertTriangle)
+                        .with_icon_tint(MenuIconTint::Red)
                         .into_item(),
                 );
             }
@@ -5048,6 +5084,7 @@ impl DriveIndex {
                     CloudObjectLocation::Space(*space),
                 ))
                 .with_icon(Icon::ListCollapsed)
+                .with_icon_tint(MenuIconTint::Yellow)
                 .into_item(),
         ];
 

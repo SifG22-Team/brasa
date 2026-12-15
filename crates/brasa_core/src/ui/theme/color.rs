@@ -329,12 +329,6 @@ impl BrasaTheme {
 
     /// We apply an overlay over the terminal view background. The default overlay opacity is low
     /// so it doesn't conflict with window opacity adjustments.
-    pub fn restored_blocks_overlay(&self) -> Fill {
-        fg_overlay_2(self)
-    }
-
-    /// We apply an overlay over the terminal view background. The default overlay opacity is low
-    /// so it doesn't conflict with window opacity adjustments.
     pub fn restored_ai_blocks_overlay(&self) -> Fill {
         fg_overlay_3(self)
     }

@@ -40,7 +40,7 @@ use crate::editor::{
     EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys,
     PropagateHorizontalNavigationKeys, SingleLineEditorOptions, TextOptions,
 };
-use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event as MenuEvent, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::server::telemetry::SharingDialogSource;
 use crate::view_components::DismissibleToast;
 use crate::view_components::action_button::{ActionButton, ButtonSize, SecondaryTheme};
@@ -1043,6 +1043,7 @@ impl TypedActionView for ConversationListView {
                     };
 
                     let mut delete_item = MenuItemFields::new("Delete")
+                        .with_tinted_icon(Icon::Trash, MenuIconTint::Red)
                         .with_override_text_color(Appearance::as_ref(ctx).theme().ansi_fg_red())
                         .with_on_select_action(ConversationListViewAction::DeleteFromOverflowMenu {
                             conversation_id,
@@ -1057,6 +1058,7 @@ impl TypedActionView for ConversationListView {
                     let share_item = if entry.capabilities.can_share {
                         Some(
                             MenuItemFields::new("Share conversation")
+                                .with_tinted_icon(Icon::Share, MenuIconTint::Blue)
                                 .with_on_select_action(
                                     ConversationListViewAction::OpenShareDialog { conversation_id },
                                 )
@@ -1071,6 +1073,7 @@ impl TypedActionView for ConversationListView {
                         if entry.capabilities.can_fork_locally {
                             Some([
                                 MenuItemFields::new("Fork in new pane")
+                                    .with_tinted_icon(Icon::ArrowSplit, MenuIconTint::Accent)
                                     .with_on_select_action(
                                         ConversationListViewAction::ForkConversation {
                                             conversation_id,
@@ -1079,6 +1082,7 @@ impl TypedActionView for ConversationListView {
                                     )
                                     .into_item(),
                                 MenuItemFields::new("Fork in new tab")
+                                    .with_tinted_icon(Icon::Plus, MenuIconTint::Accent)
                                     .with_on_select_action(
                                         ConversationListViewAction::ForkConversation {
                                             conversation_id,

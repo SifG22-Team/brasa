@@ -2408,16 +2408,6 @@ impl BlockListElement {
         ctx: &mut PaintContext,
     ) {
         let block_height = block.height(transcript_scope).as_f64() as f32 * cell_size.y();
-        if block.is_restored()
-            && (!FeatureFlag::AgentView.is_enabled() || !transcript_scope.is_conversation())
-        {
-            ctx.scene
-                .draw_rect_with_hit_recording(RectF::new(
-                    grid_origin,
-                    Vector2F::new(bounds.width(), block_height),
-                ))
-                .with_background(brasa_theme.restored_blocks_overlay());
-        }
 
         let mut did_render_ai_stripe = false;
         if !FeatureFlag::AgentView.is_enabled()
@@ -3465,7 +3455,7 @@ impl Element for BlockListElement {
                         .with_style(Properties::default().weight(self.font_weight))
                         .with_color(
                             self.brasa_theme
-                                .main_text_color(self.brasa_theme.background())
+                                .sub_text_color(self.brasa_theme.background())
                                 .into_solid(),
                         )
                         .finish(),
@@ -4292,12 +4282,6 @@ impl Element for BlockListElement {
                         vec2f(bounds.width(), 1.),
                     ));
                     border.with_background(self.brasa_theme.outline());
-
-                    let rect = ctx.scene.draw_rect_with_hit_recording(RectF::new(
-                        grid_origin,
-                        vec2f(bounds.width(), *height),
-                    ));
-                    rect.with_background(self.brasa_theme.restored_blocks_overlay());
 
                     // Offset the text by the half of the remaining space between the separator height
                     // and the font line height to center it vertically.

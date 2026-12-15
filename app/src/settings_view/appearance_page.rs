@@ -3685,6 +3685,10 @@ impl SettingsWidget for ToolsPanelBrasaDriveWidget {
         "tools panel tabs brasa drive left panel visibility"
     }
 
+    fn should_render(&self, _app: &AppContext) -> bool {
+        FeatureFlag::BrasaDrive.is_enabled()
+    }
+
     fn render(
         &self,
         _view: &Self::View,

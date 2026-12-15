@@ -60,7 +60,7 @@ use crate::editor::{
     SingleLineEditorOptions, TextColors, TextOptions,
 };
 use crate::features::FeatureFlag;
-use crate::menu::{MenuItem, MenuItemFields};
+use crate::menu::{MenuIconTint, MenuItem, MenuItemFields};
 use crate::network::{NetworkStatus, NetworkStatusEvent};
 use crate::notebooks::CloudNotebook;
 use crate::notebooks::editor::model::NotebooksEditorModel;
@@ -1397,6 +1397,7 @@ impl NotebookView {
                                     new_space: *space,
                                 })
                                 .with_icon(Icon::Move)
+                                .with_icon_tint(MenuIconTint::Green)
                                 .into_item()
                         }));
                     }
@@ -1411,6 +1412,7 @@ impl NotebookView {
                 MenuItemFields::new("Attach to active session")
                     .with_on_select_action(NotebookAction::AttachPlanAsContext(ai_document_id))
                     .with_icon(icons::Icon::Paperclip)
+                    .with_icon_tint(MenuIconTint::Magenta)
                     .into_item(),
             );
         }
@@ -1421,6 +1423,7 @@ impl NotebookView {
                 MenuItemFields::new("Copy link")
                     .with_on_select_action(NotebookAction::CopyLink(link))
                     .with_icon(icons::Icon::Link)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
         }
@@ -1438,6 +1441,7 @@ impl NotebookView {
                 MenuItemFields::new("Open on Desktop")
                     .with_on_select_action(NotebookAction::OpenLinkOnDesktop(url))
                     .with_icon(icons::Icon::Laptop)
+                    .with_icon_tint(MenuIconTint::Blue)
                     .into_item(),
             );
         }
@@ -1448,6 +1452,7 @@ impl NotebookView {
                 MenuItemFields::new("Duplicate")
                     .with_on_select_action(NotebookAction::Duplicate)
                     .with_icon(icons::Icon::Duplicate)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
         }
@@ -1458,6 +1463,7 @@ impl NotebookView {
                 MenuItemFields::new("Export")
                     .with_on_select_action(NotebookAction::Export)
                     .with_icon(icons::Icon::Download)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
         }
@@ -1470,6 +1476,7 @@ impl NotebookView {
                 MenuItemFields::new("Trash")
                     .with_on_select_action(NotebookAction::Trash)
                     .with_icon(icons::Icon::Trash)
+                    .with_icon_tint(MenuIconTint::Red)
                     .into_item(),
             );
         }

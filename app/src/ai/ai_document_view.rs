@@ -34,7 +34,7 @@ use crate::drive::CloudObjectTypeAndId;
 use crate::drive::items::BrasaDriveItemId;
 use crate::drive::sharing::ShareableObject;
 use crate::editor::InteractionState;
-use crate::menu::{Menu, MenuItem, MenuItemFields};
+use crate::menu::{Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::notebooks::editor::model::NotebooksEditorModel;
 use crate::notebooks::editor::rich_text_styles;
 use crate::notebooks::editor::view::{EditorViewEvent, RichTextEditorConfig, RichTextEditorView};
@@ -1331,12 +1331,14 @@ impl BackingView for AIDocumentView {
                 MenuItemFields::new("Copy link")
                     .with_on_select_action(AIDocumentAction::CopyLink(link))
                     .with_icon(Icon::Link)
+                    .with_icon_tint(MenuIconTint::Cyan)
                     .into_item(),
             );
             menu_items.push(
                 MenuItemFields::new("Show in Brasa Drive")
                     .with_on_select_action(AIDocumentAction::ShowInBrasaDrive)
                     .with_icon(Icon::BrasaDrive)
+                    .with_icon_tint(MenuIconTint::Blue)
                     .into_item(),
             );
         }
@@ -1345,6 +1347,7 @@ impl BackingView for AIDocumentView {
             MenuItemFields::new("Copy as Markdown")
                 .with_on_select_action(AIDocumentAction::CopyAsMarkdown)
                 .with_icon(Icon::Copy)
+                .with_icon_tint(MenuIconTint::Cyan)
                 .into_item(),
         );
 
@@ -1354,6 +1357,7 @@ impl BackingView for AIDocumentView {
                 crate::menu::MenuItemFields::new("Save as markdown file")
                     .with_on_select_action(AIDocumentAction::Export)
                     .with_icon(Icon::Download)
+                    .with_icon_tint(MenuIconTint::Accent)
                     .into_item(),
             );
         }
@@ -1363,6 +1367,7 @@ impl BackingView for AIDocumentView {
             MenuItemFields::new("Attach to active session")
                 .with_on_select_action(AIDocumentAction::AttachToActiveSession)
                 .with_icon(Icon::Paperclip)
+                .with_icon_tint(MenuIconTint::Magenta)
                 .into_item(),
         );
 
@@ -1371,6 +1376,7 @@ impl BackingView for AIDocumentView {
             MenuItemFields::new("Copy plan ID")
                 .with_on_select_action(AIDocumentAction::CopyPlanId)
                 .with_icon(Icon::Copy)
+                .with_icon_tint(MenuIconTint::Cyan)
                 .into_item(),
         );
 

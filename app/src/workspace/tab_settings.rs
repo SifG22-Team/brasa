@@ -574,7 +574,7 @@ define_settings_group!(TabSettings, settings: [
     },
     show_tabs_in_title_bar: ShowTabsInTitleBar {
         type: bool,
-        default: false,
+        default: true,
         supported_platforms: SupportedPlatforms::ALL,
         sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),
         surface: settings::SettingSurfaces::GUI,
@@ -629,7 +629,7 @@ define_settings_group!(TabSettings, settings: [
     },
     vertical_tabs_panel_width: VerticalTabsPanelWidth {
         type: f32,
-        default: 248.,
+        default: 256.,
         supported_platforms: SupportedPlatforms::ALL,
         sync_to_cloud: SyncToCloud::Never,
         surface: settings::SettingSurfaces::GUI,

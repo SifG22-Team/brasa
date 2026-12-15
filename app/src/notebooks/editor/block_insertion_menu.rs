@@ -19,7 +19,7 @@ use crate::appearance::Appearance;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::cloud_object::{ObjectIdType, Space};
 use crate::drive::CloudObjectTypeAndId;
-use crate::menu::{self, Menu, MenuItemFields};
+use crate::menu::{self, Menu, MenuIconTint, MenuItemFields};
 use crate::notebooks::telemetry::EmbeddedObjectInfo;
 use crate::search::notebook_embedding::searcher::EmbeddingSearchItemAction;
 use crate::search::notebook_embedding::view::{EmbeddingSearchEvent, EmbeddingSearchMenu};
@@ -88,6 +88,7 @@ impl BlockInsertionMenuState {
             menu.add_item(
                 MenuItemFields::new(block_type.label())
                     .with_icon(block_type.icon())
+                    .with_icon_tint(MenuIconTint::Green)
                     .with_on_select_action(EditorViewAction::InsertBlock(
                         brasa_editor::content::text::BlockType::Text(block_type.into()),
                     ))
@@ -99,6 +100,7 @@ impl BlockInsertionMenuState {
             menu.add_item(
                 MenuItemFields::new("Embed")
                     .with_icon(Icon::EmbedBlock)
+                    .with_icon_tint(MenuIconTint::Green)
                     .with_on_select_action(EditorViewAction::OpenEmbeddedObjectSearch)
                     .into_item(),
             );
@@ -107,6 +109,7 @@ impl BlockInsertionMenuState {
         for block_type in BlockType::text_block_types() {
             let mut item_fields = MenuItemFields::new(block_type.label())
                 .with_icon(block_type.icon())
+                .with_icon_tint(MenuIconTint::Green)
                 .with_on_select_action(EditorViewAction::InsertBlock(
                     brasa_editor::content::text::BlockType::Text(block_type.into()),
                 ));
@@ -119,6 +122,7 @@ impl BlockInsertionMenuState {
         menu.add_item(
             MenuItemFields::new("Divider")
                 .with_icon(Icon::HorizontalRuleBlock)
+                .with_icon_tint(MenuIconTint::Green)
                 .with_on_select_action(EditorViewAction::InsertBlock(
                     brasa_editor::content::text::BlockType::Item(BufferBlockItem::HorizontalRule),
                 ))

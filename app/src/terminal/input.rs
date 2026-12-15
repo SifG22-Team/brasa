@@ -16504,7 +16504,7 @@ impl Input {
         }
 
         if is_udi_style_spacing {
-            bottom_padding = terminal_spacing.editor_bottom_padding - 4.;
+            bottom_padding = terminal_spacing.editor_bottom_padding - 10.;
         }
 
         let input_box = Container::new(

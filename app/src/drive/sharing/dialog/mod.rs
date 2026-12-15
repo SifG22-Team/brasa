@@ -39,7 +39,7 @@ use crate::cloud_object::model::persistence::{CloudModel, CloudModelEvent};
 use crate::cloud_object::model::view::CloudViewModel;
 use crate::cloud_object::{CloudObject, Owner, ServerGuestSubject};
 use crate::editor::PropagateAndNoOpNavigationKeys;
-use crate::menu::{self, Menu, MenuItem, MenuItemFields};
+use crate::menu::{self, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::server::cloud_objects::update_manager::{
     ObjectOperation, UpdateManager, UpdateManagerEvent,
 };
@@ -1048,6 +1048,7 @@ impl SharingDialog {
                     items.push(MenuItem::Separator);
                     items.push(
                         MenuItemFields::new("Remove")
+                            .with_tinted_icon(Icon::MinusCircle, MenuIconTint::Red)
                             .with_on_select_action(SharingDialogAction::RemoveGuest)
                             .with_disabled(inherited_access)
                             .into_item(),

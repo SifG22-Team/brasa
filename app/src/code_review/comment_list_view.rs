@@ -47,7 +47,7 @@ use crate::code_review::comments::{
     ReviewCommentBatch, ReviewCommentBatchEvent,
 };
 use crate::code_review::telemetry_event::CodeReviewTelemetryEvent;
-use crate::menu::{Event, Menu, MenuItem, MenuItemFields};
+use crate::menu::{Event, Menu, MenuIconTint, MenuItem, MenuItemFields};
 use crate::notebooks::editor::view::{EditorViewEvent, RichTextEditorView};
 use crate::send_telemetry_from_ctx;
 use crate::settings::AISettings;
@@ -1064,12 +1064,14 @@ impl CommentListView {
         let mut items = vec![
             MenuItemFields::new("Copy text")
                 .with_icon(Icon::Copy)
+                .with_icon_tint(MenuIconTint::Cyan)
                 .with_on_select_action(CommentListAction::CopyCommentText)
                 .into_item(),
         ];
 
         let mut edit_item = MenuItemFields::new("Edit")
             .with_icon(Icon::Pencil)
+            .with_icon_tint(MenuIconTint::Green)
             .with_on_select_action(CommentListAction::EditComment);
         if is_file_level || is_outdated {
             let tooltip_text = if is_file_level {
@@ -1085,6 +1087,7 @@ impl CommentListView {
             items.push(
                 MenuItemFields::new("View in GitHub")
                     .with_icon(Icon::Github)
+                    .with_icon_tint(MenuIconTint::Blue)
                     .with_on_select_action(CommentListAction::ViewInGitHub {
                         url: url.to_string(),
                     })
@@ -1095,6 +1098,7 @@ impl CommentListView {
         items.push(
             MenuItemFields::new("Remove")
                 .with_icon(Icon::Trash)
+                .with_icon_tint(MenuIconTint::Red)
                 .with_override_text_color(Fill::Solid(appearance.theme().ansi_fg_red()))
                 .with_override_icon_color(Fill::Solid(appearance.theme().ansi_fg_red()))
                 .with_on_select_action(CommentListAction::DeleteComment)

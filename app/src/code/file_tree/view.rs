@@ -43,7 +43,7 @@ use crate::code::active_file::{ActiveFileEvent, ActiveFileModel};
 use crate::code::buffer_location::LocalOrRemotePath;
 use crate::coding_panel_enablement_state::CodingPanelEnablementState;
 use crate::editor::{EditorOptions, EditorView, TextOptions};
-use crate::menu::{Menu, MenuItem, MenuItemFields};
+use crate::menu::{Menu, MenuIconTint, MenuItem, MenuItemFields};
 #[cfg(feature = "local_fs")]
 use crate::server::telemetry::CodePanelsFileOpenEntrypoint;
 use crate::server::telemetry::TelemetryEvent;
@@ -2345,11 +2345,13 @@ impl FileTreeView {
                     if !is_file_content_binary(&path_local) {
                         items.extend([
                             MenuItemFields::new("Open in new pane")
+                                .with_tinted_icon(Icon::ArrowSplit, MenuIconTint::Accent)
                                 .with_on_select_action(FileTreeAction::OpenInNewPane {
                                     id: id.clone(),
                                 })
                                 .into_item(),
                             MenuItemFields::new("Open in new tab")
+                                .with_tinted_icon(Icon::LinkExternal, MenuIconTint::Accent)
                                 .with_on_select_action(FileTreeAction::OpenInNewTab {
                                     id: id.clone(),
                                 })
@@ -2358,6 +2360,7 @@ impl FileTreeView {
                     } else {
                         items.push(
                             MenuItemFields::new("Open file")
+                                .with_tinted_icon(Icon::File, MenuIconTint::Accent)
                                 .with_on_select_action(FileTreeAction::ItemClicked {
                                     id: id.clone(),
                                 })
@@ -2368,6 +2371,7 @@ impl FileTreeView {
                 FileTreeItem::DirectoryHeader { .. } => {
                     items.push(
                         MenuItemFields::new("New file")
+                            .with_tinted_icon(Icon::Plus, MenuIconTint::Accent)
                             .with_on_select_action(FileTreeAction::NewFileBelowDirectory {
                                 id: id.clone(),
                             })
@@ -2377,6 +2381,7 @@ impl FileTreeView {
                     if self.has_terminal_session {
                         items.push(
                             MenuItemFields::new("cd to directory")
+                                .with_tinted_icon(Icon::Terminal, MenuIconTint::Green)
                                 .with_on_select_action(FileTreeAction::CDToDirectory {
                                     id: id.clone(),
                                 })
@@ -2385,6 +2390,7 @@ impl FileTreeView {
                     }
                     items.push(
                         MenuItemFields::new("Open in new tab")
+                            .with_tinted_icon(Icon::LinkExternal, MenuIconTint::Accent)
                             .with_on_select_action(FileTreeAction::OpenInNewTab { id: id.clone() })
                             .into_item(),
                     );
@@ -2400,6 +2406,7 @@ impl FileTreeView {
             };
             items.push(
                 MenuItemFields::new(open_text)
+                    .with_tinted_icon(Icon::Folder, MenuIconTint::Blue)
                     .with_on_select_action(FileTreeAction::OpenInFinder { id: id.clone() })
                     .into_item(),
             );
@@ -2410,11 +2417,13 @@ impl FileTreeView {
             if !is_repo_root_dir {
                 items.push(
                     MenuItemFields::new("Rename")
+                        .with_tinted_icon(Icon::Rename, MenuIconTint::Green)
                         .with_on_select_action(FileTreeAction::Rename { id: id.clone() })
                         .into_item(),
                 );
                 items.push(
                     MenuItemFields::new("Delete")
+                        .with_tinted_icon(Icon::Trash, MenuIconTint::Red)
                         .with_on_select_action(FileTreeAction::Delete { id: id.clone() })
                         .into_item(),
                 );
@@ -2427,6 +2436,7 @@ impl FileTreeView {
             }
             items.push(
                 MenuItemFields::new("Attach as context")
+                    .with_tinted_icon(Icon::Paperclip, MenuIconTint::Magenta)
                     .with_on_select_action(FileTreeAction::AttachAsContext { id: id.clone() })
                     .into_item(),
             );
@@ -2437,9 +2447,11 @@ impl FileTreeView {
         }
         items.extend([
             MenuItemFields::new("Copy path")
+                .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                 .with_on_select_action(FileTreeAction::CopyPath { id: id.clone() })
                 .into_item(),
             MenuItemFields::new("Copy relative path")
+                .with_tinted_icon(Icon::Copy, MenuIconTint::Cyan)
                 .with_on_select_action(FileTreeAction::CopyRelativePath { id: id.clone() })
                 .into_item(),
         ]);

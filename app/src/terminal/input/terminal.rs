@@ -16,7 +16,6 @@ use crate::appearance::Appearance;
 use crate::context_chips::spacing;
 use crate::features::FeatureFlag;
 use crate::settings::{AppEditorSettings, InputModeSettings};
-use crate::terminal::block_list_settings::BlockListSettings;
 use crate::terminal::block_list_viewport::InputMode;
 use crate::terminal::settings::TerminalSettings;
 use crate::terminal::view::TerminalAction;
@@ -80,7 +79,7 @@ impl Input {
         {
             column.add_child(
                 Container::new(Flex::row().finish())
-                    .with_margin_bottom(8.)
+                    .with_margin_bottom(2.)
                     .finish(),
             );
         }
@@ -149,18 +148,11 @@ impl Input {
             })
             .finish();
 
-        let show_block_dividers = *BlockListSettings::as_ref(app).show_block_dividers.value();
-
-        let input = if show_block_dividers {
-            Container::new(hoverable_input)
-                .with_border(
-                    Border::top(1.)
-                        .with_border_color(styles::default_border_color(appearance.theme())),
-                )
-                .finish()
-        } else {
-            hoverable_input
-        };
+        let input = Container::new(hoverable_input)
+            .with_border(
+                Border::top(1.).with_border_color(styles::default_border_color(appearance.theme())),
+            )
+            .finish();
 
         let mut column = Flex::column();
         let is_slash_commands = self.suggestions_mode_model.as_ref(app).is_slash_commands();

@@ -91,7 +91,7 @@ use crate::workspace::{
 };
 use crate::{FeatureFlag, send_telemetry_from_app_ctx};
 
-const PANEL_WIDTH: f32 = 248.;
+const PANEL_WIDTH: f32 = 256.;
 const MIN_PANEL_WIDTH: f32 = 200.;
 const MAX_PANEL_WIDTH_RATIO: f32 = 0.5;
 const DETAIL_SIDECAR_SECTION_PADDING: f32 = 12.;
@@ -107,7 +107,7 @@ const PIN_INDICATOR_ICON_SIZE: f32 = 16.;
 const PIN_INDICATOR_CORNER_INSET: f32 = 6.;
 const GROUP_ACTION_BUTTON_PADDING: f32 = 2.;
 const GROUP_ACTION_BUTTON_GAP: f32 = 2.;
-const ROW_CORNER_RADIUS: f32 = 4.;
+const ROW_CORNER_RADIUS: f32 = 6.;
 const TAB_GROUP_MEMBER_INDENT: f32 = 12.;
 const TAB_GROUP_ICON_SIZE: f32 = 16.;
 const TAB_GROUP_CONTENT_INSET: f32 = 4.;
@@ -441,12 +441,9 @@ fn render_pane_row_element(
             container = container.with_background(background);
         }
 
+        // A transparent border keeps the row the same size in every state.
         let pane: Box<dyn Element> = container
-            .with_border(Border::all(1.).with_border_fill(if is_selected {
-                internal_colors::fg_overlay_3(theme).into()
-            } else {
-                ElementFill::None
-            }))
+            .with_border(Border::all(1.).with_border_fill(ElementFill::None))
             .finish();
 
         // Pin indicator anchored at the visible pane's top-right corner. Pin
@@ -1304,15 +1301,15 @@ impl VerticalTabsPanelState {
 const CONTROL_BAR_VERTICAL_PADDING: f32 = 4.;
 const CONTROL_BAR_SPACING: f32 = 4.;
 const SEARCH_ICON_SIZE: f32 = 12.;
-const SEARCH_BAR_HEIGHT: f32 = 24.;
+const SEARCH_BAR_HEIGHT: f32 = 28.;
 /// One line of the search text. The editor draws its line at the top of whatever height it gets,
 /// so it gets just this much and the row centers it.
 const SEARCH_TEXT_HEIGHT: f32 = 15.;
-const CONTROL_BAR_BUTTON_RADIUS: Radius = Radius::Pixels(4.);
+const CONTROL_BAR_BUTTON_RADIUS: Radius = Radius::Pixels(7.);
 const SPLIT_BUTTON_HEIGHT: f32 = SEARCH_BAR_HEIGHT;
 const CONTROL_BAR_ROW_SPACING: f32 = 6.;
-const NEW_SESSION_BUTTON_HEIGHT: f32 = 28.;
-const STATUS_FILTER_HEIGHT: f32 = 22.;
+const NEW_SESSION_BUTTON_HEIGHT: f32 = 30.;
+const STATUS_FILTER_HEIGHT: f32 = 24.;
 pub(super) const VERTICAL_TABS_ADD_TAB_POSITION_ID: &str = "vertical_tabs_add_tab_button";
 pub(super) const VERTICAL_TABS_SETTINGS_BUTTON_POSITION_ID: &str = "vertical_tabs_settings_button";
 
@@ -1526,21 +1523,26 @@ fn render_new_session_button(
     appearance: &Appearance,
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
-    let main_text = theme.main_text_color(theme.background());
+    let label_color = theme.main_text_color(theme.background());
     let font = appearance.ui_font_family();
     Hoverable::new(state.new_session_mouse_state.clone(), |hover_state| {
         let icon = ConstrainedBox::new(
             BrasaIcon::NewConversation
-                .to_brasaui_icon(main_text)
+                .to_brasaui_icon(label_color)
                 .finish(),
         )
         .with_width(COMPACT_ICON_SIZE)
         .with_height(COMPACT_ICON_SIZE)
         .finish();
         let label = Text::new_inline("New session", font, 13.)
-            .with_color(main_text.into())
+            .with_color(label_color.into())
             .finish();
-        let mut container = Container::new(
+        let background = if hover_state.is_hovered() {
+            internal_colors::fg_overlay_3(theme)
+        } else {
+            internal_colors::fg_overlay_2(theme)
+        };
+        Container::new(
             ConstrainedBox::new(
                 Flex::row()
                     .with_main_axis_size(MainAxisSize::Max)
@@ -1553,12 +1555,10 @@ fn render_new_session_button(
             .with_height(NEW_SESSION_BUTTON_HEIGHT)
             .finish(),
         )
-        .with_horizontal_padding(6.)
-        .with_corner_radius(CornerRadius::with_all(CONTROL_BAR_BUTTON_RADIUS));
-        if hover_state.is_hovered() {
-            container = container.with_background(internal_colors::fg_overlay_2(theme));
-        }
-        container.finish()
+        .with_horizontal_padding(10.)
+        .with_corner_radius(CornerRadius::with_all(CONTROL_BAR_BUTTON_RADIUS))
+        .with_background(background)
+        .finish()
     })
     .on_click(|ctx, _, _| {
         ctx.dispatch_typed_action(WorkspaceAction::OpenAgentLauncher);
@@ -1658,7 +1658,7 @@ fn render_status_filter(
             )
             .with_corner_radius(CornerRadius::with_all(CONTROL_BAR_BUTTON_RADIUS));
             if is_selected {
-                container = container.with_background(internal_colors::fg_overlay_3(theme));
+                container = container.with_background(internal_colors::fg_overlay_2(theme));
             }
             container.finish()
         })
@@ -1967,9 +1967,7 @@ fn render_vertical_tabs_panel(
     // Wrap the panel in a `Hoverable` so right-clicking the empty area of the
     // vertical tabs panel opens the tab configs dropdown.
     let inner = Hoverable::new(state.panel_right_click_mouse_state.clone(), |_| {
-        Container::new(panel_with_popup)
-            .with_background(internal_colors::fg_overlay_1(theme))
-            .finish()
+        panel_with_popup
     })
     .on_click(|ctx, _, _| {
         ctx.dispatch_typed_action(WorkspaceAction::CancelActiveRename);
@@ -2408,7 +2406,6 @@ fn render_tab_group_internal(
             .current_workspace_state
             .is_agent_management_view_open;
     let has_top_border = tab_index > 0;
-    let is_first_tab = tab_index == 0;
     let is_last_tab = tab_index + 1 == workspace.tabs.len();
     let is_this_tab_dragging = tab.draggable_state.is_dragging();
     // Panes inherit multi-selection status from the tab they belong to.
@@ -2632,17 +2629,15 @@ fn render_tab_group_internal(
             );
             let background = if is_drag_target {
                 internal_colors::fg_overlay_2(theme)
-            } else if is_active || group_state.is_hovered() {
+            } else if group_state.is_hovered() {
                 internal_colors::fg_overlay_1(theme)
             } else {
                 ThemeFill::Solid(ColorU::transparent_black())
             };
             let mut container = Container::new(group.finish()).with_background(background);
-            if has_top_border || is_first_tab || is_last_tab {
+            if has_top_border {
                 container = container.with_border(
-                    Border::new(1.)
-                        .with_sides(has_top_border || is_first_tab, false, is_last_tab, false)
-                        .with_border_fill(internal_colors::fg_overlay_1(theme)),
+                    Border::top(1.).with_border_fill(internal_colors::fg_overlay_1(theme)),
                 );
             }
             if is_drag_target {

@@ -1,5 +1,11 @@
 # Novedades de Brasa
 
+## 0.6.0
+
+- **Color de acento y Brasita a tu gusto**: en *Settings → Appearance → Accent color* puedes cambiar el color de acento de Brasa (Theme, Brasa, Blue, Cyan, Green, Purple, Pink, Red y Gold) y recolorear al instante toda la interfaz, el panel *Agent usage* y la mascota Brasita.
+- **Contraste corregido en menús contextuales**: al pasar el ratón sobre una opción del menú (como *Close tab*), el icono adopta el mismo color de contraste que el texto para verse siempre con claridad sobre cualquier acento.
+- **Sin pantallas de inicio de sesión ni opciones de cuenta**: desaparece la pestaña *Agent conversations* que pedía iniciar sesión, el aviso de sesión caducada y las entradas de cuenta/nube en la paleta de comandos.
+
 ## 0.5.0
 
 - **Rediseño más sobrio**: un único fondo negro, una sola familia de grises, pestañas planas arriba y líneas finas bien unidas, sin colores de acento en los bordes de la interfaz.

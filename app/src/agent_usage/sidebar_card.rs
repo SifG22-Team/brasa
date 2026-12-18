@@ -18,8 +18,8 @@ use super::limits::{LimitWindow, PlanLimits};
 use super::model::{AgentUsageModel, WeekUsage};
 use super::stats::{format_count, format_tokens, token_total};
 use super::view::{
-    BRASA_ORANGE, Palette, agent_icon, bold, format_reset, hidden_agents, progress_bar, text,
-    vertical_bar, weekday_letter, with_alpha,
+    Palette, agent_icon, bold, format_reset, hidden_agents, progress_bar, text, vertical_bar,
+    weekday_letter, with_alpha,
 };
 use crate::appearance::Appearance;
 use crate::workspace::WorkspaceAction;
@@ -75,7 +75,7 @@ pub fn render_sidebar_usage_card(
         .unwrap_or(most_used);
 
     let appearance = Appearance::as_ref(app);
-    let palette = Palette::new(appearance);
+    let palette = Palette::new(appearance, app);
     let font = appearance.ui_font_family();
 
     let limits = model.plan_limits(selected);
@@ -391,7 +391,7 @@ fn render_week(week: Option<&WeekUsage>, palette: &Palette, font: FamilyId) -> B
         .with_child(day_chart(
             week.days.iter().map(|day| {
                 let tokens = token_total(&day.totals);
-                (day.date, tokens as f32 / max as f32, BRASA_ORANGE)
+                (day.date, tokens as f32 / max as f32, palette.accent)
             }),
             palette,
             font,

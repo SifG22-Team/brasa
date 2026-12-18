@@ -21,10 +21,10 @@ use macos_app_icon::*;
 
 use crate::ASSETS;
 use crate::settings::{
-    BackgroundDesignSettings, FontSettings, FontSettingsChangedEvent, MonospaceFontSize, Settings,
-    ThemeSettings, active_background_image, active_theme_kind,
+    AccentColorSettings, BackgroundDesignSettings, FontSettings, FontSettingsChangedEvent,
+    MonospaceFontSize, Settings, ThemeSettings, active_background_image, active_theme_kind,
 };
-use crate::themes::theme::{BrasaTheme, ThemeKind};
+use crate::themes::theme::{BrasaTheme, Fill, ThemeKind};
 
 /// Manages the state of the app-wide Appearance settings, it is responsible
 /// for 1) listening to settings changes and update the underlying Appearance
@@ -50,6 +50,12 @@ impl AppearanceManager {
         });
         ctx.subscribe_to_model(
             &BackgroundDesignSettings::handle(ctx),
+            move |me, _, _event, ctx| {
+                me.refresh_theme_state(ctx);
+            },
+        );
+        ctx.subscribe_to_model(
+            &AccentColorSettings::handle(ctx),
             move |me, _, _event, ctx| {
                 me.refresh_theme_state(ctx);
             },
@@ -152,6 +158,9 @@ impl AppearanceManager {
         };
         if let Some(image) = active_background_image(ctx) {
             new_theme.set_background_image(Some(image));
+        }
+        if let Some(accent) = AccentColorSettings::current(ctx).color() {
+            new_theme.set_accent(Fill::Solid(accent));
         }
 
         #[cfg(target_family = "wasm")]
@@ -437,6 +446,9 @@ fn build_appearance(ctx: &mut AppContext) -> Appearance {
     let mut theme = Settings::theme_for_theme_kind(&theme_kind, ctx);
     if let Some(image) = active_background_image(ctx) {
         theme.set_background_image(Some(image));
+    }
+    if let Some(accent) = AccentColorSettings::current(ctx).color() {
+        theme.set_accent(Fill::Solid(accent));
     }
     #[cfg(target_family = "wasm")]
     emit_theme_background_event(&theme);

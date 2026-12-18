@@ -76,6 +76,7 @@ use crate::workspaces::workspace::{BillingMetadata, CustomerType};
 use crate::{GlobalResourceHandlesProvider, TelemetryEvent};
 
 mod about_page;
+mod accent_color;
 mod admin_actions;
 mod agent_assisted_environment_modal;
 mod agent_profiles_page;

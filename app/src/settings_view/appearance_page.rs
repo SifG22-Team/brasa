@@ -34,6 +34,7 @@ use brasaui::{
 };
 use enum_iterator::all;
 
+use super::accent_color::AccentColorView;
 use super::background_designs::BackgroundDesignsView;
 use super::directory_color_add_picker::{DirectoryColorAddPicker, DirectoryColorAddPickerEvent};
 use super::settings_page::{
@@ -554,6 +555,7 @@ pub struct AppearanceSettingsPageView {
     color_picker_dot_states: Vec<Vec<MouseStateHandle>>,
     directory_tab_color_delete_buttons: Vec<ViewHandle<ActionButton>>,
     header_toolbar_inline_editor: ViewHandle<HeaderToolbarInlineEditor>,
+    accent_color: ViewHandle<AccentColorView>,
     background_designs: ViewHandle<BackgroundDesignsView>,
 
     /// The context chip renderers based on the most recently
@@ -1308,6 +1310,7 @@ impl AppearanceSettingsPageView {
         input_type_radio_state.set_selected_idx(input_type as usize);
         let header_toolbar_inline_editor =
             ctx.add_typed_action_view(HeaderToolbarInlineEditor::new);
+        let accent_color = ctx.add_typed_action_view(AccentColorView::new);
         let background_designs = ctx.add_typed_action_view(BackgroundDesignsView::new);
 
         AppearanceSettingsPageView {
@@ -1349,6 +1352,7 @@ impl AppearanceSettingsPageView {
                 .collect(),
             directory_tab_color_delete_buttons: build_directory_delete_buttons(ctx),
             header_toolbar_inline_editor,
+            accent_color,
             background_designs,
             alt_screen_padding_editor,
             context_chips,
@@ -1359,6 +1363,7 @@ impl AppearanceSettingsPageView {
     fn build_page(ctx: &mut ViewContext<Self>) -> PageType<Self> {
         let mut categories = vec![
             Category::new("Themes", vec![Box::new(ThemeSelectWidget::default())]),
+            Category::new("Accent color", vec![Box::new(AccentColorWidget)]),
             Category::with_header(
                 CategoryHeader::new("Background")
                     .with_subtitle("Your own images behind Brasa, saved as designs."),
@@ -2811,6 +2816,25 @@ fn render_group(
     .with_margin_top(-4.)
     .with_margin_bottom(HEADER_PADDING)
     .finish()
+}
+
+struct AccentColorWidget;
+
+impl SettingsWidget for AccentColorWidget {
+    type View = AppearanceSettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "accent color brasita mascot blue orange purple green pink red cyan highlight"
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        _appearance: &Appearance,
+        _app: &AppContext,
+    ) -> Box<dyn Element> {
+        ChildView::new(&view.accent_color).finish()
+    }
 }
 
 struct BackgroundDesignsWidget;

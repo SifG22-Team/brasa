@@ -1021,7 +1021,12 @@ impl<A: Action + Clone> MenuItemFields<A> {
         self.override_icon_color
     }
 
-    fn render_icon(&self, appearance: &Appearance, color: Fill) -> Option<Box<dyn Element>> {
+    fn render_icon(
+        &self,
+        appearance: &Appearance,
+        color: Fill,
+        is_highlighted: bool,
+    ) -> Option<Box<dyn Element>> {
         let icon_size = appearance.ui_font_size();
         if let Some(path) = self.image_icon {
             return Some(
@@ -1047,7 +1052,7 @@ impl<A: Action + Clone> MenuItemFields<A> {
                 .unwrap_or_else(|| appearance.ui_font_size());
             let tint = self
                 .icon_tint
-                .filter(|_| !self.disabled)
+                .filter(|_| !self.disabled && !is_highlighted)
                 .map(|tint| tint.fill(appearance));
             let icon_color = self.override_icon_color.or(tint).unwrap_or(color);
             Some(
@@ -1302,7 +1307,9 @@ impl<A: Action + Clone> MenuItemFields<A> {
 
             let mut label_row = Flex::row().with_cross_axis_alignment(CrossAxisAlignment::Center);
 
-            if let Some(icon) = self.render_icon(appearance, primary_color) {
+            if let Some(icon) =
+                self.render_icon(appearance, primary_color, background_color.is_some())
+            {
                 label_row.add_child(icon);
             }
 

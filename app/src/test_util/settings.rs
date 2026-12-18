@@ -32,8 +32,8 @@ pub fn initialize_settings_for_tests_with_mode(
     use crate::settings::app_icon::AppIconSettings;
     use crate::settings::manager::SettingsManager;
     use crate::settings::{
-        AISettings, AccessibilitySettings, AliasExpansionSettings, AppEditorSettings,
-        BackgroundDesignSettings, BlockVisibilitySettings, ChangelogSettings,
+        AISettings, AccentColorSettings, AccessibilitySettings, AliasExpansionSettings,
+        AppEditorSettings, BackgroundDesignSettings, BlockVisibilitySettings, ChangelogSettings,
         CloudPreferencesSettings, CodeSettings, DebugSettings, EmacsBindingsSettings, FontSettings,
         GPUSettings, InputModeSettings, InputSettings, LocalControlSettings,
         NativePreferenceSettings, PaneSettings, SameLinePromptBlockSettings, ScrollSettings,
@@ -113,6 +113,7 @@ pub fn initialize_settings_for_tests_with_mode(
     TerminalSettings::register(app);
     PaneSettings::register(app);
     ThemeSettings::register(app);
+    AccentColorSettings::register(app);
     BackgroundDesignSettings::register(app);
     TuiVoiceSettings::register(app);
     UndoCloseSettings::register(app);

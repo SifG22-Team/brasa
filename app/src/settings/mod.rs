@@ -1,3 +1,4 @@
+mod accent_color;
 mod accessibility;
 pub mod ai;
 mod alias_expansion;
@@ -46,6 +47,7 @@ mod vim_banner;
 #[path = "schema_validation_tests.rs"]
 mod schema_validation_tests;
 
+pub use accent_color::*;
 pub use accessibility::*;
 pub use ai::*;
 pub use alias_expansion::*;

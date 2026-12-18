@@ -5,7 +5,7 @@ description = "A fast, modern terminal with Claude built in"
 edition = "2024"
 autobins = false
 name = "brasa"
-version = "0.5.0"
+version = "0.6.0"
 publish.workspace = true
 license.workspace = true
 
@@ -627,7 +627,6 @@ default = [
     "conversation_artifacts",
     "agent_view",
     "agent_view_block_context",
-    "agent_view_conversation_list_view",
     "inline_slash_commands",
     "inline_history_menu",
     "inline_model_selector",
@@ -1041,7 +1040,7 @@ acp_harness = []
 
 [package.metadata.bundle.bin.brasa]
 category = "public.app-category.developer-tools"
-copyright = "© 2026 SifG22 · AGPLv3"
+copyright = "© 2020-2026 Denver Technologies, Inc.; © 2026 SifG22 (modifications) · AGPLv3"
 identifier = "net.sifg.Brasa"
 name = "Brasa"
 resources = ["assets/onboarding"]
@@ -1050,7 +1049,7 @@ short_description = "A fast, modern terminal with Claude built in."
 
 [package.metadata.bundle.bin.stable]
 category = "public.app-category.developer-tools"
-copyright = "© 2026 SifG22 · AGPLv3"
+copyright = "© 2020-2026 Denver Technologies, Inc.; © 2026 SifG22 (modifications) · AGPLv3"
 identifier = "dev.brasa.Brasa-Stable"
 name = "Brasa"
 osx_frameworks = [
@@ -1061,7 +1060,7 @@ short_description = "A fast, modern terminal with Claude built in, stable build.
 
 [package.metadata.bundle.bin.preview]
 category = "public.app-category.developer-tools"
-copyright = "© 2026 SifG22 · AGPLv3"
+copyright = "© 2020-2026 Denver Technologies, Inc.; © 2026 SifG22 (modifications) · AGPLv3"
 identifier = "dev.brasa.Brasa-Preview"
 name = "BrasaPreview"
 osx_frameworks = [
@@ -1072,7 +1071,7 @@ short_description = "A fast, modern terminal with Claude built in, feature previ
 
 [package.metadata.bundle.bin.dev]
 category = "public.app-category.developer-tools"
-copyright = "© 2026 SifG22 · AGPLv3"
+copyright = "© 2020-2026 Denver Technologies, Inc.; © 2026 SifG22 (modifications) · AGPLv3"
 identifier = "dev.brasa.Brasa-Dev"
 name = "BrasaDev"
 osx_frameworks = [
@@ -1083,7 +1082,7 @@ short_description = "A fast, modern terminal with Claude built in, developer bui
 
 [package.metadata.bundle.bin.brasa-local]
 category = "public.app-category.developer-tools"
-copyright = "© 2026 SifG22 · AGPLv3"
+copyright = "© 2020-2026 Denver Technologies, Inc.; © 2026 SifG22 (modifications) · AGPLv3"
 identifier = "dev.brasa.Brasa-Local"
 name = "BrasaLocal"
 resources = ["assets/onboarding"]

@@ -4,6 +4,7 @@
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 
+use brasa_core::ui::theme::Fill;
 use brasaui::assets::asset_cache::AssetSource;
 use brasaui::elements::{
     Align, Border, CacheOption, ClippedScrollStateHandle, ClippedScrollable, ConstrainedBox,
@@ -35,7 +36,7 @@ use crate::appearance::Appearance;
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::pane::view::{self, HeaderContent, StandardHeader, StandardHeaderOptions};
 use crate::pane_group::{BackingView, PaneConfiguration, PaneEvent};
-use crate::settings::{AISettings, AISettingsChangedEvent};
+use crate::settings::{AISettings, AISettingsChangedEvent, AccentColorSettings};
 use crate::terminal::cli_agent::CLIAgent;
 use crate::ui_components::blended_colors;
 use crate::ui_components::buttons::icon_button_with_color;
@@ -55,18 +56,6 @@ const ICON_SIZE: f32 = 14.;
 const MAX_MODEL_ROWS: usize = 6;
 /// Ranges longer than this are charted by week so the bars stay readable.
 const MAX_DAILY_BARS: usize = 120;
-pub(super) const BRASA_ORANGE: ColorU = ColorU {
-    r: 255,
-    g: 122,
-    b: 47,
-    a: 255,
-};
-const BRASA_AMBER: ColorU = ColorU {
-    r: 255,
-    g: 183,
-    b: 77,
-    a: 255,
-};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AgentUsageViewEvent {
@@ -258,7 +247,7 @@ impl AgentUsageView {
         let logo = ConstrainedBox::new(
             Image::new(
                 AssetSource::Bundled {
-                    path: "bundled/svg/brasita-color.svg",
+                    path: palette.mascot_svg,
                 },
                 CacheOption::BySize,
             )
@@ -457,6 +446,7 @@ impl AgentUsageView {
                             self.claude_limits_button.clone(),
                             "Show Claude limits",
                             AgentUsageAction::SetClaudeLimits(true),
+                            palette,
                             font,
                         ))
                         .left()
@@ -656,9 +646,9 @@ impl AgentUsageView {
         let mut bars = Flex::row().with_spacing(spacing);
         for (index, value) in buckets.iter().enumerate() {
             let color = if index == last {
-                BRASA_AMBER
+                palette.accent_soft
             } else {
-                with_alpha(BRASA_ORANGE, 190)
+                with_alpha(palette.accent, 190)
             };
             bars.add_child(
                 Expanded::new(1., vertical_bar(fraction(*value, max), color, true)).finish(),
@@ -718,7 +708,7 @@ impl AgentUsageView {
                 11.,
                 palette.faint,
             ))
-            .with_child(text("today", font, 11., BRASA_AMBER))
+            .with_child(text("today", font, 11., palette.accent_soft))
             .finish();
 
         card(
@@ -991,7 +981,7 @@ impl AgentUsageView {
             rows.add_child(
                 Hoverable::new(mouse_state, move |state| {
                     let background = if selected {
-                        with_alpha(BRASA_ORANGE, 36)
+                        with_alpha(palette.accent, 36)
                     } else if state.is_hovered() {
                         palette.track
                     } else {
@@ -1165,13 +1155,22 @@ pub(super) struct Palette {
     green: ColorU,
     yellow: ColorU,
     pub(super) red: ColorU,
+    pub(super) accent: ColorU,
+    accent_soft: ColorU,
+    accent_text: ColorU,
+    mascot_svg: &'static str,
 }
 
 impl Palette {
-    pub(super) fn new(appearance: &Appearance) -> Self {
+    pub(super) fn new(appearance: &Appearance, app: &AppContext) -> Self {
         let theme = appearance.theme();
         let card = theme.surface_1().into_solid();
         let text = blended_colors::text_main(theme, card);
+        let preset = AccentColorSettings::current(app);
+        let accent = preset
+            .color()
+            .unwrap_or_else(|| theme.accent().into_solid());
+        let accent_text = theme.main_text_color(Fill::Solid(accent)).into_solid();
         Self {
             card,
             border: theme.outline().into_solid(),
@@ -1183,6 +1182,10 @@ impl Palette {
             green: theme.ui_green_color(),
             yellow: theme.ui_yellow_color(),
             red: theme.ui_error_color(),
+            accent,
+            accent_soft: preset.soft_highlight(),
+            accent_text,
+            mascot_svg: preset.mascot_svg_path(),
         }
     }
 
@@ -1205,10 +1208,10 @@ impl Palette {
             .clamp(1., 4.) as usize;
         [
             self.track,
-            with_alpha(BRASA_ORANGE, 80),
-            with_alpha(BRASA_ORANGE, 150),
-            BRASA_ORANGE,
-            BRASA_AMBER,
+            with_alpha(self.accent, 80),
+            with_alpha(self.accent, 150),
+            self.accent,
+            self.accent_soft,
         ][level]
     }
 
@@ -1503,7 +1506,7 @@ fn pill_button(
     let palette = *palette;
     Hoverable::new(mouse_state, move |state| {
         let (background, color) = if selected {
-            (with_alpha(BRASA_ORANGE, 46), BRASA_AMBER)
+            (with_alpha(palette.accent, 46), palette.accent_soft)
         } else if state.is_hovered() {
             (palette.track, palette.text)
         } else {
@@ -1536,10 +1539,10 @@ fn visibility_chip(
         let hovered = state.is_hovered();
         let (background, border, label_color, mark) = if shown {
             (
-                with_alpha(BRASA_ORANGE, if hovered { 60 } else { 36 }),
-                with_alpha(BRASA_ORANGE, 110),
+                with_alpha(palette.accent, if hovered { 60 } else { 36 }),
+                with_alpha(palette.accent, 110),
                 palette.text,
-                icon_element(Icon::Check, BRASA_AMBER),
+                icon_element(Icon::Check, palette.accent_soft),
             )
         } else {
             (
@@ -1583,17 +1586,19 @@ fn primary_button(
     mouse_state: MouseStateHandle,
     label: &'static str,
     action: AgentUsageAction,
+    palette: &Palette,
     font: FamilyId,
 ) -> Box<dyn Element> {
+    let palette = *palette;
     Hoverable::new(mouse_state, move |state| {
         let background = if state.is_hovered() {
-            BRASA_AMBER
+            palette.accent_soft
         } else {
-            BRASA_ORANGE
+            palette.accent
         };
         Container::new(
             Text::new(label, font, 12.)
-                .with_color(ColorU::new(30, 16, 10, 255))
+                .with_color(palette.accent_text)
                 .with_style(bold())
                 .finish(),
         )
@@ -1929,7 +1934,7 @@ pub(super) fn agent_icon(agent: UsageAgent, palette: &Palette) -> (Icon, ColorU)
         UsageAgent::OpenCode => CLIAgent::OpenCode,
         UsageAgent::Antigravity => CLIAgent::Antigravity,
         UsageAgent::GrokBuild => CLIAgent::Grok,
-        UsageAgent::LocalAi => return (Icon::Brasita, BRASA_ORANGE),
+        UsageAgent::LocalAi => return (Icon::Brasita, palette.accent),
     };
     let color = match agent {
         UsageAgent::ClaudeCode | UsageAgent::GeminiCli => {
@@ -1946,8 +1951,8 @@ pub(super) fn agent_icon(agent: UsageAgent, palette: &Palette) -> (Icon, ColorU)
 
 fn place_icon(place: UsagePlace, palette: &Palette) -> (Icon, ColorU) {
     match place {
-        UsagePlace::Brasa => (Icon::Brasita, BRASA_ORANGE),
-        UsagePlace::BrasaCode => (Icon::InlineCode, BRASA_AMBER),
+        UsagePlace::Brasa => (Icon::Brasita, palette.accent),
+        UsagePlace::BrasaCode => (Icon::InlineCode, palette.accent_soft),
         UsagePlace::OtherTerminal => (Icon::Terminal, palette.neutral),
         UsagePlace::OtherEditor => (Icon::Code2, palette.neutral),
         UsagePlace::DesktopApp => (Icon::Laptop, palette.neutral),
@@ -1966,7 +1971,7 @@ impl View for AgentUsageView {
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
         let theme = appearance.theme();
-        let palette = Palette::new(appearance);
+        let palette = Palette::new(appearance, app);
         let mut page = Flex::column()
             .with_spacing(GAP)
             .with_child(self.render_header(&palette, appearance));

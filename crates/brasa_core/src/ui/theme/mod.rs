@@ -652,6 +652,10 @@ impl BrasaTheme {
     pub fn set_background_image(&mut self, image: Option<Image>) {
         self.background_image = image;
     }
+
+    pub fn set_accent(&mut self, accent: Fill) {
+        self.accent = accent;
+    }
 }
 
 #[cfg(any(test, feature = "test-util"))]

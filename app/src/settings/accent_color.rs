@@ -110,6 +110,16 @@ define_settings_group!(AccentColorSettings, settings: [
         toml_path: "appearance.accent_color",
         description: "Accent color override for Brasa's UI and Brasita mascot.",
     },
+    colored_toolbar_mascot: ColoredToolbarMascot {
+        type: bool,
+        default: true,
+        supported_platforms: SupportedPlatforms::ALL,
+        sync_to_cloud: SyncToCloud::Never,
+        surface: settings::SettingSurfaces::GUI,
+        private: false,
+        toml_path: "appearance.colored_toolbar_mascot",
+        description: "Show the full-color recolored Brasita mascot in the top toolbar.",
+    },
 ]);
 
 impl AccentColorSettings {
@@ -117,9 +127,19 @@ impl AccentColorSettings {
         *Self::as_ref(app).accent_color.value()
     }
 
+    pub fn colored_toolbar_mascot(app: &AppContext) -> bool {
+        *Self::as_ref(app).colored_toolbar_mascot.value()
+    }
+
     pub fn set_preset(&mut self, preset: AccentColorPreset, ctx: &mut ModelContext<Self>) {
         if *self.accent_color.value() != preset {
             report_if_error!(self.accent_color.set_value(preset, ctx));
+        }
+    }
+
+    pub fn set_colored_toolbar_mascot(&mut self, enabled: bool, ctx: &mut ModelContext<Self>) {
+        if *self.colored_toolbar_mascot.value() != enabled {
+            report_if_error!(self.colored_toolbar_mascot.set_value(enabled, ctx));
         }
     }
 }

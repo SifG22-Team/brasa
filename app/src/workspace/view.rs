@@ -21398,14 +21398,65 @@ impl Workspace {
         appearance: &Appearance,
         ctx: &AppContext,
     ) -> Box<dyn Element> {
+        let tooltip_label = "Agent usage: tokens your AI agents spend".to_string();
+        let tooltip_binding = keybinding_name_to_display_string("workspace:open_agent_usage", ctx);
+        if crate::settings::AccentColorSettings::colored_toolbar_mascot(ctx) {
+            let theme = appearance.theme();
+            let mascot_path = crate::settings::AccentColorSettings::current(ctx).mascot_svg_path();
+            let mascot = ConstrainedBox::new(
+                Image::new(
+                    AssetSource::Bundled { path: mascot_path },
+                    CacheOption::BySize,
+                )
+                .finish(),
+            )
+            .with_width(16.)
+            .with_height(16.)
+            .finish();
+            let default_styles = UiComponentStyles {
+                border_radius: Some(CornerRadius::with_all(Radius::Pixels(4.))),
+                padding: Some(Coords {
+                    top: 4.,
+                    bottom: 4.,
+                    left: 4.,
+                    right: 4.,
+                }),
+                ..Default::default()
+            };
+            let hover_styles = UiComponentStyles {
+                background: Some(theme.surface_2().into()),
+                ..default_styles
+            };
+            let clicked_styles = UiComponentStyles {
+                background: Some(theme.background().into()),
+                ..default_styles
+            };
+            let button = Button::new(
+                self.mouse_states.agent_usage_button.clone(),
+                default_styles,
+                Some(hover_styles),
+                Some(clicked_styles),
+                None,
+            )
+            .with_custom_label(mascot)
+            .with_tooltip(self.render_tab_bar_icon_button_tooltip(
+                appearance,
+                tooltip_label,
+                tooltip_binding,
+            ))
+            .build()
+            .on_click(|ctx, _, _| ctx.dispatch_typed_action(WorkspaceAction::OpenAgentUsage))
+            .finish();
+            return Align::new(button).finish();
+        }
         Align::new(
             self.render_tab_bar_icon_button(
                 appearance,
                 icons::Icon::Brasita,
                 &self.mouse_states.agent_usage_button,
                 WorkspaceAction::OpenAgentUsage,
-                "Agent usage: tokens your AI agents spend".to_string(),
-                keybinding_name_to_display_string("workspace:open_agent_usage", ctx),
+                tooltip_label,
+                tooltip_binding,
                 false,
                 false,
             )

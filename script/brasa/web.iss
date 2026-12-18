@@ -11,7 +11,8 @@
 #ifndef OutDir
   #define OutDir "..\..\dist"
 #endif
-#define LatestUrl "https://github.com/SifG22/brasa/releases/latest/download/"
+#define LatestUrl "https://github.com/SifG22-Team/brasa/releases/latest/download/"
+#define AppSupportUrl "https://github.com/SifG22-Team/brasa/issues"
 
 [Setup]
 AppId=BrasaWebInstaller
@@ -19,7 +20,7 @@ AppName=Brasa
 AppVerName=Brasa
 AppPublisher=SifG22
 AppPublisherURL=https://sifg.net
-AppSupportURL=https://github.com/SifG22/brasa/issues
+AppSupportURL=https://github.com/SifG22-Team/brasa/issues
 VersionInfoVersion=1.0.0
 VersionInfoCompany=SifG22
 VersionInfoDescription=Instalador de Brasa

@@ -1,5 +1,12 @@
 # Novedades de Brasa
 
+## 0.6.1
+
+- **Brasita recolorable arreglada**: eliminada la marca BOM de los SVG de Brasita para que se muestre siempre en su nuevo color (azul, cian, verde, morado, rosa, rojo o dorado) en *Ajustes*, *Agent usage* y la barra superior.
+- **Brasita a color en la barra superior**: nuevo ajuste *Colored Brasita in toolbar* en *Settings → Appearance → Accent color* para ver a Brasita a todo color con tu acento elegido en la barra superior (o dejarla monocroma si prefieres).
+- **Chip "Theme" corregido**: el punto del chip *Theme* muestra siempre el acento real del tema activo aunque tengas otro color seleccionado.
+- **Actualizaciones directas desde SifG22-Team**: el actualizador y los instaladores apuntan directamente a `SifG22-Team/brasa`.
+
 ## 0.6.0
 
 - **Color de acento y Brasita a tu gusto**: en *Settings → Appearance → Accent color* puedes cambiar el color de acento de Brasa (Theme, Brasa, Blue, Cyan, Green, Purple, Pink, Red y Gold) y recolorear al instante toda la interfaz, el panel *Agent usage* y la mascota Brasita.

@@ -24,7 +24,8 @@ use serde_json::Value;
 
 /// Where the latest version is announced: GitHub serves `releases/latest/download/<file>` from the
 /// newest release.
-const MANIFEST_URL: &str = "https://github.com/SifG22/brasa/releases/latest/download/latest.json";
+const MANIFEST_URL: &str =
+    "https://github.com/SifG22-Team/brasa/releases/latest/download/latest.json";
 
 const CHECK_EVERY: Duration = Duration::from_secs(60 * 60);
 

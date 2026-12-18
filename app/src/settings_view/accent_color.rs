@@ -7,25 +7,30 @@ use brasa_core::ui::theme::color::internal_colors;
 use brasaui::assets::asset_cache::AssetSource;
 use brasaui::elements::{
     Align, Border, CacheOption, ConstrainedBox, Container, CornerRadius, CrossAxisAlignment,
-    Element, Empty, Flex, Hoverable, Image, MainAxisAlignment, MainAxisSize, MouseStateHandle,
-    ParentElement, Radius, Text, Wrap,
+    Element, Empty, Expanded, Flex, Hoverable, Image, MainAxisAlignment, MainAxisSize,
+    MouseStateHandle, ParentElement, Radius, Text, Wrap,
 };
 use brasaui::fonts::{Properties, Weight};
 use brasaui::platform::Cursor;
+use brasaui::ui_components::components::UiComponent;
+use brasaui::ui_components::switch::SwitchStateHandle;
 use brasaui::{AppContext, Entity, SingletonEntity, TypedActionView, View, ViewContext};
 use enum_iterator::all;
 use pathfinder_color::ColorU;
 
 use crate::appearance::Appearance;
-use crate::settings::{AccentColorPreset, AccentColorSettings};
+use crate::settings::{AccentColorPreset, AccentColorSettings, ThemeSettings, active_theme_kind};
+use crate::user_config::BrasaConfig;
 
 #[derive(Clone, Debug)]
 pub enum AccentColorAction {
     Select(AccentColorPreset),
+    ToggleToolbarMascot,
 }
 
 pub struct AccentColorView {
     swatch_mouse_states: HashMap<AccentColorPreset, MouseStateHandle>,
+    toolbar_mascot_switch: SwitchStateHandle,
 }
 
 impl AccentColorView {
@@ -38,6 +43,7 @@ impl AccentColorView {
             .collect();
         Self {
             swatch_mouse_states,
+            toolbar_mascot_switch: SwitchStateHandle::default(),
         }
     }
 }
@@ -57,9 +63,16 @@ impl View for AccentColorView {
         let surface = theme.surface_1().into_solid();
         let font = appearance.ui_font_family();
         let current = AccentColorSettings::current(app);
+        let colored_toolbar = AccentColorSettings::colored_toolbar_mascot(app);
         let text_main = internal_colors::text_main(theme, surface);
         let text_sub = internal_colors::text_sub(theme, surface);
         let active_accent = theme.accent().into_solid();
+        let theme_kind = active_theme_kind(ThemeSettings::as_ref(app), app);
+        let theme_default_accent = BrasaConfig::as_ref(app)
+            .theme_config()
+            .theme(&theme_kind)
+            .accent()
+            .into_solid();
         let border_default = theme.outline().into_solid();
 
         let mascot = ConstrainedBox::new(
@@ -112,7 +125,7 @@ impl View for AccentColorView {
                 .get(&preset)
                 .cloned()
                 .unwrap_or_default();
-            let dot_color = preset.color().unwrap_or(active_accent);
+            let dot_color = preset.color().unwrap_or(theme_default_accent);
             let ring_color = if selected {
                 active_accent
             } else {
@@ -184,11 +197,57 @@ impl View for AccentColorView {
             swatches.add_child(chip);
         }
 
+        let toolbar_mascot_row = Container::new(
+            Flex::row()
+                .with_main_axis_size(MainAxisSize::Max)
+                .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                .with_spacing(12.)
+                .with_child(
+                    Expanded::new(
+                        1.,
+                        Flex::column()
+                            .with_spacing(2.)
+                            .with_child(
+                                Text::new("Colored Brasita in toolbar", font, 13.)
+                                    .with_color(text_main)
+                                    .finish(),
+                            )
+                            .with_child(
+                                Text::new(
+                                    "Show the full-color Brasita mascot in the top bar.",
+                                    font,
+                                    12.,
+                                )
+                                .with_color(text_sub)
+                                .finish(),
+                            )
+                            .finish(),
+                    )
+                    .finish(),
+                )
+                .with_child(
+                    appearance
+                        .ui_builder()
+                        .switch(self.toolbar_mascot_switch.clone())
+                        .check(colored_toolbar)
+                        .build()
+                        .on_click(|ctx, _, _| {
+                            ctx.dispatch_typed_action(AccentColorAction::ToggleToolbarMascot);
+                        })
+                        .finish(),
+                )
+                .finish(),
+        )
+        .with_padding_top(12.)
+        .with_border(Border::top(1.).with_border_color(border_default))
+        .finish();
+
         Align::new(
             Flex::column()
                 .with_spacing(14.)
                 .with_child(header)
                 .with_child(swatches.finish())
+                .with_child(toolbar_mascot_row)
                 .finish(),
         )
         .left()
@@ -200,9 +259,18 @@ impl TypedActionView for AccentColorView {
     type Action = AccentColorAction;
 
     fn handle_action(&mut self, action: &Self::Action, ctx: &mut ViewContext<Self>) {
-        let AccentColorAction::Select(preset) = *action;
-        AccentColorSettings::handle(ctx).update(ctx, |settings, ctx| {
-            settings.set_preset(preset, ctx);
-        });
+        match *action {
+            AccentColorAction::Select(preset) => {
+                AccentColorSettings::handle(ctx).update(ctx, |settings, ctx| {
+                    settings.set_preset(preset, ctx);
+                });
+            }
+            AccentColorAction::ToggleToolbarMascot => {
+                let next = !AccentColorSettings::colored_toolbar_mascot(ctx);
+                AccentColorSettings::handle(ctx).update(ctx, |settings, ctx| {
+                    settings.set_colored_toolbar_mascot(next, ctx);
+                });
+            }
+        }
     }
 }

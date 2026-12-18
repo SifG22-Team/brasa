@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SifG22/brasa/releases/latest"><img src="https://img.shields.io/github/v/release/SifG22/brasa?label=versi%C3%B3n&color=f97316&style=flat-square" alt="Última versión"></a>
+  <a href="https://github.com/SifG22-Team/brasa/releases/latest"><img src="https://img.shields.io/github/v/release/SifG22-Team/brasa?label=versi%C3%B3n&color=f97316&style=flat-square" alt="Última versión"></a>
   <img src="https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-27272a?style=flat-square" alt="Windows x64 y ARM64">
   <a href="LICENSE-AGPL"><img src="https://img.shields.io/badge/licencia-AGPL--3.0%20%2F%20MIT-27272a?style=flat-square" alt="Licencia AGPL-3.0 / MIT"></a>
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0%25-16a34a?style=flat-square" alt="Cero telemetría">
 </p>
 
 <p align="center">
-  <a href="https://github.com/SifG22/brasa/releases/latest"><b>⬇ Descargar para Windows</b></a> ·
+  <a href="https://github.com/SifG22-Team/brasa/releases/latest"><b>⬇ Descargar para Windows</b></a> ·
   <a href="#agentes-de-ia">Agentes de IA</a> ·
   <a href="#panel-agent-usage">Agent Usage</a> ·
   <a href="#funciones">Funciones</a> ·
@@ -49,7 +49,7 @@ una interfaz limpia y sobria donde conviven tu terminal, tus agentes de IA y el 
   de trabajo y límites semanales de Claude Code y Codex) leído directamente desde tu ordenador.
 - **Preview de tu web y Brasa Code.** Arranca y previsualiza proyectos web (Astro, Vite, Next.js…)
   dentro de la propia terminal, y abre archivos o carpetas directamente en
-  [Brasa Code](https://github.com/SifG22/brasa-code).
+  [Brasa Code](https://github.com/SifG22-Team/brasa-code).
 - **15 temas propios y fondos a medida.** Los mismos 15 temas que en Brasa Code, más fondos con tu
   propia imagen recortable y guardable como diseños.
 - **Hecha para Windows.** Nativa para **x64** y **ARM64 (Snapdragon)**, compatible con PowerShell,
@@ -57,14 +57,14 @@ una interfaz limpia y sobria donde conviven tu terminal, tus agentes de IA y el 
 
 ## Descarga e instalación
 
-1. Descarga **[Brasa-Setup.exe](https://github.com/SifG22/brasa/releases/latest/download/Brasa-Setup.exe)**.
+1. Descarga **[Brasa-Setup.exe](https://github.com/SifG22-Team/brasa/releases/latest/download/Brasa-Setup.exe)**.
    Sirve para cualquier PC con Windows: detecta automáticamente tu procesador (Intel/AMD o
    Snapdragon/ARM) y descarga siempre la última versión.
 2. Ábrelo. Se instala solo para tu usuario, sin pedir permisos de administrador.
 3. Busca **Brasa** en el menú Inicio.
 
 Si prefieres el instalador completo sin descarga online, en
-[Releases](https://github.com/SifG22/brasa/releases/latest) están `Brasa-Setup-x64.exe` (Intel o
+[Releases](https://github.com/SifG22-Team/brasa/releases/latest) están `Brasa-Setup-x64.exe` (Intel o
 AMD) y `Brasa-Setup-arm64.exe` (Snapdragon / ARM).
 
 Brasa descarga las actualizaciones en segundo plano y te pregunta antes de instalarlas (como Brasa

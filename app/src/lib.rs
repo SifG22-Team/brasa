@@ -786,7 +786,6 @@ fn apply_scroll_multiplier(event: &mut Event, app: &AppContext) {
 pub fn run() -> Result<()> {
     // Perform any necessary platform-specific initialization.
     platform::init();
-    brasa_update::spawn(brasa_core::paths::config_local_dir());
 
     // Ensure feature flags are initialized before parsing command-line arguments.
     features::init_feature_flags();
@@ -1923,6 +1922,14 @@ pub(crate) fn initialize_app(
     ctx.add_singleton_model(|_| NetworkLogPaneManager::default());
     ctx.add_singleton_model(|_| agent_usage::AgentUsagePaneManager::default());
     ctx.add_singleton_model(agent_usage::AgentUsageModel::new);
+    let enable_auto_update = matches!(launch_mode, LaunchMode::App { .. });
+    ctx.add_singleton_model(move |ctx| {
+        brasa_update::BrasaUpdateModel::new(
+            brasa_core::paths::config_local_dir(),
+            enable_auto_update,
+            ctx,
+        )
+    });
     ctx.add_singleton_model(|_| agent_launcher::AgentLauncherModel::default());
     ctx.add_singleton_model(|_| dev_preview::DevPreviewModel::default());
     ctx.on_frame_drawn(|ctx, window_id| dev_preview::embedded::after_frame(window_id, ctx));

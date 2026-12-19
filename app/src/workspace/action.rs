@@ -376,6 +376,7 @@ pub enum WorkspaceAction {
     ToggleErrorUnderlining,
     ToggleSyntaxHighlighting,
     CheckForUpdate,
+    OpenBrasaUpdateModal,
     ExportAllBrasaDriveObjects,
     SetA11yVerbosityLevel(AccessibilityVerbosity),
     ToggleNotifications,
@@ -1124,6 +1125,7 @@ impl WorkspaceAction {
             | ToggleAgentsBesideMenu
             | RememberVerticalTabsPanelWidth
             | CheckForUpdate
+            | OpenBrasaUpdateModal
             | SetA11yVerbosityLevel(_)
             | ToggleNotifications
             | DispatchToSettingsTab { .. }

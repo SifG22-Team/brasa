@@ -102,6 +102,7 @@ pub fn init(app: &mut AppContext) {
     view::cloud_agent_capacity_modal::init(app);
     view::codex_modal::init(app);
     view::free_ai_removal_modal::init(app);
+    view::brasa_update_modal::init(app);
     view::global_search::view::GlobalSearchView::init(app);
     view::right_panel::RightPanelView::init(app);
     header_toolbar_editor::init(app);
@@ -1335,6 +1336,14 @@ pub fn init(app: &mut AppContext) {
             .with_context_predicate(id!("Workspace") & !id!("AutoupdateState_UpdateReady"))
             .with_enabled(|| ContextFlag::PromptForVersionUpdates.is_enabled()),
         ]);
+    } else {
+        app.register_editable_bindings([EditableBinding::new(
+            "workspace:check_for_updates",
+            "Check for updates",
+            WorkspaceAction::CheckForUpdate,
+        )
+        .with_group(bindings::BindingGroup::AutoUpdate.as_str())
+        .with_context_predicate(id!("Workspace"))]);
     }
 
     app.register_editable_bindings([EditableBinding::new(

@@ -1,6 +1,6 @@
 use super::{
-    MANIFEST_URL, installer_name, installer_version, is_newer, parse_certutil, plain_text,
-    question, remove_old_installers, sanitize,
+    MANIFEST_URL, ReleaseNoteItem, installer_name, installer_version, is_newer, parse_certutil,
+    parse_manifest, parse_release_notes, plain_text, remove_old_installers, sanitize,
 };
 
 #[test]
@@ -73,17 +73,51 @@ fn file_names_keep_only_safe_characters() {
 }
 
 #[test]
-fn the_question_names_both_versions() {
-    let text = question("0.0.1", "0.0.2", "Notes");
-    assert!(text.contains("0.0.2") && text.contains("you have 0.0.1") && text.contains("Notes"));
-    assert!(MANIFEST_URL.starts_with("https://github.com/SifG22/brasa/releases/latest/download/"));
+fn manifest_url_points_to_sifg22_team_repo() {
+    assert!(
+        MANIFEST_URL.starts_with("https://github.com/SifG22-Team/brasa/releases/latest/download/")
+    );
 }
 
 #[test]
-fn notes_lose_their_markdown_emphasis() {
+fn notes_parse_headings_and_strip_markdown() {
     assert_eq!(
         plain_text("- **Agent usage**: *<1%* and `0%`\n"),
         "- Agent usage: <1% and 0%"
     );
-    assert!(question("0.0.1", "0.0.2", "**Bold**").contains("\n\nBold\n\n"));
+    let parsed = parse_release_notes(
+        "- **Fondos con imagen**: eliminados los fondos opacos.\n\n- Cambio simple sin titulo\n",
+    );
+    assert_eq!(
+        parsed,
+        vec![
+            ReleaseNoteItem {
+                heading: Some("Fondos con imagen".to_owned()),
+                body: "eliminados los fondos opacos.".to_owned(),
+            },
+            ReleaseNoteItem {
+                heading: None,
+                body: "Cambio simple sin titulo".to_owned(),
+            },
+        ]
+    );
+}
+
+#[test]
+fn manifest_parses_with_utf8_bom_and_full_notes() {
+    let sha = "a".repeat(64);
+    let long_note = format!("- **Cambio**: {}", "texto largo ".repeat(70));
+    let json = serde_json::json!({
+        "version": "0.6.3",
+        "notes": long_note,
+        "x64": {"url": "https://example.com/Brasa-Setup-0.6.3-x64.exe", "sha256": sha},
+        "arm64": {"url": "https://example.com/Brasa-Setup-0.6.3-arm64.exe", "sha256": sha},
+    });
+    let mut bytes = vec![0xEF, 0xBB, 0xBF];
+    bytes.extend_from_slice(json.to_string().as_bytes());
+
+    let parsed = parse_manifest(&bytes).expect("manifest should parse");
+    assert_eq!(parsed.version, "0.6.3");
+    assert_eq!(parsed.notes.chars().count(), long_note.chars().count());
+    assert!(parsed.notes.ends_with("texto largo "));
 }

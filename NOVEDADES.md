@@ -1,5 +1,10 @@
 # Novedades de Brasa
 
+## 0.6.3
+
+- **Un único aviso de actualización nativo dentro de Brasa**: eliminado el diálogo duplicado y borroso de Windows; ahora las actualizaciones llegan en un solo modal integrado con tu tema, tu color de acento, Brasita y las notas completas con scroll (sin cortarse a mitad de frase).
+- **Buscar e instalar actualizaciones manualmente**: nuevo botón *Check for updates* (e *Install & restart* cuando está lista) en *Settings → About*, en el menú de Brasa arriba a la derecha, en la paleta de comandos y como pastilla *Update* en la barra superior.
+
 ## 0.6.2
 
 - **Fondos con imagen y transparencia en New session, Agent usage y Preview**: eliminados los fondos negros opacos que tapaban tu imagen de fondo y la transparencia de la ventana en *New session*, *Agent usage* y *Preview*.

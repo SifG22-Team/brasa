@@ -130,7 +130,7 @@ jobs:
         # NOVEDADES.md si las hay.
         run: |
           version="${GITHUB_REF_NAME#v}"
-          notes=$(tr -d '\r' < NOVEDADES.md 2>/dev/null | awk -v v="## $version" '$0==v{f=1;next} /^## /{f=0} f' | sed '/^$/d' | head -c 600)
+          notes=$(tr -d '\r' < NOVEDADES.md 2>/dev/null | awk -v v="## $version" '$0==v{f=1;next} /^## /{f=0} f' | sed '/^$/d')
           jq -s --arg notes "$notes" '(.[0] * .[1]) | .notes = $notes' dist/latest-x64.json dist/latest-arm64.json > dist/latest.json
           rm dist/latest-x64.json dist/latest-arm64.json
           cat dist/latest.json

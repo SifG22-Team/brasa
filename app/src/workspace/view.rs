@@ -1,5 +1,6 @@
 pub(crate) mod agent_cli_launch_modal;
 pub(crate) mod auto_handoff_sleep_modal;
+pub(crate) mod brasa_update_modal;
 mod build_plan_migration_modal;
 pub(crate) mod chatgpt_plan_modal;
 pub(crate) mod cloud_agent_capacity_modal;
@@ -257,6 +258,9 @@ use crate::autoupdate::{
 use crate::banner::BannerState;
 use crate::billing::shared_objects_creation_denied_modal::{
     SharedObjectsCreationDeniedModal, SharedObjectsCreationDeniedModalEvent,
+};
+use crate::brasa_update::{
+    BrasaUpdateEvent, BrasaUpdateModel, BrasaUpdateStatus, ManualCheckOutcome,
 };
 use crate::changelog_model::{ChangelogModel, ChangelogRequestType, Event as ChangelogEvent};
 use crate::channel::{Channel, ChannelState};
@@ -530,6 +534,7 @@ use crate::workspace::view::agent_cli_launch_modal::{
 use crate::workspace::view::auto_handoff_sleep_modal::{
     AutoHandoffSleepModal, AutoHandoffSleepModalEvent,
 };
+use crate::workspace::view::brasa_update_modal::{BrasaUpdateModal, BrasaUpdateModalEvent};
 use crate::workspace::view::build_plan_migration_modal::{
     BuildPlanMigrationModal, BuildPlanMigrationModalEvent,
 };
@@ -1182,6 +1187,7 @@ pub struct Workspace {
     codex_modal: ViewHandle<CodexModal>,
     cloud_agent_capacity_modal: ViewHandle<CloudAgentCapacityModal>,
     free_ai_removal_modal: ViewHandle<FreeAiRemovalModal>,
+    brasa_update_modal: ViewHandle<BrasaUpdateModal>,
     /// Second instance of the free-AI-removal modal, opened on demand when a
     /// Free user activates Prompt Suggestions while out of credits.
     prompt_suggestions_unavailable_modal: ViewHandle<FreeAiRemovalModal>,
@@ -3057,6 +3063,14 @@ impl Workspace {
             me.handle_free_ai_removal_modal_event(event, ctx);
         });
 
+        let brasa_update_modal = ctx.add_typed_action_view(BrasaUpdateModal::new);
+        ctx.subscribe_to_view(&brasa_update_modal, |me, _, event, ctx| match event {
+            BrasaUpdateModalEvent::Close => {
+                me.focus_active_tab(ctx);
+                ctx.notify();
+            }
+        });
+
         let prompt_suggestions_unavailable_modal = ctx.add_typed_action_view(|ctx| {
             FreeAiRemovalModal::new(FreeAiRemovalModalVariant::PromptSuggestions, ctx)
         });
@@ -3243,6 +3257,41 @@ impl Workspace {
         );
         if ctx.has_singleton_model::<AgentUsageModel>() {
             ctx.subscribe_to_model(&AgentUsageModel::handle(ctx), |_, _, _, ctx| ctx.notify());
+        }
+        if ctx.has_singleton_model::<BrasaUpdateModel>() {
+            ctx.subscribe_to_model(&BrasaUpdateModel::handle(ctx), |me, _, event, ctx| {
+                match event {
+                    BrasaUpdateEvent::Updated => {
+                        let window_id = me.window_id;
+                        BrasaUpdateModel::handle(ctx).update(ctx, |model, ctx| {
+                            model.claim_modal_window(window_id, ctx);
+                        });
+                        if BrasaUpdateModel::as_ref(ctx).should_show_modal_for_window(window_id) {
+                            ctx.focus(&me.brasa_update_modal);
+                        }
+                    }
+                    BrasaUpdateEvent::ManualFeedback { window_id, outcome }
+                        if *window_id == me.window_id =>
+                    {
+                        let toast = match outcome {
+                            ManualCheckOutcome::Downloading { version } => {
+                                DismissibleToast::default(format!(
+                                    "Downloading Brasa v{version}..."
+                                ))
+                            }
+                            ManualCheckOutcome::UpToDate { version } => DismissibleToast::success(
+                                format!("Brasa v{version} is up to date."),
+                            ),
+                            ManualCheckOutcome::Failed(msg) => DismissibleToast::error(msg.clone()),
+                        };
+                        me.toast_stack.update(ctx, |toast_stack, ctx| {
+                            toast_stack.add_ephemeral_toast(toast, ctx);
+                        });
+                    }
+                    BrasaUpdateEvent::ManualFeedback { .. } => {}
+                }
+                ctx.notify();
+            });
         }
         if ctx.has_singleton_model::<DevPreviewModel>() {
             ctx.subscribe_to_model(&DevPreviewModel::handle(ctx), |me, _, event, ctx| {
@@ -3622,6 +3671,7 @@ impl Workspace {
             codex_modal,
             cloud_agent_capacity_modal,
             free_ai_removal_modal,
+            brasa_update_modal,
             prompt_suggestions_unavailable_modal,
             lightbox_view: None,
             hoa_onboarding_flow: None,
@@ -10146,6 +10196,41 @@ impl Workspace {
             }
         }
 
+        if !FeatureFlag::Autoupdate.is_enabled() && app.has_singleton_model::<BrasaUpdateModel>() {
+            let status = BrasaUpdateModel::as_ref(app).status();
+            let item = match status {
+                BrasaUpdateStatus::Ready(update) => {
+                    MenuItemFields::new(format!("Install Brasa v{}", update.version))
+                        .with_tinted_icon(icons::Icon::Download, MenuIconTint::Accent)
+                        .with_on_select_action(WorkspaceAction::OpenBrasaUpdateModal)
+                        .into_item()
+                }
+                BrasaUpdateStatus::Checking => MenuItemFields::new("Checking for updates...")
+                    .with_tinted_icon(icons::Icon::Refresh, MenuIconTint::Accent)
+                    .with_disabled(true)
+                    .into_item(),
+                BrasaUpdateStatus::Downloading { version } => {
+                    MenuItemFields::new(format!("Downloading Brasa v{version}..."))
+                        .with_tinted_icon(icons::Icon::Download, MenuIconTint::Accent)
+                        .with_disabled(true)
+                        .into_item()
+                }
+                BrasaUpdateStatus::Installing { version } => {
+                    MenuItemFields::new(format!("Installing Brasa v{version}..."))
+                        .with_tinted_icon(icons::Icon::Refresh, MenuIconTint::Accent)
+                        .with_disabled(true)
+                        .into_item()
+                }
+                BrasaUpdateStatus::Idle
+                | BrasaUpdateStatus::UpToDate { .. }
+                | BrasaUpdateStatus::Error(_) => MenuItemFields::new("Check for updates")
+                    .with_tinted_icon(icons::Icon::Refresh, MenuIconTint::Blue)
+                    .with_on_select_action(WorkspaceAction::CheckForUpdate)
+                    .into_item(),
+            };
+            items.push(item);
+        }
+
         items.extend([
             MenuItemFields::new("What's new")
                 .with_tinted_icon(icons::Icon::Gift, MenuIconTint::Yellow)
@@ -15840,10 +15925,32 @@ impl Workspace {
         }
     }
 
-    fn manual_check_for_update(&self, ctx: &mut ViewContext<Self>) {
+    fn manual_check_for_update(&mut self, ctx: &mut ViewContext<Self>) {
+        if !FeatureFlag::Autoupdate.is_enabled() && ctx.has_singleton_model::<BrasaUpdateModel>() {
+            let window_id = self.window_id;
+            let already_ready = BrasaUpdateModel::as_ref(ctx).ready_update().is_some();
+            if !already_ready && !BrasaUpdateModel::as_ref(ctx).is_busy() {
+                self.show_ephemeral_toast("Checking for updates...".to_string(), ctx);
+            }
+            BrasaUpdateModel::handle(ctx).update(ctx, |model, ctx| {
+                model.check_manually(Some(window_id), ctx);
+            });
+            return;
+        }
         AutoupdateState::handle(ctx).update(ctx, |autoupdate_state, ctx| {
             autoupdate_state.manually_check_for_update(ctx);
         });
+    }
+
+    fn open_brasa_update_modal(&mut self, ctx: &mut ViewContext<Self>) {
+        if ctx.has_singleton_model::<BrasaUpdateModel>() {
+            let window_id = self.window_id;
+            BrasaUpdateModel::handle(ctx).update(ctx, |model, ctx| {
+                model.open_modal(window_id, ctx);
+            });
+            ctx.focus(&self.brasa_update_modal);
+            ctx.notify();
+        }
     }
 
     pub fn is_theme_creator_modal_open(&self) -> bool {
@@ -22407,7 +22514,10 @@ impl Workspace {
         appearance: &Appearance,
         ctx: &AppContext,
     ) {
-        if let Some(update_pill) = self.render_tab_overflow_menu(ctx, appearance) {
+        if let Some(update_pill) = self
+            .render_brasa_update_pill(ctx, appearance)
+            .or_else(|| self.render_tab_overflow_menu(ctx, appearance))
+        {
             target.add_child(
                 Container::new(update_pill)
                     .with_margin_left(TAB_BAR_PADDING_LEFT)
@@ -23061,6 +23171,71 @@ impl Workspace {
                 .build()
                 .on_click(move |ctx, _, _| ctx.dispatch_typed_action(action.clone()))
         }
+    }
+
+    fn render_brasa_update_pill(
+        &self,
+        app: &AppContext,
+        appearance: &Appearance,
+    ) -> Option<Box<dyn Element>> {
+        if !app.has_singleton_model::<BrasaUpdateModel>() {
+            return None;
+        }
+        let update = BrasaUpdateModel::as_ref(app).ready_update()?;
+        let accent = appearance.theme().accent().into_solid();
+        let font = appearance.ui_font_family();
+        let label = format!("Update v{}", update.version);
+
+        let button = Hoverable::new(self.mouse_states.brasa_update_pill.clone(), move |state| {
+            let bg_alpha = if state.is_clicked() {
+                64
+            } else if state.is_hovered() {
+                48
+            } else {
+                28
+            };
+            Container::new(
+                Flex::row()
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_spacing(5.)
+                    .with_child(
+                        ConstrainedBox::new(
+                            icons::Icon::Download
+                                .to_brasaui_icon(Fill::Solid(accent))
+                                .finish(),
+                        )
+                        .with_width(12.)
+                        .with_height(12.)
+                        .finish(),
+                    )
+                    .with_child(
+                        Text::new_inline(label.clone(), font, PILL_FONT_SIZE)
+                            .with_color(accent)
+                            .with_style(Properties {
+                                weight: Weight::Semibold,
+                                ..Default::default()
+                            })
+                            .finish(),
+                    )
+                    .finish(),
+            )
+            .with_background_color(ColorU::new(accent.r, accent.g, accent.b, bg_alpha))
+            .with_border(
+                Border::all(1.).with_border_color(ColorU::new(accent.r, accent.g, accent.b, 95)),
+            )
+            .with_corner_radius(CornerRadius::with_all(Radius::Pixels(99.)))
+            .with_horizontal_padding(9.)
+            .with_vertical_padding(3.)
+            .finish()
+        })
+        .on_click(|ctx, _, _| {
+            ctx.dispatch_typed_action(WorkspaceAction::OpenBrasaUpdateModal);
+        })
+        .with_reset_cursor_after_click()
+        .with_cursor(Cursor::PointingHand)
+        .finish();
+
+        Some(Align::new(button).finish())
     }
 
     fn render_tab_overflow_menu(
@@ -25546,6 +25721,7 @@ impl TypedActionView for Workspace {
             ToggleErrorUnderlining => self.toggle_error_underlining(ctx),
             ToggleSyntaxHighlighting => self.toggle_syntax_highlighting(ctx),
             CheckForUpdate => self.manual_check_for_update(ctx),
+            OpenBrasaUpdateModal => self.open_brasa_update_modal(ctx),
             SetA11yVerbosityLevel(verbosity) => self.set_a11y_verbosity(*verbosity, ctx),
             ToggleNotifications => self.toggle_notifications(ctx),
             ToggleTabColor { color, tab_index } => self.toggle_tab_color(*tab_index, *color, ctx),
@@ -28589,6 +28765,12 @@ impl View for Workspace {
 
         if should_show_modal && one_time_modal_model.is_free_ai_removal_modal_open() {
             stack.add_child(ChildView::new(&self.free_ai_removal_modal).finish());
+        }
+
+        if app.has_singleton_model::<BrasaUpdateModel>()
+            && BrasaUpdateModel::as_ref(app).should_show_modal_for_window(self.window_id)
+        {
+            stack.add_child(ChildView::new(&self.brasa_update_modal).finish());
         }
 
         if self

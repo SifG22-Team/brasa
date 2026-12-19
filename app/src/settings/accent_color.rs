@@ -67,10 +67,16 @@ impl AccentColorPreset {
         Some(ColorU::new(rgb.0, rgb.1, rgb.2, 255))
     }
 
-    /// Lighter highlight shade paired with this accent color.
-    pub fn soft_highlight(self) -> ColorU {
+    /// Lighter highlight shade paired with this accent color, derived from `fallback` when using
+    /// the active theme's accent.
+    pub fn soft_highlight_for(self, fallback: ColorU) -> ColorU {
         let rgb = match self {
-            Self::Default | Self::Orange => (255, 183, 77),
+            Self::Default => {
+                let mix =
+                    |channel: u8| channel.saturating_add(((255 - channel) as u16 * 2 / 5) as u8);
+                return ColorU::new(mix(fallback.r), mix(fallback.g), mix(fallback.b), 255);
+            }
+            Self::Orange => (255, 183, 77),
             Self::Blue => (147, 197, 253),
             Self::Cyan => (103, 232, 249),
             Self::Green => (134, 239, 172),

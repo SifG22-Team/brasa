@@ -1183,7 +1183,7 @@ impl Palette {
             yellow: theme.ui_yellow_color(),
             red: theme.ui_error_color(),
             accent,
-            accent_soft: preset.soft_highlight(),
+            accent_soft: preset.soft_highlight_for(accent),
             accent_text,
             mascot_svg: preset.mascot_svg_path(),
         }
@@ -2032,18 +2032,14 @@ impl View for AgentUsageView {
         let content = Container::new(page.finish())
             .with_uniform_padding(PAGE_PADDING)
             .finish();
-        Container::new(
-            ClippedScrollable::vertical(
-                self.scroll_state.clone(),
-                content,
-                ScrollbarWidth::Auto,
-                theme.nonactive_ui_detail().into(),
-                theme.active_ui_detail().into(),
-                UiFill::None,
-            )
-            .finish(),
+        ClippedScrollable::vertical(
+            self.scroll_state.clone(),
+            content,
+            ScrollbarWidth::Auto,
+            theme.nonactive_ui_detail().into(),
+            theme.active_ui_detail().into(),
+            UiFill::None,
         )
-        .with_background(theme.background())
         .finish()
     }
 }

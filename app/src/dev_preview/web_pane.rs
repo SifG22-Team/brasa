@@ -1,8 +1,6 @@
 //! A pane that shows a web page, such as the page of a dev server.
 
-use brasaui::elements::{
-    Align, Container, Flex, MouseStateHandle, ParentElement, Point, Stack, Text,
-};
+use brasaui::elements::{Align, Flex, MouseStateHandle, ParentElement, Point, Stack, Text};
 use brasaui::event::{DispatchedEvent, Event};
 use brasaui::geometry::vector::{Vector2F, vec2f};
 use brasaui::text_layout::ClipConfig;
@@ -158,11 +156,7 @@ impl View for WebPaneView {
                 .finish(),
         )
         .finish();
-        let mut stack = Stack::new().with_child(
-            Container::new(behind)
-                .with_background(theme.background())
-                .finish(),
-        );
+        let mut stack = Stack::new().with_child(behind);
         if can_show {
             stack = stack.with_child(PageArea::new(self.embed).finish());
         }

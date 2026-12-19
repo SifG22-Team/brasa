@@ -1,5 +1,11 @@
 # Novedades de Brasa
 
+## 0.6.2
+
+- **Fondos con imagen y transparencia en New session, Agent usage y Preview**: eliminados los fondos negros opacos que tapaban tu imagen de fondo y la transparencia de la ventana en *New session*, *Agent usage* y *Preview*.
+- **Iconos correctos en la barra lateral**: *New session*, *Agent usage* y *Preview* muestran ahora su propio icono en la barra lateral izquierda en lugar del icono genérico de archivo.
+- **Colores de acento en temas personalizados**: el resaltado suave de *Agent usage* y el punto del chip *Theme* respetan ahora el acento real de cualquier tema activo (incluidos los temas en memoria).
+
 ## 0.6.1
 
 - **Brasita recolorable arreglada**: eliminada la marca BOM de los SVG de Brasita para que se muestre siempre en su nuevo color (azul, cian, verde, morado, rosa, rojo o dorado) en *Ajustes*, *Agent usage* y la barra superior.

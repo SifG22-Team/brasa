@@ -20,6 +20,7 @@ use pathfinder_color::ColorU;
 
 use crate::appearance::Appearance;
 use crate::settings::{AccentColorPreset, AccentColorSettings, ThemeSettings, active_theme_kind};
+use crate::themes::theme::ThemeKind;
 use crate::user_config::BrasaConfig;
 
 #[derive(Clone, Debug)]
@@ -68,11 +69,12 @@ impl View for AccentColorView {
         let text_sub = internal_colors::text_sub(theme, surface);
         let active_accent = theme.accent().into_solid();
         let theme_kind = active_theme_kind(ThemeSettings::as_ref(app), app);
-        let theme_default_accent = BrasaConfig::as_ref(app)
-            .theme_config()
-            .theme(&theme_kind)
-            .accent()
-            .into_solid();
+        let theme_default_accent = match &theme_kind {
+            ThemeKind::InMemory(in_memory) => in_memory.theme(),
+            _ => BrasaConfig::as_ref(app).theme_config().theme(&theme_kind),
+        }
+        .accent()
+        .into_solid();
         let border_default = theme.outline().into_solid();
 
         let mascot = ConstrainedBox::new(

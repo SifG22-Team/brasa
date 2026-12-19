@@ -949,6 +949,9 @@ pub(super) enum SummaryPaneKind {
     AIFact,
     AIDocument,
     ExecutionProfileEditor,
+    AgentLauncher,
+    AgentUsage,
+    WebPreview,
     Other,
 }
 
@@ -3886,6 +3889,9 @@ enum TypedPane<'a> {
     AIFact,
     AIDocument,
     ExecutionProfileEditor,
+    AgentLauncher,
+    AgentUsage,
+    WebPreview,
     Other,
 }
 
@@ -3922,6 +3928,9 @@ impl TypedPane<'_> {
             TypedPane::AIFact => SummaryPaneKind::AIFact,
             TypedPane::AIDocument => SummaryPaneKind::AIDocument,
             TypedPane::ExecutionProfileEditor => SummaryPaneKind::ExecutionProfileEditor,
+            TypedPane::AgentLauncher => SummaryPaneKind::AgentLauncher,
+            TypedPane::AgentUsage => SummaryPaneKind::AgentUsage,
+            TypedPane::WebPreview => SummaryPaneKind::WebPreview,
             TypedPane::Other => SummaryPaneKind::Other,
         }
     }
@@ -3948,6 +3957,9 @@ impl TypedPane<'_> {
             TypedPane::AIFact => "Rules",
             TypedPane::AIDocument => "Plan",
             TypedPane::ExecutionProfileEditor => "Execution Profile",
+            TypedPane::AgentLauncher => "New session",
+            TypedPane::AgentUsage => "Agent usage",
+            TypedPane::WebPreview => "Preview",
             TypedPane::Other => "Other",
         }
     }
@@ -3970,6 +3982,9 @@ impl TypedPane<'_> {
             | TypedPane::AIFact
             | TypedPane::AIDocument
             | TypedPane::ExecutionProfileEditor
+            | TypedPane::AgentLauncher
+            | TypedPane::AgentUsage
+            | TypedPane::WebPreview
             | TypedPane::Other => None,
         }
     }
@@ -3991,6 +4006,9 @@ impl TypedPane<'_> {
             TypedPane::AIFact => BrasaIcon::BookOpen,
             TypedPane::AIDocument => BrasaIcon::Compass,
             TypedPane::ExecutionProfileEditor => BrasaIcon::Lightning,
+            TypedPane::AgentLauncher => BrasaIcon::NewConversation,
+            TypedPane::AgentUsage => BrasaIcon::Brasita,
+            TypedPane::WebPreview => BrasaIcon::Preview,
             TypedPane::Other => BrasaIcon::File,
         }
     }
@@ -4137,6 +4155,9 @@ fn build_vertical_tabs_summary_data(
             | TypedPane::AIFact
             | TypedPane::AIDocument
             | TypedPane::ExecutionProfileEditor
+            | TypedPane::AgentLauncher
+            | TypedPane::AgentUsage
+            | TypedPane::WebPreview
             | TypedPane::Other => {
                 push_normalized_unique_summary_label(
                     &mut primary_labels,
@@ -4281,6 +4302,9 @@ impl<'a> PaneProps<'a> {
             | TypedPane::AIFact
             | TypedPane::AIDocument
             | TypedPane::ExecutionProfileEditor
+            | TypedPane::AgentLauncher
+            | TypedPane::AgentUsage
+            | TypedPane::WebPreview
             | TypedPane::Other => {
                 non_terminal_search_text_fragments(self.generated_or_tab_title(), &self.subtitle)
             }
@@ -4715,12 +4739,12 @@ impl PaneGroup {
             IPaneType::AIFact => TypedPane::AIFact,
             IPaneType::AIDocument => TypedPane::AIDocument,
             IPaneType::ExecutionProfileEditor => TypedPane::ExecutionProfileEditor,
+            IPaneType::AgentLauncher => TypedPane::AgentLauncher,
+            IPaneType::AgentUsage => TypedPane::AgentUsage,
+            IPaneType::WebPreview => TypedPane::WebPreview,
             IPaneType::CustomRouterEditor
             | IPaneType::GetStarted
             | IPaneType::NetworkLog
-            | IPaneType::AgentUsage
-            | IPaneType::AgentLauncher
-            | IPaneType::WebPreview
             | IPaneType::DeferredPlaceholder => TypedPane::Other,
             #[cfg(test)]
             IPaneType::Dummy => TypedPane::Other,
@@ -5465,6 +5489,9 @@ pub(super) fn render_summary_pane_kind_icon_circle(
         | SummaryPaneKind::AIFact
         | SummaryPaneKind::AIDocument
         | SummaryPaneKind::ExecutionProfileEditor
+        | SummaryPaneKind::AgentLauncher
+        | SummaryPaneKind::AgentUsage
+        | SummaryPaneKind::WebPreview
         | SummaryPaneKind::Other => {
             let (icon, icon_color) = summary_pane_kind_icon(kind, appearance);
             (
@@ -5565,6 +5592,9 @@ fn summary_pane_kind_icon(
         SummaryPaneKind::AIFact => (BrasaIcon::BookOpen, drive_color(DriveObjectType::AIFact)),
         SummaryPaneKind::AIDocument => (BrasaIcon::Compass, sub_text),
         SummaryPaneKind::ExecutionProfileEditor => (BrasaIcon::Lightning, sub_text),
+        SummaryPaneKind::AgentLauncher => (BrasaIcon::NewConversation, sub_text),
+        SummaryPaneKind::AgentUsage => (BrasaIcon::Brasita, sub_text),
+        SummaryPaneKind::WebPreview => (BrasaIcon::Preview, sub_text),
         SummaryPaneKind::Other => (BrasaIcon::File, sub_text),
     }
 }
@@ -7432,6 +7462,9 @@ fn typed_pane_brasa_drive_object_type(typed: &TypedPane<'_>) -> Option<DriveObje
         | TypedPane::Settings
         | TypedPane::EnvironmentManagement
         | TypedPane::ExecutionProfileEditor
+        | TypedPane::AgentLauncher
+        | TypedPane::AgentUsage
+        | TypedPane::WebPreview
         | TypedPane::Other => None,
     }
 }
@@ -7459,6 +7492,9 @@ fn render_detail_section(
         | TypedPane::Settings
         | TypedPane::EnvironmentManagement
         | TypedPane::ExecutionProfileEditor
+        | TypedPane::AgentLauncher
+        | TypedPane::AgentUsage
+        | TypedPane::WebPreview
         | TypedPane::Other => Empty::new().finish(),
     }
 }

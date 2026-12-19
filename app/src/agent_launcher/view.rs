@@ -830,7 +830,6 @@ impl View for AgentLauncherView {
 
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
-        let theme = appearance.theme();
         let model = AgentLauncherModel::as_ref(app);
         let agent = model.selected();
         let content = Flex::column()
@@ -868,7 +867,6 @@ impl View for AgentLauncherView {
         )
         .with_horizontal_padding(48.)
         .with_padding_bottom(120.)
-        .with_background(theme.background())
         .finish()
     }
 }

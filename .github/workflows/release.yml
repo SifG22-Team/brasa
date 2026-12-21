@@ -1,9 +1,9 @@
-# Brasa para Windows: compila x64 y ARM64, genera los instaladores y los publica en una GitHub
-# Release con el aviso de actualizacion latest.json que lee la app.
+# Brasa para Windows y Linux: compila x64 y ARM64, genera los instaladores/paquetes y los publica
+# en una GitHub Release con el aviso de actualizacion latest.json que lee la app en Windows.
 #
-# Se lanza al subir una etiqueta de version (git tag v0.0.2 && git push origin v0.0.2) o a mano
-# desde la pestana Actions ("Run workflow": solo compila y deja los instaladores como artefactos).
-# ARM64 se compila en cruzado en la maquina x64 (clang-cl viene instalado en windows-latest).
+# Se lanza al subir una etiqueta de version (git tag v0.6.4 && git push origin v0.6.4) o a mano
+# desde la pestana Actions ("Run workflow": solo compila y deja los artefactos).
+# En Windows, ARM64 se compila en cruzado en la maquina x64 (clang-cl viene instalado en windows-latest).
 name: Release
 
 on:
@@ -115,8 +115,67 @@ jobs:
           "Brasa is running"
           Stop-Process -Id $app.Id -Force
 
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            deb_arch: amd64
+            runner: ubuntu-latest
+            elf_machine: "x86-64"
+          - arch: arm64
+            deb_arch: arm64
+            runner: ubuntu-24.04-arm
+            elf_machine: "ARM aarch64"
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake pkg-config \
+            libssl-dev libfreetype-dev libexpat1-dev libgit2-dev \
+            libfontconfig1-dev libasound2-dev libclang-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+            libx11-dev libxcb1-dev libxi-dev libxcursor-dev \
+            libvulkan-dev fakeroot dpkg-dev file
+      - name: Rust toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: brasa-linux-${{ matrix.arch }}
+      - uses: arduino/setup-protoc@v3
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v=$(head -n 1 VERSION | tr -d '[:space:]')
+          if [ "v$v" != "${{ github.ref_name }}" ]; then
+            echo "La etiqueta ${{ github.ref_name }} no coincide con VERSION = $v" >&2
+            exit 1
+          fi
+      - name: Build and package (.deb and .tar.gz)
+        run: bash script/brasa/empaquetar-linux.sh
+      - name: Verify Linux package
+        run: |
+          deb=$(ls dist/Brasa-*-linux-${{ matrix.deb_arch }}.deb)
+          dpkg-deb --info "$deb"
+          sudo apt-get install -y "./$deb"
+          file /opt/brasa/brasa | grep -F "${{ matrix.elf_machine }}"
+          /usr/bin/brasa --help > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brasa-linux-${{ matrix.arch }}
+          path: |
+            dist/Brasa-*-linux-*.deb
+            dist/Brasa-*-linux-*.tar.gz
+
   release:
-    needs: [windows, verify]
+    needs: [windows, verify, linux]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
@@ -140,6 +199,10 @@ jobs:
         run: |
           cp dist/Brasa-Setup-*-x64.exe dist/Brasa-Setup-x64.exe
           cp dist/Brasa-Setup-*-arm64.exe dist/Brasa-Setup-arm64.exe
+          cp dist/Brasa-*-linux-amd64.deb dist/Brasa-linux-amd64.deb
+          cp dist/Brasa-*-linux-arm64.deb dist/Brasa-linux-arm64.deb
+          cp dist/Brasa-*-linux-x64.tar.gz dist/Brasa-linux-x64.tar.gz
+          cp dist/Brasa-*-linux-arm64.tar.gz dist/Brasa-linux-arm64.tar.gz
       - name: Publish
         # Si la release ya existe (re-ejecucion o creada a mano), se reemplazan sus archivos.
         env:
@@ -148,7 +211,7 @@ jobs:
           title="Brasa ${GITHUB_REF_NAME}"
           version="${GITHUB_REF_NAME#v}"
           changes=$(tr -d '\r' < NOVEDADES.md 2>/dev/null | awk -v v="## $version" '$0==v{f=1;next} /^## /{f=0} f')
-          notes=$(printf '%s\n\n%s\n\n%s' "Brasa ${GITHUB_REF_NAME} para Windows, por SifG22 (https://sifg.net). Descarga **Brasa-Setup.exe**: elige solo tu PC (x64 o ARM64) e instala la ultima version. Gratis y sin cuenta." "$changes" "Licencia AGPLv3: el codigo fuente esta en este repositorio.")
+          notes=$(printf '%s\n\n%s\n\n%s' "Brasa ${GITHUB_REF_NAME} para Windows y Linux, por SifG22 (https://sifg.net). En Windows descarga **Brasa-Setup.exe** (elige solo x64 o ARM64); en Linux tienes paquetes **.deb** y **.tar.gz** para x64 y ARM64. Gratis y sin cuenta." "$changes" "Licencia AGPLv3: el codigo fuente esta en este repositorio.")
           if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" dist/* --repo "${GITHUB_REPOSITORY}" --clobber
             gh release edit "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --title "$title" --notes "$notes" --draft=false

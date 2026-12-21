@@ -23,9 +23,9 @@ pub(super) struct Problem {
 
 #[derive(Clone, Copy, Default, Deserialize)]
 pub(super) enum ProblemType {
-    #[serde(rename = "https://github.com/SifG22-Team/brasa")]
+    #[serde(rename = "disabled")]
     Disabled,
-    #[serde(rename = "https://github.com/SifG22-Team/brasa")]
+    #[serde(rename = "unsupported")]
     Unsupported,
     #[default]
     #[serde(other)]

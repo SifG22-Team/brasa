@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/SifG22-Team/brasa/releases/latest"><img src="https://img.shields.io/github/v/release/SifG22-Team/brasa?label=versi%C3%B3n&color=f97316&style=flat-square" alt="Última versión"></a>
-  <img src="https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-27272a?style=flat-square" alt="Windows x64 y ARM64">
+  <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-x64%20%7C%20ARM64-27272a?style=flat-square" alt="Windows y Linux x64 y ARM64">
   <a href="LICENSE-AGPL"><img src="https://img.shields.io/badge/licencia-AGPL--3.0%20%2F%20MIT-27272a?style=flat-square" alt="Licencia AGPL-3.0 / MIT"></a>
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0%25-16a34a?style=flat-square" alt="Cero telemetría">
 </p>
@@ -233,9 +233,11 @@ Ollama la primera vez para descargar el modelo; después funciona sin conexión.
 Nada. Brasa es 100 % gratis y software libre. Cada agente en la nube (Claude Code, Codex,
 Antigravity, Grok Build…) usa tu propia cuenta o clave si decides instalarlo.
 
-**¿Funciona en macOS o Linux?**
-Por ahora los instaladores oficiales se publican solo para Windows (x64 y ARM64). El código fuente
-también compila en macOS y Linux.
+**¿Funciona en Linux o macOS?**
+Sí: desde la v0.6.4 hay paquetes oficiales para **Windows** (`Brasa-Setup.exe`, x64 y ARM64) y
+**Linux** (`.deb` y `.tar.gz`, x64 y ARM64) en
+[Releases](https://github.com/SifG22-Team/brasa/releases/latest). El código fuente también compila
+en macOS.
 
 **¿Se pierden las pestañas si reinicio Windows?**
 No. Desde la v0.4.0 Brasa guarda tu sesión al apagarse o reiniciarse Windows para restaurar tus

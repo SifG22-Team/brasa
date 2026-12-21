@@ -1,5 +1,13 @@
 # Novedades de Brasa
 
+## 0.6.4
+
+- **Lanzamiento oficial en Linux (x64 y ARM64)**: nuevos paquetes `.deb` (Debian, Ubuntu, Mint, Pop!_OS…) y `.tar.gz` portables para cualquier distribución Linux en GitHub Releases.
+- **Menú de bloques sin opciones de cuenta**: eliminadas **Share… / Share block…** y **Share session…** del clic derecho de bloques, ya que pedían crear una cuenta inexistente.
+- **What's new arreglado y limpieza de ajustes**: **What's new** en el menú abre ahora la página de versiones en GitHub, y se ha retirado el ajuste obsoleto *Show changelog toast after updates* de Ajustes.
+- **Conflicto de Ctrl+Mayús+B resuelto**: `Ctrl+Mayús+B` queda asignado en exclusiva a mostrar y ocultar la barra lateral, incluso cuando hay un bloque seleccionado.
+- **Enlaces unificados en `SifG22-Team/brasa`**: actualizados todos los enlaces internos y del README (incluido el enlace a `SifG22/brasa-code` y las consultas de pull requests con GitHub CLI).
+
 ## 0.6.3
 
 - **Un único aviso de actualización nativo dentro de Brasa**: eliminado el diálogo duplicado y borroso de Windows; ahora las actualizaciones llegan en un solo modal integrado con tu tema, tu color de acento, Brasita y las notas completas con scroll (sin cortarse a mitad de frase).

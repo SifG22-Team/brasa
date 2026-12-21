@@ -39,7 +39,7 @@ use crate::server::server_api::factory::FactoryClient;
 use crate::util::time_format::format_approx_duration_from_now_utc;
 use crate::workspaces::user_profiles::UserProfiles;
 
-const BRASA_DEV_ENVIRONMENTS_REPO: &str = "https://github.com/SifG22/brasa";
+const BRASA_DEV_ENVIRONMENTS_REPO: &str = "https://github.com/SifG22-Team/brasa";
 
 /// Parse repo strings in the format "owner/repo" into GithubRepo objects.
 fn parse_repos(repo_strings: Vec<String>) -> anyhow::Result<Vec<GithubRepo>> {

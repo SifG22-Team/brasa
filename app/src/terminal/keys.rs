@@ -17,7 +17,7 @@ pub struct TerminalKeybindings {
     // looking up a keybinding requires a [`AppContext`], so it can't be done when
     // rendering.
     //
-    // Inspired by https://github.com/SifG22/brasa
+    // Inspired by https://github.com/SifG22-Team/brasa
     set_input_mode_agent_keybinding: Option<String>,
     set_input_mode_terminal_keybinding: Option<String>,
     set_input_mode_unlocked_agent_keybinding: Option<String>,

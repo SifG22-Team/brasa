@@ -233,7 +233,7 @@ impl EnableAutoReloadModalBody {
             FormattedTextFragment::plain_text(
                 " will automatically purchase your selected package when you run out. ",
             ),
-            FormattedTextFragment::hyperlink("Learn more", "https://github.com/SifG22/brasa"),
+            FormattedTextFragment::hyperlink("Learn more", "https://github.com/SifG22-Team/brasa"),
         ];
         let explanation_text = brasaui::elements::FormattedTextElement::new(
             FormattedText::new([FormattedTextLine::Line(explanation_fragments)]),

@@ -58,7 +58,7 @@ pub enum NotificationsMode {
  * Added [serde(default)] to ensure that new notification settings are backwards compatible with old clients.
  * Otherwise, clients will fail to deserialize existing settings after updating.
  *
- * @see https://github.com/SifG22/brasa
+ * @see https://github.com/SifG22-Team/brasa
  *
  * Alternative considered: Using Option<bool> fields would have required more
  * complex defaulting logic to set the default value to true.

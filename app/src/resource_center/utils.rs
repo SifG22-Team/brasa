@@ -1,5 +1,5 @@
 // Hard coded constants to divide keybindings into their respective categories/sections.
-// This should always align with documentation: https://github.com/SifG22/brasa
+// This should always align with documentation: https://github.com/SifG22-Team/brasa
 
 use brasaui::keymap::Keystroke;
 

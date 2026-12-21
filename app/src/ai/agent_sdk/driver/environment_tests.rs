@@ -965,7 +965,7 @@ fn clone_requests_use_each_repository_host() {
 
     assert_eq!(
         prepared[0].remote.https_clone_url(),
-        "https://github.com/SifG22/brasa"
+        "https://github.com/SifG22-Team/brasa"
     );
     assert_eq!(
         prepared[1].remote.https_clone_url(),

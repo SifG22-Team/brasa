@@ -879,7 +879,7 @@ impl TryFrom<&BillingMetadata> for StripeSubscriptionPlan {
             CustomerType::Prosumer => Ok(StripeSubscriptionPlan::Pro),
             CustomerType::Business => {
                 // Check if this is a legacy Business Plan, or a new Build Business plan based on service agreement type
-                // See: https://github.com/SifG22/brasa
+                // See: https://github.com/SifG22-Team/brasa
                 match billing_metadata
                     .service_agreements
                     .first()

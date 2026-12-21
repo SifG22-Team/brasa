@@ -49,7 +49,7 @@ una interfaz limpia y sobria donde conviven tu terminal, tus agentes de IA y el 
   de trabajo y límites semanales de Claude Code y Codex) leído directamente desde tu ordenador.
 - **Preview de tu web y Brasa Code.** Arranca y previsualiza proyectos web (Astro, Vite, Next.js…)
   dentro de la propia terminal, y abre archivos o carpetas directamente en
-  [Brasa Code](https://github.com/SifG22-Team/brasa-code).
+  [Brasa Code](https://github.com/SifG22/brasa-code).
 - **15 temas propios y fondos a medida.** Los mismos 15 temas que en Brasa Code, más fondos con tu
   propia imagen recortable y guardable como diseños.
 - **Hecha para Windows.** Nativa para **x64** y **ARM64 (Snapdragon)**, compatible con PowerShell,
@@ -223,9 +223,11 @@ Todos los atajos se pueden personalizar en **Settings → Terminal → Keyboard 
 ## Preguntas frecuentes
 
 **¿Necesito una cuenta o internet?**
-No. Brasa no tiene cuentas, no tiene nube y la telemetría está apagada del todo. Solo usa internet
-para comprobar actualizaciones en este repositorio (y los agentes en la nube que tú decidas usar,
-como Claude Code o Codex). La IA local con Ollama funciona completamente sin internet.
+No. Brasa no tiene cuentas, no tiene nube y la telemetría está apagada del todo. Por su cuenta solo
+usa internet para comprobar actualizaciones en este repositorio y, si tienes GitHub CLI (`gh`) con
+sesión iniciada en una carpeta con Git, para consultar tus pull requests. También se conectan a
+internet los agentes en la nube que tú decidas usar (como Claude Code o Codex) y la IA local con
+Ollama la primera vez para descargar el modelo; después funciona sin conexión.
 
 **¿Cuánto cuesta?**
 Nada. Brasa es 100 % gratis y software libre. Cada agente en la nube (Claude Code, Codex,

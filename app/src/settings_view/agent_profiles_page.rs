@@ -2206,7 +2206,7 @@ impl SettingsWidget for UsageWidget {
                     vec![
                         FormattedTextFragment::hyperlink(
                             "Contact support",
-                            "https://github.com/SifG22/brasa/issues",
+                            "https://github.com/SifG22-Team/brasa/issues",
                         ),
                         FormattedTextFragment::plain_text(" for more AI usage."),
                     ]
@@ -2994,7 +2994,7 @@ impl AgentsWidget {
             FormattedTextFragment::plain_text(
                 "Allow the Brasa Agent to generate an outline of your codebase that can be used for context. No code is ever stored on our servers. ",
             ),
-            FormattedTextFragment::hyperlink("Learn more", "https://github.com/SifG22/brasa"),
+            FormattedTextFragment::hyperlink("Learn more", "https://github.com/SifG22-Team/brasa"),
         ];
         let description = Container::new(
             FormattedTextElement::new(
@@ -3071,7 +3071,7 @@ impl AgentsWidget {
                 FormattedTextFragment::plain_text(" or "),
                 FormattedTextFragment::hyperlink(
                     "learn more about MCPs.",
-                    "https://github.com/SifG22/brasa",
+                    "https://github.com/SifG22-Team/brasa",
                 ),
             ];
 

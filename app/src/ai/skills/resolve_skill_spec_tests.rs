@@ -127,7 +127,7 @@ fn parse_org_from_git_url_supports_ssh_and_https() {
     );
 
     assert_eq!(
-        parse_org_from_git_url("https://github.com/SifG22/brasa"),
+        parse_org_from_git_url("https://github.com/SifG22-Team/brasa"),
         Some("SifG22".to_string())
     );
 }

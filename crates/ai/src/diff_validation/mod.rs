@@ -390,7 +390,7 @@ fn append_unmatched_line_suffix(search: &str, file_line: &str, insertion: &mut S
 }
 /// We told the model not to include line numbers for the replacement content. However, it can
 /// still happen. Try to remove them here.
-/// https://github.com/SifG22/brasa
+/// https://github.com/SifG22-Team/brasa
 fn remove_extra_line_num_prefix(replace: String) -> String {
     static LINE_NUMBER_PATTERN: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"^\d+\|").expect("line number regex must compile"));

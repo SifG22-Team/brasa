@@ -32,12 +32,12 @@ pub fn make_router() -> Router {
             .on_failure(()),
     );
 
-    // We allow requests from localhost, https://github.com/SifG22/brasa and any subdomain of https://github.com/SifG22/brasa.
+    // We allow requests from localhost, https://github.com/SifG22-Team/brasa and any subdomain of https://github.com/SifG22-Team/brasa.
     let allow_origin_predicate =
         AllowOrigin::predicate(|origin: &HeaderValue, _request_parts: &Parts| {
             origin == "http://localhost:8080"
                 || origin == "http://localhost:8082"
-                || origin == "https://github.com/SifG22/brasa"
+                || origin == "https://github.com/SifG22-Team/brasa"
                 || origin.as_bytes().ends_with(b".brasa.invalid")
         });
 

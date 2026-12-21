@@ -1,11 +1,12 @@
 use crate::channel::ChannelState;
 
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-pub const GITHUB_ISSUES_URL: &str = "https://github.com/SifG22/brasa/issues";
-pub const PRIVACY_POLICY_URL: &str = "https://github.com/SifG22/brasa";
+pub const GITHUB_ISSUES_URL: &str = "https://github.com/SifG22-Team/brasa/issues";
+pub const PRIVACY_POLICY_URL: &str = "https://github.com/SifG22-Team/brasa";
+pub const RELEASES_URL: &str = "https://github.com/SifG22-Team/brasa/releases";
 
 pub fn feedback_form_url() -> String {
-    let mut url = url::Url::parse("https://github.com/SifG22/brasa/issues/new")
+    let mut url = url::Url::parse("https://github.com/SifG22-Team/brasa/issues/new")
         .expect("Should not fail to parse");
     if let Some(version) = ChannelState::app_version() {
         url.query_pairs_mut().append_pair("version", version);

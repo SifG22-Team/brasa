@@ -850,14 +850,14 @@ fn test_parse_link_in_tag() {
         ])]
     );
 
-    let source = "a [https://google.com](https://github.com/SifG22/brasa) link";
+    let source = "a [https://google.com](https://github.com/SifG22-Team/brasa) link";
     assert_eq!(
         test_parse_markdown(source),
         vec![FormattedTextLine::Line(vec![
             FormattedTextFragment::plain_text("a "),
             FormattedTextFragment::hyperlink(
                 "https://google.com",
-                "https://github.com/SifG22/brasa"
+                "https://github.com/SifG22-Team/brasa"
             ),
             FormattedTextFragment::plain_text(" link")
         ])]
@@ -1068,14 +1068,14 @@ fn test_parse_escapes() {
 
 #[test]
 fn test_parse_escape_in_style() {
-    let source = "Some *styled \\* escaped* [te\\]xt\\^](https://github.com/SifG22/brasa)";
+    let source = "Some *styled \\* escaped* [te\\]xt\\^](https://github.com/SifG22-Team/brasa)";
     assert_eq!(
         test_parse_markdown(source),
         vec![FormattedTextLine::Line(vec![
             FormattedTextFragment::plain_text("Some "),
             FormattedTextFragment::italic("styled * escaped"),
             FormattedTextFragment::plain_text(" "),
-            FormattedTextFragment::hyperlink("te]xt^", "https://github.com/SifG22/brasa")
+            FormattedTextFragment::hyperlink("te]xt^", "https://github.com/SifG22-Team/brasa")
         ])]
     );
 }
@@ -1433,10 +1433,10 @@ fn test_parse_inline() {
 #[test]
 fn test_parse_inline_link() {
     assert_eq!(
-        parse_all("[basic](https://github.com/SifG22/brasa)", parse_inline),
+        parse_all("[basic](https://github.com/SifG22-Team/brasa)", parse_inline),
         vec![FormattedTextFragment::hyperlink(
             "basic",
-            "https://github.com/SifG22/brasa"
+            "https://github.com/SifG22-Team/brasa"
         )]
     );
 
@@ -2866,7 +2866,7 @@ fn test_parse_table_with_empty_cells() {
 #[test]
 fn test_parse_table_with_links() {
     let source =
-        "| Link | Text |\n| --- | --- |\n| [Brasa](https://github.com/SifG22/brasa) | normal |\n";
+        "| Link | Text |\n| --- | --- |\n| [Brasa](https://github.com/SifG22-Team/brasa) | normal |\n";
     let result = test_parse_markdown_with_gfm_tables(source);
     assert_eq!(result.len(), 1);
 
@@ -2877,7 +2877,7 @@ fn test_parse_table_with_links() {
         assert_eq!(link_cell[0].text, "Brasa");
         assert!(matches!(
             &link_cell[0].styles.hyperlink,
-            Some(Hyperlink::Url(url)) if url == "https://github.com/SifG22/brasa"
+            Some(Hyperlink::Url(url)) if url == "https://github.com/SifG22-Team/brasa"
         ));
     } else {
         panic!("Expected table");

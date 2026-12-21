@@ -406,13 +406,13 @@ fn test_inline_markdown() {
         editor.update(&mut app, |editor, ctx| {
             editor.cursor_at(CharOffset::from(6), ctx);
             editor.active_text_style = TextStyles::default();
-            editor.user_insert("[abc](https://github.com/SifG22/brasa", ctx);
+            editor.user_insert("[abc](https://github.com/SifG22-Team/brasa", ctx);
         });
 
         editor.read(&app, |editor, ctx| {
             assert_eq!(
                 editor.content.as_ref(ctx).debug(),
-                "<text>First[abc](https://github.com/SifG22/brasa <b_s>bold<b_e>"
+                "<text>First[abc](https://github.com/SifG22-Team/brasa <b_s>bold<b_e>"
             );
         });
 
@@ -424,7 +424,7 @@ fn test_inline_markdown() {
             assert_eq!(editor.active_text_style, TextStyles::default());
             assert_eq!(
                 editor.content.as_ref(ctx).debug(),
-                "<text>First<a_https://github.com/SifG22/brasa>abc<a> <b_s>bold<b_e>"
+                "<text>First<a_https://github.com/SifG22-Team/brasa>abc<a> <b_s>bold<b_e>"
             );
         });
 
@@ -438,7 +438,7 @@ fn test_inline_markdown() {
 
             assert_eq!(
                 editor.content.as_ref(ctx).debug(),
-                "<text>First<a_https://github.com/SifG22/brasa>abc<a> <b_s>bold`abc<b_e>"
+                "<text>First<a_https://github.com/SifG22-Team/brasa>abc<a> <b_s>bold`abc<b_e>"
             );
 
             editor.user_insert("`", ctx);
@@ -448,7 +448,7 @@ fn test_inline_markdown() {
             assert_eq!(editor.active_text_style, TextStyles::default().bold());
             assert_eq!(
                 editor.content.as_ref(ctx).debug(),
-                "<text>First<a_https://github.com/SifG22/brasa>abc<a> <b_s>bold<b_e><c_s>abc<c_e>"
+                "<text>First<a_https://github.com/SifG22-Team/brasa>abc<a> <b_s>bold<b_e><c_s>abc<c_e>"
             );
         });
     })
@@ -795,7 +795,7 @@ fn test_pasting_link_on_selected_text() {
     App::test((), |mut app| async move {
         initialize_deps(&mut app);
         let editor = model_from_markdown("First text\nSecond line", &mut app, true);
-        let clipboard_content = "https://github.com/SifG22/brasa";
+        let clipboard_content = "https://github.com/SifG22-Team/brasa";
 
         layout_model(&mut app, &editor).await;
 
@@ -810,7 +810,7 @@ fn test_pasting_link_on_selected_text() {
 
             assert_eq!(
                 editor.debug_buffer(ctx),
-                "<text><a_https://github.com/SifG22/brasa>First text<a>\\nSecond line"
+                "<text><a_https://github.com/SifG22-Team/brasa>First text<a>\\nSecond line"
             );
         });
     });
@@ -3051,7 +3051,7 @@ fn test_multiselect_pasting() {
         });
 
         // Pasting a URL for multiple selections should paste as text.
-        let url_clipboard_content = "https://github.com/SifG22/brasa";
+        let url_clipboard_content = "https://github.com/SifG22-Team/brasa";
 
         editor.update(&mut app, |editor, ctx| {
             editor.cursor_at(CharOffset::from(1), ctx);
@@ -3065,7 +3065,7 @@ fn test_multiselect_pasting() {
             editor.insert_formatted_from_paste(markdown, url_clipboard_content, ctx);
             assert_eq!(
                 editor.debug_buffer(ctx),
-                "<text><a_https://github.com/SifG22/brasa>https://github.com/SifG22/brasa<a>\\nSecond line\\n<a_https://github.com/SifG22/brasa>https://github.com/SifG22/brasa<a><code:Shell><c_#b4fa72>code<c><text>"
+                "<text><a_https://github.com/SifG22-Team/brasa>https://github.com/SifG22-Team/brasa<a>\\nSecond line\\n<a_https://github.com/SifG22-Team/brasa>https://github.com/SifG22-Team/brasa<a><code:Shell><c_#b4fa72>code<c><text>"
             );
         });
 
@@ -3082,7 +3082,7 @@ fn test_multiselect_pasting() {
             editor.insert_formatted_from_paste(markdown, "echo test", ctx);
             assert_eq!(
                 editor.debug_buffer(ctx),
-                "<text>echo test<a_https://github.com/SifG22/brasa>https://github.com/SifG22/brasa<a>\\nSecond line\\n<a_https://github.com/SifG22/brasa>https://github.com/SifG22/brasa<a><code:Shell><c_#b4fa72>coecho testde<c><text>"
+                "<text>echo test<a_https://github.com/SifG22-Team/brasa>https://github.com/SifG22-Team/brasa<a>\\nSecond line\\n<a_https://github.com/SifG22-Team/brasa>https://github.com/SifG22-Team/brasa<a><code:Shell><c_#b4fa72>coecho testde<c><text>"
             );
         });
     });

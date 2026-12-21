@@ -32,12 +32,12 @@ impl AdminActions {
 
     /// Open the support email link
     pub fn contact_support(ctx: &mut AppContext) {
-        ctx.open_url("https://github.com/SifG22/brasa/issues");
+        ctx.open_url("https://github.com/SifG22-Team/brasa/issues");
     }
 
     /// Open the contact sales page
     pub fn contact_sales(ctx: &mut AppContext) {
-        ctx.open_url("https://github.com/SifG22/brasa");
+        ctx.open_url("https://github.com/SifG22-Team/brasa");
     }
 }
 

@@ -188,7 +188,7 @@ fn publication_preserves_http_failure_classification() {
                 .with_header("Retry-After", "2")
                 .with_body(
                     json!({
-                        "type": format!("https://github.com/SifG22/brasa/errors/{problem_type}"),
+                        "type": format!("https://github.com/SifG22-Team/brasa/errors/{problem_type}"),
                         "detail": "body content must not enter diagnostics"
                     })
                     .to_string(),

@@ -271,7 +271,7 @@ fn test_should_add_command_to_history() {
     }
 }
 
-/// Regression test for https://github.com/SifG22/brasa
+/// Regression test for https://github.com/SifG22-Team/brasa
 ///
 /// `rc_file_paths` is rendered into a shell command that runs on the *target*
 /// (e.g. an SSH remote, or a subshell during Auto-Brasify). The path separator

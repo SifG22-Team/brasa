@@ -1394,7 +1394,7 @@ fn test_link_at_offset_uses_cached_cell_links() {
                 FormattedTextFragment {
                     text: "bc".into(),
                     styles: FormattedTextStyles {
-                        hyperlink: Some(Hyperlink::Url("https://github.com/SifG22/brasa".into())),
+                        hyperlink: Some(Hyperlink::Url("https://github.com/SifG22-Team/brasa".into())),
                         ..Default::default()
                     },
                 },
@@ -1411,7 +1411,7 @@ fn test_link_at_offset_uses_cached_cell_links() {
         vec![
             vec![ParsedUrl::new(
                 1..3,
-                "https://github.com/SifG22/brasa".into(),
+                "https://github.com/SifG22-Team/brasa".into(),
             )],
             vec![],
         ],
@@ -1420,11 +1420,11 @@ fn test_link_at_offset_uses_cached_cell_links() {
 
     assert_eq!(
         table.link_at_offset(CharOffset::from(1)),
-        Some("https://github.com/SifG22/brasa".into())
+        Some("https://github.com/SifG22-Team/brasa".into())
     );
     assert_eq!(
         table.link_at_offset(CharOffset::from(2)),
-        Some("https://github.com/SifG22/brasa".into())
+        Some("https://github.com/SifG22-Team/brasa".into())
     );
     assert_eq!(table.link_at_offset(CharOffset::from(0)), None);
     assert_eq!(table.link_at_offset(CharOffset::from(3)), None);

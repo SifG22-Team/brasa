@@ -256,7 +256,7 @@ impl SettingsWidget for BrasaDriveToggleWidget {
             Some(AdditionalInfo {
                 mouse_state: self.info_icon_mouse_state.clone(),
                 on_click_action: Some(BrasaDriveSettingsPageAction::OpenUrl(
-                    "https://github.com/SifG22/brasa".to_string(),
+                    "https://github.com/SifG22-Team/brasa".to_string(),
                 )),
                 secondary_text: None,
                 tooltip_override_text: None,

@@ -3432,7 +3432,7 @@ impl SettingsWidget for WindowBlurWidget {
         let label_info = AdditionalInfo {
             mouse_state: self.info_button.clone(),
             on_click_action: Some(AppearancePageAction::OpenUrl(
-                "https://github.com/SifG22/brasa".into(),
+                "https://github.com/SifG22-Team/brasa".into(),
             )),
             secondary_text: None,
             tooltip_override_text: None,
@@ -5454,7 +5454,7 @@ impl SettingsWidget for AltScreenPaddingWidget {
             Some(AdditionalInfo {
                 mouse_state: self.additional_info_mouse_state.clone(),
                 on_click_action: Some(AppearancePageAction::OpenUrl(
-                    "https://github.com/SifG22/brasa".into(),
+                    "https://github.com/SifG22-Team/brasa".into(),
                 )),
                 secondary_text: None,
                 tooltip_override_text: None,

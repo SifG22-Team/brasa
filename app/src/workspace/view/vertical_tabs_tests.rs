@@ -824,7 +824,7 @@ fn terminal_search_fragments_include_rendered_terminal_badges() {
         Some("main".to_string()),
         terminal_kind_badge_label(false, Some(CLIAgent::Claude)),
         Some(terminal_pull_request_badge_label(
-            "https://github.com/SifG22/brasa",
+            "https://github.com/SifG22-Team/brasa",
         )),
         Some(GitLineChanges {
             files_changed: 1,

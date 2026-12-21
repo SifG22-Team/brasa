@@ -356,7 +356,8 @@ pub fn custom_tag_to_keystroke(custom: CustomTag) -> Option<Keystroke> {
         CustomAction::SelectBlockBelow => Keystroke::parse("cmdorctrl-down").ok(),
         // Set this to mac-only. On Linux this conflicts with the binding to save a workflow.
         CustomAction::CreateBlockPermalink => mac_only_keystroke("cmd-shift-S"),
-        CustomAction::ToggleBookmarkBlock => Keystroke::parse(cmd_or_ctrl_shift("b")).ok(),
+        // Unbound by default to avoid conflicting with Ctrl+Shift+B (Toggle vertical tabs panel).
+        CustomAction::ToggleBookmarkBlock => None,
         CustomAction::CopyBlockOutput => Keystroke::parse("cmdorctrl-alt-shift-C").ok(),
         // Set this to mac-only. On Linux this conflicts with the general binding to copy.
         CustomAction::CopyBlockCommand => mac_only_keystroke("cmd-shift-C"),
@@ -881,7 +882,7 @@ pub fn cmd_or_ctrl_shift(key: &str) -> String {
             }
             // The need to uppercase the key because of the addition of the `shift`.
             // Keystroke::parse debug asserts if this the modifier is lowercase:
-            // https://github.com/SifG22/brasa
+            // https://github.com/SifG22-Team/brasa
             key.to_ascii_uppercase().into()
         };
         format!("ctrl-shift-{key}")

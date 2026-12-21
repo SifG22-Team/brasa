@@ -131,7 +131,7 @@ fn test_is_unsupported_intel_uhd_adapter() {
         transient_saves_memory: Some(false),
         limit_bucket: None,
     }));
-    // See https://github.com/SifG22/brasa
+    // See https://github.com/SifG22-Team/brasa
     assert!(is_older_vulkan_intel_uhd_adapter(&wgpu::AdapterInfo {
         name: String::from("Intel(R) Xe Graphics (TGL GT2)"),
         vendor: 0,

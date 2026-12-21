@@ -664,13 +664,13 @@ const ENV_VAR_BOOTSTRAP_FAILED_DURATION: Duration = Duration::from_secs(60);
 const SLOW_BOOTSTRAP_BANNER_AUTO_DISMISS_DURATION: Duration = Duration::from_secs(30);
 /// Covers the terminal manager's 10-second PTY stop and 60-second replacement bootstrap deadlines.
 const SHELL_REPLACEMENT_TIMEOUT: Duration = Duration::from_secs(75);
-const KNOWN_ISSUES_URL: &str = "https://github.com/SifG22/brasa";
+const KNOWN_ISSUES_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 /// Link to supported custom prompts.
-const PROMPT_COMPATIBILITY_URL: &str = "https://github.com/SifG22/brasa";
+const PROMPT_COMPATIBILITY_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 /// Link to troubleshooting steps for ControlMaster errors.
-const CONTROLMASTER_ISSUES_URL: &str = "https://github.com/SifG22/brasa";
+const CONTROLMASTER_ISSUES_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 /// Link to instructions on how to update p10k.
 const P10K_UPDATE_INSTRUCTIONS_URL: &str =
@@ -685,8 +685,8 @@ const MIN_DELTA_FOR_TEXT_SELECTION: f32 = 0.5;
 
 /// Notifications-specific info
 /// TODO (suraj): add documentation for notifications in docs
-const NOTIFICATIONS_LEARN_MORE_URL: &str = "https://github.com/SifG22/brasa";
-pub const NOTIFICATIONS_TROUBLESHOOT_URL: &str = "https://github.com/SifG22/brasa";
+const NOTIFICATIONS_LEARN_MORE_URL: &str = "https://github.com/SifG22-Team/brasa";
+pub const NOTIFICATIONS_TROUBLESHOOT_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 const DEBOUNCE_PERIOD: Duration = Duration::from_millis(40);
 
@@ -16018,7 +16018,7 @@ impl TerminalView {
         }
         session_metadata.set_git_branches(git_branches.iter().flatten().map(|s| s.as_str()));
 
-        // https://github.com/SifG22/brasa
+        // https://github.com/SifG22-Team/brasa
         // We don't currently support dynamic rules over SSH, so we should not attempt to correct commands if
         // inside ssh session.
         let is_ssh_command = SshBrasifyCommand::matches(input).is_some();
@@ -17774,13 +17774,6 @@ impl TerminalView {
                 };
 
                 let is_single_selection = self.selected_blocks.is_singleton();
-                let is_active_block_selected = self
-                    .selected_blocks
-                    .is_selected(model.block_list().active_block_index());
-                let is_active_block_running = model
-                    .block_list()
-                    .active_block()
-                    .is_active_and_long_running();
 
                 let copy_commands_str = if is_single_selection {
                     "Copy command"
@@ -17804,24 +17797,12 @@ impl TerminalView {
                     "Scroll to bottom of blocks"
                 };
 
-                // currently, we don't support share for multi selections
-                let is_share_disabled =
-                    !is_single_selection || (is_active_block_selected && is_active_block_running);
-
                 let is_ask_ai_disabled = !is_single_selection;
 
                 let is_copy_commands_disabled =
                     is_single_selection && tail_block.command_to_string().trim().is_empty();
                 let is_copy_both_disabled =
                     is_copy_commands_disabled && tail_block.output_to_string().trim().is_empty();
-
-                let share_block_label = if FeatureFlag::CreatingSharedSessions.is_enabled()
-                    && ContextFlag::CreateSharedSession.is_enabled()
-                {
-                    "Share block..."
-                } else {
-                    "Share..."
-                };
 
                 // Only right-click sources offer general terminal actions like "Paste";
                 // the overflow-button and keybinding menus are scoped to the selected block(s).
@@ -17929,42 +17910,6 @@ impl TerminalView {
                 // the block sit together, ending with the general clipboard paste.
                 if is_right_click_source {
                     items.push(self.paste_menu_item(ctx));
-                }
-
-                items.push(MenuItem::Separator);
-                items.push(
-                    MenuItemFields::new(share_block_label)
-                        .with_tinted_icon(icons::Icon::Share, MenuIconTint::Blue)
-                        .with_on_select_action(TerminalAction::ContextMenu(
-                            ContextMenuAction::OpenShareBlockModal {
-                                block_index: tail_block_index,
-                            },
-                        ))
-                        .with_key_shortcut_label(keybinding_name_to_display_string(
-                            "terminal:open_share_block_modal",
-                            ctx,
-                        ))
-                        .with_disabled(is_share_disabled)
-                        .into_item(),
-                );
-
-                if FeatureFlag::CreatingSharedSessions.is_enabled()
-                    && ContextFlag::CreateSharedSession.is_enabled()
-                {
-                    // Sharing a session from a context menu is disabled for multi block selections, restored blocks, and viewers.
-                    let is_share_session_disabled = !is_single_selection
-                        || model
-                            .block_list()
-                            .block_at(tail_block_index)
-                            .is_none_or(|b| b.is_restored());
-
-                    let has_session_link = Manager::as_ref(ctx)
-                        .has_session_link(&ctx.view_id(), model.shared_session_status());
-                    items.extend(self.session_sharing_context_menu_items(
-                        &model,
-                        is_share_session_disabled,
-                        has_session_link,
-                    ));
                 }
 
                 if BrasaDriveSettings::is_brasa_drive_enabled(ctx) {
@@ -21663,7 +21608,7 @@ impl TerminalView {
                     ctx.emit(Event::OpenBrasaDriveObjectInPane(uid.clone()));
                 }
                 AIAgentCitation::BrasaDocumentation { path } => {
-                    ctx.open_url(&format!("https://github.com/SifG22/brasa"));
+                    ctx.open_url(&format!("https://github.com/SifG22-Team/brasa"));
                 }
                 AIAgentCitation::WebPage { url } => {
                     ctx.open_url(url);

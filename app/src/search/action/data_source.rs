@@ -303,7 +303,7 @@ mod full_text_searcher {
     }
 }
 
-// Context on why the search_drive action is excluded can be seen here: https://github.com/SifG22/brasa
+// Context on why the search_drive action is excluded can be seen here: https://github.com/SifG22-Team/brasa
 fn is_excluded_binding(binding: &CommandBinding) -> bool {
     binding.name == *"workspace:search_drive"
 }

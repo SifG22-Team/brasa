@@ -19,7 +19,7 @@ use pathfinder_color::ColorU;
 use crate::settings::PrivacySettings;
 use crate::themes::theme::ThemeKind;
 
-const PRIVACY_URL: &str = "https://github.com/SifG22/brasa";
+const PRIVACY_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 pub const AUTH_MODAL_GAP: f32 = 16.;
 const MODAL_CORNER_RADIUS: Radius = Radius::Pixels(8.);

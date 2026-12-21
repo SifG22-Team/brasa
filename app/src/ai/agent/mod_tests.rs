@@ -594,7 +594,7 @@ fn ai_agent_context_round_trips_tagged_variants() {
             state: "OPEN".to_string(),
             draft: true,
             base_branch: "main".to_string(),
-            url: "https://github.com/SifG22/brasa".to_string(),
+            url: "https://github.com/SifG22-Team/brasa".to_string(),
         },
         AIAgentContext::Skills { skills: vec![] },
     ];

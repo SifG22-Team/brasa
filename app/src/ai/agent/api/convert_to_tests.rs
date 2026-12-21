@@ -30,7 +30,7 @@ fn git_context_converts_repository_and_pull_request_metadata() {
             state: "OPEN".to_string(),
             draft: true,
             base_branch: "main".to_string(),
-            url: "https://github.com/SifG22/brasa".to_string(),
+            url: "https://github.com/SifG22-Team/brasa".to_string(),
         },
     ];
 
@@ -51,7 +51,7 @@ fn git_context_converts_repository_and_pull_request_metadata() {
         api::input_context::git::pull_request::State::OpenDraft as i32
     );
     assert_eq!(pull_request.base_branch, "main");
-    assert_eq!(pull_request.url, "https://github.com/SifG22/brasa");
+    assert_eq!(pull_request.url, "https://github.com/SifG22-Team/brasa");
 }
 
 #[test]
@@ -67,7 +67,7 @@ fn git_context_skips_pull_request_metadata_with_invalid_number() {
                 state: "OPEN".to_string(),
                 draft: false,
                 base_branch: "main".to_string(),
-                url: "https://github.com/SifG22/brasa".to_string(),
+                url: "https://github.com/SifG22-Team/brasa".to_string(),
             },
         ];
 
@@ -91,7 +91,7 @@ fn git_context_skips_pull_request_metadata_with_unknown_state() {
             state: "SOMETHING_ELSE".to_string(),
             draft: false,
             base_branch: "main".to_string(),
-            url: "https://github.com/SifG22/brasa".to_string(),
+            url: "https://github.com/SifG22-Team/brasa".to_string(),
         },
     ];
 

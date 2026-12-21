@@ -7003,15 +7003,7 @@ impl Workspace {
         self.update_toast_stack.update(ctx, |stack, ctx| {
             stack.clear_toasts(ctx);
         });
-        self.tips_completed.update(ctx, |tips_completed, ctx| {
-            mark_feature_used_and_write_to_user_defaults(
-                Tip::Action(TipAction::Changelog),
-                tips_completed,
-                ctx,
-            );
-            ctx.notify();
-        });
-        self.check_for_changelog(ChangelogRequestType::UserAction, ctx);
+        ctx.open_url(links::RELEASES_URL);
     }
 
     fn view_privacy_policy(&mut self, ctx: &mut ViewContext<Self>) {
@@ -7416,7 +7408,7 @@ impl Workspace {
                 },
             ),
             NewSessionMenuItem::OpenLaunchConfigDocs => {
-                ctx.open_url("https://github.com/SifG22/brasa")
+                ctx.open_url("https://github.com/SifG22-Team/brasa")
             }
             #[cfg(feature = "local_fs")]
             NewSessionMenuItem::CreateNewTabConfig => {
@@ -9507,7 +9499,7 @@ impl Workspace {
             let message = format!("Installed the Oz CLI globally. You can now run '{command_name}' from any terminal outside of Brasa.");
             let toast = DismissibleToast::success(message).with_link(
                 ToastLink::new("Learn more".to_string())
-                    .with_href("https://github.com/SifG22/brasa".to_string()),
+                    .with_href("https://github.com/SifG22-Team/brasa".to_string()),
             );
             view.handle_cli_command_result(result, toast, "Failed to install Oz command", ctx);
         });
@@ -12902,7 +12894,7 @@ impl Workspace {
     }
 
     pub fn open_autoupdate_failure_link(&mut self, ctx: &mut ViewContext<Self>) {
-        ctx.open_url("https://github.com/SifG22/brasa");
+        ctx.open_url("https://github.com/SifG22-Team/brasa");
     }
 
     pub fn add_terminal_tab(&mut self, hide_homepage: bool, ctx: &mut ViewContext<Self>) {
@@ -22060,7 +22052,7 @@ impl Workspace {
                 .with_main_axis_size(MainAxisSize::Max);
             let bg_color = blended_colors::neutral_1(appearance.theme());
 
-            // Left: Brasa logo - clickable to link to https://github.com/SifG22/brasa
+            // Left: Brasa logo - clickable to link to https://github.com/SifG22-Team/brasa
             let brasa_logo = Hoverable::new(self.mouse_states.brasa_logo.clone(), |_state| {
                 ConstrainedBox::new(
                     brasa_core::ui::Icon::Brasa
@@ -22073,7 +22065,7 @@ impl Workspace {
             })
             .on_click(|ctx, _, _| {
                 ctx.dispatch_typed_action(WorkspaceAction::OpenLink(
-                    "https://github.com/SifG22/brasa".to_owned(),
+                    "https://github.com/SifG22-Team/brasa".to_owned(),
                 ));
             })
             .with_cursor(Cursor::PointingHand)
@@ -25092,7 +25084,7 @@ impl Workspace {
 
         if !is_app_installed {
             // App not installed - redirect to download page
-            ctx.open_url("https://github.com/SifG22/brasa");
+            ctx.open_url("https://github.com/SifG22-Team/brasa");
             // In webapp code we cannot distinguish between
             // the localhost:9277/install_detection endpoint not running (not installed) vs
             // the browser blocking Local Network Access which results in CORS error;
@@ -26676,7 +26668,7 @@ impl TypedActionView for Workspace {
             #[cfg(all(enable_crash_recovery, target_os = "linux"))]
             DismissWaylandCrashRecoveryBannerAndOpenLink => {
                 self.dismiss_workspace_banner(ctx, &WorkspaceBanner::WaylandCrashRecovery);
-                ctx.open_url("https://github.com/SifG22/brasa");
+                ctx.open_url("https://github.com/SifG22-Team/brasa");
             }
             FixInAgentMode { query } => {
                 self.active_tab_pane_group().update(ctx, |pane_group, ctx| {

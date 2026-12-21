@@ -3178,7 +3178,7 @@ fn test_inline_markdown_roundtrips() {
         "*Complicated **text*** with *nest**ing***",
         "This `is not a [link](https://example.com) due to` precedence",
         "A **`bold code span`** too",
-        "[link1](https://github.com/SifG22/brasa)[**link2**](https://example.com)",
+        "[link1](https://github.com/SifG22-Team/brasa)[**link2**](https://example.com)",
         "Combined *~~italic and strikethrough~~*",
         "Overlapping *~~abc~~def*",
         "This is <u>underlined</u>",
@@ -4672,7 +4672,7 @@ fn test_enter_at_start_of_empty_text() {
 
 #[test]
 fn test_enter_after_empty_block() {
-    // This is a regression test for the issue described in https://github.com/SifG22/brasa
+    // This is a regression test for the issue described in https://github.com/SifG22-Team/brasa
     App::test((), |mut app| async move {
         let buffer = app.add_model(|_| Buffer::new(Box::new(|_, _| IndentBehavior::Ignore)));
         let selection = app.add_model(|_| BufferSelectionModel::new(buffer.clone()));

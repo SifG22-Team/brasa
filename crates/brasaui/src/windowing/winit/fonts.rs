@@ -492,7 +492,7 @@ impl TextLayoutSystem {
             families: Default::default(),
             font_store: RwLock::new(cosmic_text::FontSystem::new_with_locale_and_db(
                 // Locale is needed for font fallback. For now, we hardcode this to "en" to match
-                // our mac implementation https://github.com/SifG22/brasa
+                // our mac implementation https://github.com/SifG22-Team/brasa
                 "en".into(),
                 Default::default(),
             )),
@@ -962,7 +962,7 @@ impl TextLayoutSystem {
             }
 
             // TODO(alokedesai): Properly clip multi-line text using the same strategy we use on mac.
-            // See https://github.com/SifG22/brasa
+            // See https://github.com/SifG22-Team/brasa
             if total_height > max_height {
                 break;
             }

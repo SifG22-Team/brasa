@@ -177,7 +177,7 @@ fn external_reference_artifact_serializes_to_expected_wire_format() {
 fn external_reference_artifact_includes_optional_title_and_metadata() {
     let artifact = Artifact::ExternalReference {
         reference_type: "GITHUB_PR".to_string(),
-        url: "https://github.com/SifG22/brasa".to_string(),
+        url: "https://github.com/SifG22-Team/brasa".to_string(),
         title: Some("My pull request".to_string()),
         metadata: Some(serde_json::json!({"key": "val"})),
     };
@@ -188,7 +188,7 @@ fn external_reference_artifact_includes_optional_title_and_metadata() {
             "artifact_type": "EXTERNAL_REFERENCE",
             "data": {
                 "reference_type": "GITHUB_PR",
-                "url": "https://github.com/SifG22/brasa",
+                "url": "https://github.com/SifG22-Team/brasa",
                 "title": "My pull request",
                 "metadata": {"key": "val"}
             }

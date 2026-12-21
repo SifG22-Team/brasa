@@ -437,7 +437,7 @@ impl Args {
 
 <bold><underline>Learn more:</underline></bold>
 * Use <bold>{bin_name} help</bold> to learn more about each command
-* Read the documentation at https://github.com/SifG22/brasa
+* Read the documentation at https://github.com/SifG22-Team/brasa
 "#
         ));
 

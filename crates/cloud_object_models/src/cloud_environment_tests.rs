@@ -305,7 +305,7 @@ fn deserialize_mixed_environment_uses_per_repo_forges() {
     assert_eq!(repos[1].code_forge, Some(CodeForge::GitLab));
     assert_eq!(
         repos[0].https_clone_url(),
-        "https://github.com/SifG22/brasa"
+        "https://github.com/SifG22-Team/brasa"
     );
     assert_eq!(
         repos[1].https_clone_url(),

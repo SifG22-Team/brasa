@@ -30,7 +30,7 @@ use crate::util::bindings;
 
 const PAGE_TITLE: &str = "Knowledge";
 
-const RULES_DOCS_URL: &str = "https://github.com/SifG22/brasa";
+const RULES_DOCS_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 pub struct KnowledgePageView {
     page: PageType<Self>,

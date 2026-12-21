@@ -4084,7 +4084,7 @@ fn report_external_reference_optional_title_parses() {
         "run-1",
         "report-external-reference",
         "--url",
-        "https://github.com/SifG22/brasa",
+        "https://github.com/SifG22-Team/brasa",
         "--reference-type",
         "GITHUB_PR",
         "--title",
@@ -4104,7 +4104,7 @@ fn report_external_reference_optional_title_parses() {
         panic!("Expected report-external-reference subcommand");
     };
 
-    assert_eq!(report_args.url, "https://github.com/SifG22/brasa");
+    assert_eq!(report_args.url, "https://github.com/SifG22-Team/brasa");
     assert_eq!(report_args.reference_type, "GITHUB_PR");
     assert_eq!(report_args.title.as_deref(), Some("My pull request"));
     assert_eq!(report_args.metadata.as_deref(), Some("{\"key\":\"val\"}"));

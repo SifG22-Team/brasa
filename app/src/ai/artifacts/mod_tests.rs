@@ -176,7 +176,7 @@ fn artifact_round_trips_all_variants() {
             title: None,
         },
         Artifact::PullRequest {
-            url: "https://github.com/SifG22/brasa".to_string(),
+            url: "https://github.com/SifG22-Team/brasa".to_string(),
             branch: "feature-branch".to_string(),
             repo: Some("brasa".to_string()),
             number: Some(123),
@@ -217,13 +217,13 @@ fn artifact_round_trips_all_variants() {
 #[test]
 fn artifact_pull_request_derives_repo_and_number_on_deserialize() {
     let artifact: Artifact = serde_json::from_str(
-        r#"{"artifact_type":"PULL_REQUEST","data":{"url":"https://github.com/SifG22/brasa","branch":"main"}}"#,
+        r#"{"artifact_type":"PULL_REQUEST","data":{"url":"https://github.com/SifG22-Team/brasa","branch":"main"}}"#,
     )
     .unwrap();
     assert_eq!(
         artifact,
         Artifact::PullRequest {
-            url: "https://github.com/SifG22/brasa".to_string(),
+            url: "https://github.com/SifG22-Team/brasa".to_string(),
             branch: "main".to_string(),
             repo: Some("brasa".to_string()),
             number: Some(456),

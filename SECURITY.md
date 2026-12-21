@@ -9,6 +9,6 @@ If you believe you've found a security vulnerability, please follow responsible 
 Instead, please report it through one of the following channels:
 
 - **Email:** [security@brasa.invalid](mailto:security@brasa.invalid)
-- **GitHub Security Advisory:** [Open a private advisory](https://github.com/SifG22/brasa)
+- **GitHub Security Advisory:** [Open a private advisory](https://github.com/SifG22-Team/brasa)
 
 We will acknowledge your report promptly and work with you to understand and resolve the issue as quickly as possible.

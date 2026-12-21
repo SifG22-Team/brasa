@@ -6,7 +6,7 @@ Recommends: libgl1-mesa-dri, yaru-icon-theme | adwaita-icon-theme-full
 Priority: optional
 Architecture: @@ARCH@@
 Maintainer: Brasa Linux Maintainers <linux-maintainers@brasa.invalid>
-Homepage: https://github.com/SifG22/brasa
+Homepage: https://github.com/SifG22-Team/brasa
 Description: Brasa, the Rust-based terminal for developers and teams
  Brasa is a modern, Rust-based terminal with AI built in so teams can
  build great software, faster. Bringing collaboration to the command line,

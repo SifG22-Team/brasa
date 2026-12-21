@@ -23,7 +23,7 @@ const CREATE_SESSION_ENDPOINT: &str = "ws://127.0.0.1:3030/create";
 /// sent over the websocket as text.
 ///
 /// The field names need to be kept the same as the `WindowSizeChange` struct in
-/// https://github.com/SifG22/brasa
+/// https://github.com/SifG22-Team/brasa
 #[derive(Serialize, Debug)]
 struct WindowSizeChange {
     width: u32,
@@ -168,7 +168,7 @@ impl EventLoop {
 
     /// Writes the ZSH init shell script to the "PTY", mimicking how we send the init shell script
     /// when there is a local pty:
-    /// <https://github.com/SifG22/brasa>.
+    /// <https://github.com/SifG22-Team/brasa>.
     async fn write_zsh_init_shell_script(
         sink: &mut impl Sink,
         terminal_model: &parking_lot::FairMutex<crate::terminal::TerminalModel>,

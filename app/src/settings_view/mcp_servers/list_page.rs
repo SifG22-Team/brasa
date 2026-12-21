@@ -1156,7 +1156,7 @@ impl MCPServersListPageView {
                 ),
                 FormattedTextFragment::hyperlink(
                     "See supported providers.",
-                    "https://github.com/SifG22/brasa",
+                    "https://github.com/SifG22-Team/brasa",
                 ),
             ]
         });
@@ -1192,7 +1192,7 @@ impl MCPServersListPageView {
     fn render_page_body(&self, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
         let description_fragments = vec![
             FormattedTextFragment::plain_text(DESCRIPTION_TEXT),
-            FormattedTextFragment::hyperlink("Learn more.", "https://github.com/SifG22/brasa"),
+            FormattedTextFragment::hyperlink("Learn more.", "https://github.com/SifG22-Team/brasa"),
         ];
 
         let description = FormattedTextElement::new(

@@ -401,7 +401,7 @@ fn repository_context_from_repository_info_converts_to_agent_context() {
 fn pull_request_context_from_pr_info_includes_url() {
     let pr_info = PrInfo {
         number: 123,
-        url: "https://github.com/SifG22/brasa".to_owned(),
+        url: "https://github.com/SifG22-Team/brasa".to_owned(),
         state: "OPEN".to_owned(),
         draft: true,
         base_branch: "main".to_owned(),
@@ -414,7 +414,7 @@ fn pull_request_context_from_pr_info_includes_url() {
             state: "OPEN".to_owned(),
             draft: true,
             base_branch: "main".to_owned(),
-            url: "https://github.com/SifG22/brasa".to_owned(),
+            url: "https://github.com/SifG22-Team/brasa".to_owned(),
         })
     );
 }
@@ -423,7 +423,7 @@ fn pull_request_context_from_pr_info_includes_url() {
 fn pull_request_context_from_pr_info_rejects_numbers_that_do_not_fit_agent_context() {
     let pr_info = PrInfo {
         number: i32::MAX as u64 + 1,
-        url: "https://github.com/SifG22/brasa".to_owned(),
+        url: "https://github.com/SifG22-Team/brasa".to_owned(),
         state: "OPEN".to_owned(),
         draft: false,
         base_branch: "main".to_owned(),
@@ -459,7 +459,7 @@ fn pull_request_context_reads_github_repo_model() {
             model.set_pr_info_for_test(
                 Some(PrInfo {
                     number: 123,
-                    url: "https://github.com/SifG22/brasa".to_owned(),
+                    url: "https://github.com/SifG22-Team/brasa".to_owned(),
                     state: "OPEN".to_owned(),
                     draft: false,
                     base_branch: "main".to_owned(),
@@ -480,7 +480,7 @@ fn pull_request_context_reads_github_repo_model() {
                     state: "OPEN".to_owned(),
                     draft: false,
                     base_branch: "main".to_owned(),
-                    url: "https://github.com/SifG22/brasa".to_owned(),
+                    url: "https://github.com/SifG22-Team/brasa".to_owned(),
                 })
             );
         });

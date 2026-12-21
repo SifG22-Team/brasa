@@ -66,7 +66,7 @@ impl OnboardingPromptBlock {
         const LINE_TWO: &str =
             "Brasa works with many custom prompts like oh-my-zsh, Starship, Powerlevel10K. ";
         const LINK_TEXT: &str = "Learn more";
-        const LINK_DESTINATION: &str = "https://github.com/SifG22/brasa";
+        const LINK_DESTINATION: &str = "https://github.com/SifG22-Team/brasa";
 
         Flex::column()
             .with_children([
@@ -239,7 +239,7 @@ impl OnboardingPromptBlock {
         const NO_PS1_TEXT: &str = "No existing prompt.";
         const CORRECTION_TEXT: &str = "Look incorrect? ";
         const LINK_TEXT: &str = "Let us know.";
-        const LINK_DESTINATION: &str = "https://github.com/SifG22/brasa/issues/new";
+        const LINK_DESTINATION: &str = "https://github.com/SifG22-Team/brasa/issues/new";
 
         const HEADER_MARGIN_LEFT: f32 = 4.;
         const PS1_PADDING_VERTICAL: f32 = 12.;

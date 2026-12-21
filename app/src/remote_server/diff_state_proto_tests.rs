@@ -97,7 +97,7 @@ fn diff_metadata_against_base_requires_stats() {
 fn pr_info_round_trips_through_proto() {
     let pr_info = PrInfo {
         number: 42,
-        url: "https://github.com/SifG22/brasa".into(),
+        url: "https://github.com/SifG22-Team/brasa".into(),
         state: "OPEN".into(),
         draft: true,
         base_branch: "develop".into(),

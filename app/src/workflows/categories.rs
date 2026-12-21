@@ -763,7 +763,7 @@ impl CategoriesView {
                 .ui_builder()
                 .link(
                     "creating your own workflow".into(),
-                    Some("https://github.com/SifG22/brasa".into()),
+                    Some("https://github.com/SifG22-Team/brasa".into()),
                     None,
                     self.link_mouse_state_handles
                         .documentation_link_handle

@@ -143,7 +143,7 @@ fn test_resolve_bare_url() {
         );
         assert_eq!(
             resolve(&app, &links, "brasa.invalid").await,
-            url("https://github.com/SifG22/brasa")
+            url("https://github.com/SifG22-Team/brasa")
         );
         assert_eq!(
             resolve(&app, &links, "bbc.co.uk").await,
@@ -252,8 +252,8 @@ fn test_resolve_valid_url() {
         let links = init_link_model(&mut app, None);
 
         assert_eq!(
-            resolve(&app, &links, "https://github.com/SifG22/brasa").await,
-            url("https://github.com/SifG22/brasa")
+            resolve(&app, &links, "https://github.com/SifG22-Team/brasa").await,
+            url("https://github.com/SifG22-Team/brasa")
         );
         assert_eq!(
             resolve(&app, &links, "mailto:test@brasa.invalid").await,

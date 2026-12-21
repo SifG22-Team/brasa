@@ -365,7 +365,7 @@ if [[ -z $BRASA_BOOTSTRAPPED ]]; then
       # bound to its default of up-history. If the active keymap when Brasa sends its pre-command ^P
       # ends up being one we didn't rebind, the clear becomes a no-op and any leftover bootstrap bytes
       # still sitting in the line editor's buffer get echoed alongside the next command.
-      # See https://github.com/SifG22/brasa
+      # See https://github.com/SifG22-Team/brasa
       local brasa_keymap
       for brasa_keymap in main emacs viins vicmd; do
         bindkey -M "$brasa_keymap" '^P' brasa_kill_buffer_and_reset_insert_mode 2>/dev/null || :
@@ -1455,7 +1455,7 @@ esac
   # Restore the built-in bracketed-paste widget. This works around a buggy interaction we observed
   # with the bracketed-paste-magic plugin (included in oh-my-zsh by default), zsh's "allexport"
   # option (set -a), and Brasa's bootstrapping code.
-  # https://github.com/SifG22/brasa
+  # https://github.com/SifG22-Team/brasa
   zle -A .bracketed-paste bracketed-paste
 
   precmd_functions+=(brasa_precmd brasa_update_prompt_vars)

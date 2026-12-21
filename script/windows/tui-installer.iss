@@ -1,7 +1,7 @@
 #include "environment.iss"
 
 #define MyAppPublisher "SifG22"
-#define MyAppURL "https://github.com/SifG22/brasa"
+#define MyAppURL "https://github.com/SifG22-Team/brasa"
 #ifndef MyAppName
   #define MyAppName "BrasaAgentCLIDev"
 #endif

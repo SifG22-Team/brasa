@@ -243,7 +243,7 @@ fn platform_error_problem_response_preserves_structured_fields() {
             .with_header("content-type", "application/problem+json")
             .with_body(
                 r#"{
-                    "type": "https://github.com/SifG22/brasa",
+                    "type": "https://github.com/SifG22-Team/brasa",
                     "title": "GitHub is temporarily unavailable.",
                     "status": 503,
                     "detail": "Repository access could not be resolved.",

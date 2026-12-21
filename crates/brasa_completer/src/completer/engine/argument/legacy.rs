@@ -596,7 +596,7 @@ async fn generate_suggestions_for_argument(
     }
 
     // These are processed in the order that argument.argument_types is defined
-    // (https://github.com/SifG22/brasa).
+    // (https://github.com/SifG22-Team/brasa).
     // That's why we can just flat map here without thinking about order.
     // Even if there are multiple generators, they will appear one after the other and we will
     // simply concatenate their results (extracting the non-default priorities).

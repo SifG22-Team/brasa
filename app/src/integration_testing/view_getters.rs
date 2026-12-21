@@ -3,7 +3,7 @@
 //! We should migrate to these view getters because to make it easier to work
 //! with tabs and panes. The old view getters use `tab_idx` without considering
 //! how many panes are in each tab.
-//! See https://github.com/SifG22/brasa
+//! See https://github.com/SifG22-Team/brasa
 
 use brasaui::integration::AssertionCallback;
 use brasaui::{App, Entity, View, ViewHandle, WindowId, async_assert};

@@ -493,7 +493,7 @@ impl TitleWidget {
                 "Configure whether Brasa attempts to “Brasify” (add support for blocks, \
                     input modes, etc) certain shells. ",
             ),
-            FormattedTextFragment::hyperlink("Learn more", "https://github.com/SifG22/brasa"),
+            FormattedTextFragment::hyperlink("Learn more", "https://github.com/SifG22-Team/brasa"),
         ];
 
         let brasify_description = FormattedTextElement::new(

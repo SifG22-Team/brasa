@@ -1430,7 +1430,7 @@ esac
     # completed, we want the values to be what they would have been if we hadn't
     # set initial values.
     #
-    # For more context, see: https://github.com/SifG22/brasa
+    # For more context, see: https://github.com/SifG22-Team/brasa
     if [[ $HISTFILESIZE == "$BRASA_INITIAL_HISTFILESIZE" ]]; then
         unset HISTFILESIZE
     fi
@@ -1487,7 +1487,7 @@ esac
     # bash-preexec uses a DEBUG trap to trigger the preexec functions, it will run our preexec
     # functions before the command at PROMPT_COMMAND[1], PROMPT_COMMAND[2], etc. This means our
     # Preexec hook gets called without the user submitting a command, putting the input block into
-    # a broken state, e.g. see https://github.com/SifG22/brasa
+    # a broken state, e.g. see https://github.com/SifG22-Team/brasa
     # If they end up fixing this, we may be able to remove this at some point, check this:
     #   https://github.com/rcaloras/bash-preexec/issues/130
     #

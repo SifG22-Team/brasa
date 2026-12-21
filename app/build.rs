@@ -283,7 +283,7 @@ fn build_and_link_sentry() {
         // remote macOS hosts fail with:
         //   dyld: Library not loaded: @rpath/libswiftCore.dylib
         //   Reason: no LC_RPATH's found
-        // See: https://github.com/SifG22/brasa
+        // See: https://github.com/SifG22-Team/brasa
         println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
     }
 

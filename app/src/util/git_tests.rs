@@ -44,7 +44,7 @@ fn repository_info_from_gh_output_parses_name_and_owner() {
 fn repository_info_from_gh_output_parses_host_from_url() {
     assert_eq!(
         super::repository_info_from_gh_output(
-            r#"{"name":"brasa-internal","owner":{"login":"SifG22"},"url":"https://github.com/SifG22/brasa"}"#
+            r#"{"name":"brasa-internal","owner":{"login":"SifG22"},"url":"https://github.com/SifG22-Team/brasa"}"#
         )
         .unwrap(),
         RepositoryInfo {

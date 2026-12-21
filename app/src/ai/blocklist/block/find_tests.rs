@@ -18,7 +18,7 @@ fn user_query_input(query: &str, mode: UserQueryMode) -> AIAgentInput {
     }
 }
 
-// Regression test for https://github.com/SifG22/brasa
+// Regression test for https://github.com/SifG22-Team/brasa
 // Find match highlights on the initial agent query must be computed against the displayed
 // query (prefixed with "/agent "), not the stored query, so the ranges line up with the
 // rendered text.

@@ -52,7 +52,7 @@ pub enum ThemePickerSlideAction {
     PrivacySettingsClicked,
 }
 
-const TOS_URL: &str = "https://github.com/SifG22/brasa";
+const TOS_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 #[derive(Debug, Clone)]
 struct ThemeOption {

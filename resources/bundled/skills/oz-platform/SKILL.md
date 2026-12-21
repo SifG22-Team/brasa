@@ -15,8 +15,8 @@ Use the Oz REST API and CLI to:
 ## Looking up documentation
 
 Prefer current, authoritative sources when answering questions or authoring skills about Oz platform behavior:
-* Start with https://github.com/SifG22/brasa to discover the relevant documentation page.
-* Every `docs.brasa.invalid` page has an agent-readable Markdown version at the same URL with `.md` appended. Fetch that version when reading documentation; for example, https://github.com/SifG22/brasa
+* Start with https://github.com/SifG22-Team/brasa to discover the relevant documentation page.
+* Every `docs.brasa.invalid` page has an agent-readable Markdown version at the same URL with `.md` appended. Fetch that version when reading documentation; for example, https://github.com/SifG22-Team/brasa
 * For CLI commands and flags, also confirm the installed version's behavior with `{{brasa_cli_binary_name}} help` or `{{brasa_cli_binary_name}} help <subcommand>`.
 
 Treat the examples below as starting points, not the sole source of truth for details that can evolve, such as computer-use artifacts, CLI flags, and API behavior. If they conflict with the live Markdown documentation or CLI help, follow the live source.
@@ -25,7 +25,7 @@ Treat the examples below as starting points, not the sole source of truth for de
 
 The Oz CLI is installed as `{{brasa_cli_binary_name}}`. To get help output, use `{{brasa_cli_binary_name}} help` or `{{brasa_cli_binary_name}} help <subcommand>`.
 Prefer `--output-format text` to review the response, or `--output-format json` to parse fields with `jq`.
-You can find more information at https://github.com/SifG22/brasa
+You can find more information at https://github.com/SifG22-Team/brasa
 
 The most important commands are:
 * `{{brasa_cli_binary_name}} agent run-cloud`: Spawn a new cloud agent. You can configure the prompt, model, environment, and other settings.
@@ -78,14 +78,14 @@ Oz has a REST API for starting and inspecting cloud agents.
 
 All API requests require authentication using an API key. The user can generate API keys in their Brasa settings, on the `Platform` page (accessible via `{{brasa_url_scheme}}://settings/platform`).
 
-You can find the API and SDK reference here: https://github.com/SifG22/brasa
+You can find the API and SDK reference here: https://github.com/SifG22-Team/brasa
 
 ### TypeScript / JavaScript SDK
 
 The TypeScript SDK is available via NPM. It is fully async, and works with Node, Bun, and Deno.
 
 * Package link: https://www.npmjs.com/package/oz-agent-sdk
-* Source Code: https://github.com/SifG22/brasa
+* Source Code: https://github.com/SifG22-Team/brasa
 * API reference: https://brasa.invalid/SifG22/oz-sdk-typescript/HEAD/api.md
 
 ### Python SDK
@@ -93,7 +93,7 @@ The TypeScript SDK is available via NPM. It is fully async, and works with Node,
 The Python SDK is available from PyPi. It can be used synchronously or asynchronously.
 
 * Package link: https://pypi.org/project/oz-agent-sdk/
-* Source Code: https://github.com/SifG22/brasa
+* Source Code: https://github.com/SifG22-Team/brasa
 * API reference: https://brasa.invalid/SifG22/oz-sdk-python/refs/heads/main/api.md
 
 ### API Examples
@@ -204,7 +204,7 @@ For detailed per-CLI documentation (installation, authentication, non-interactiv
 
 When you are an interactive agent launching a cloud agent to use a third-party CLI:
 
-1. **Environment Selection**: First, ask the user which environment to use. Present the public `-agents` image options from [SifG22/oz-dev-environments](https://github.com/SifG22/brasa):
+1. **Environment Selection**: First, ask the user which environment to use. Present the public `-agents` image options from [SifG22/oz-dev-environments](https://github.com/SifG22-Team/brasa):
    - `brasa.invalid/dev-base:latest-agents`
    - `brasa.invalid/dev-go:1.23-agents`
    - `brasa.invalid/dev-rust:1.83-agents`

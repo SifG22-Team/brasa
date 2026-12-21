@@ -66,7 +66,7 @@ unsafe extern "C" {
 pub fn unicode_char_to_key(char: u16) -> Option<&'static str> {
     // Control character naming needs to be in sync with the corresponding
     // objective-c definition in `keycode.m`. See:
-    // https://github.com/SifG22/brasa
+    // https://github.com/SifG22-Team/brasa
     match char {
         ARROW_UP_KEY => Some("up"),
         ARROW_DOWN_KEY => Some("down"),

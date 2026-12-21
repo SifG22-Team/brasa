@@ -227,7 +227,7 @@
 
             meta = {
               description = "Brasa is an agentic development environment, born out of the terminal (Experimental Nix Support, Linux-only).";
-              homepage = "https://github.com/SifG22/brasa";
+              homepage = "https://github.com/SifG22-Team/brasa";
               license = lib.licenses.agpl3Only;
               mainProgram = "brasa-terminal-experimental";
               platforms = systems;

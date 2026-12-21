@@ -468,7 +468,7 @@ impl HoaOnboardingFlow {
             text: "Learn more".into(),
             styles: FormattedTextStyles {
                 underline: true,
-                hyperlink: Some(Hyperlink::Url("https://github.com/SifG22/brasa".into())),
+                hyperlink: Some(Hyperlink::Url("https://github.com/SifG22-Team/brasa".into())),
                 ..Default::default()
             },
         };

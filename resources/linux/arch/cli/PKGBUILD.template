@@ -3,7 +3,7 @@ pkgver=@@VERSION@@
 pkgrel=@@RELEASE@@
 pkgdesc="The orchestration platform for cloud agents"
 arch=('@@ARCH@@')
-url="https://github.com/SifG22/brasa"
+url="https://github.com/SifG22-Team/brasa"
 license=('custom')
 depends=(
 	'curl'

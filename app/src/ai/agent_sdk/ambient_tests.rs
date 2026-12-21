@@ -446,7 +446,7 @@ fn http_error(status: u16, body: &str) -> anyhow::Error {
 fn operation_not_supported_error() -> anyhow::Error {
     http_error(
         422,
-        r#"{"type":"https://github.com/SifG22/brasa","title":"normalized conversations are only supported for Brasa-native transcripts"}"#,
+        r#"{"type":"https://github.com/SifG22-Team/brasa","title":"normalized conversations are only supported for Brasa-native transcripts"}"#,
     )
 }
 
@@ -468,7 +468,7 @@ fn normalized_conversation_unsupported_matches_rfc7807_type() {
 fn normalized_conversation_unsupported_matches_type_regardless_of_title() {
     assert!(is_normalized_conversation_unsupported(&http_error(
         422,
-        r#"{"type":"https://github.com/SifG22/brasa","title":"forking is not supported"}"#,
+        r#"{"type":"https://github.com/SifG22-Team/brasa","title":"forking is not supported"}"#,
     )));
 }
 
@@ -484,7 +484,7 @@ fn normalized_conversation_unsupported_rejects_title_only_rfc7807() {
 fn normalized_conversation_unsupported_rejects_arbitrary_substrings() {
     assert!(!is_normalized_conversation_unsupported(&http_error(
         422,
-        "https://github.com/SifG22/brasa normalized conversations are only supported for Brasa-native transcripts",
+        "https://github.com/SifG22-Team/brasa normalized conversations are only supported for Brasa-native transcripts",
     )));
     assert!(!is_normalized_conversation_unsupported(&http_error(
         422,
@@ -499,7 +499,7 @@ fn normalized_conversation_unsupported_rejects_arbitrary_substrings() {
 fn normalized_conversation_unsupported_rejects_wrong_problem_type() {
     assert!(!is_normalized_conversation_unsupported(&http_error(
         422,
-        r#"{"type":"https://github.com/SifG22/brasa","title":"normalized conversations are only supported for Brasa-native transcripts"}"#,
+        r#"{"type":"https://github.com/SifG22-Team/brasa","title":"normalized conversations are only supported for Brasa-native transcripts"}"#,
     )));
 }
 
@@ -507,7 +507,7 @@ fn normalized_conversation_unsupported_rejects_wrong_problem_type() {
 fn normalized_conversation_unsupported_rejects_non_422_status() {
     assert!(!is_normalized_conversation_unsupported(&http_error(
         404,
-        r#"{"type":"https://github.com/SifG22/brasa","title":"normalized conversations are only supported for Brasa-native transcripts"}"#,
+        r#"{"type":"https://github.com/SifG22-Team/brasa","title":"normalized conversations are only supported for Brasa-native transcripts"}"#,
     )));
 }
 
@@ -611,7 +611,7 @@ async fn load_run_conversation_preserves_not_found() {
     mock.expect_get_run_conversation().times(1).returning(|_| {
         Err(http_error(
             404,
-            r#"{"type":"https://github.com/SifG22/brasa","title":"conversation not found"}"#,
+            r#"{"type":"https://github.com/SifG22-Team/brasa","title":"conversation not found"}"#,
         ))
     });
     mock.expect_download_run_transcript().times(0);
@@ -635,7 +635,7 @@ async fn load_run_conversation_reports_missing_raw_transcript() {
         .returning(|_| {
             Err(http_error(
                 404,
-                r#"{"type":"https://github.com/SifG22/brasa","title":"no transcript path in manifest"}"#,
+                r#"{"type":"https://github.com/SifG22-Team/brasa","title":"no transcript path in manifest"}"#,
             ))
         });
 
@@ -720,7 +720,7 @@ async fn load_public_conversation_reports_missing_raw_transcript() {
         .returning(|_| {
             Err(http_error(
                 404,
-                r#"{"type":"https://github.com/SifG22/brasa","title":"no transcript path in manifest"}"#,
+                r#"{"type":"https://github.com/SifG22-Team/brasa","title":"no transcript path in manifest"}"#,
             ))
         });
 

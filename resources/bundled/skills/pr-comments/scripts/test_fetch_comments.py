@@ -208,7 +208,7 @@ class TestResolveCommentLine(unittest.TestCase):
 
 class TestBaseRepoFromUrl(unittest.TestCase):
     def test_same_repo_pr(self):
-        url = "https://github.com/SifG22/brasa"
+        url = "https://github.com/SifG22-Team/brasa"
         assert base_repo_from_url(url) == ("SifG22", "brasa")
 
     def test_fork_pr_resolves_to_base_repo(self):
@@ -218,7 +218,7 @@ class TestBaseRepoFromUrl(unittest.TestCase):
         though the head/fork is th1nkful/brasa, comments are fetched from the
         base repo instead of 404ing against the fork.
         """
-        url = "https://github.com/SifG22/brasa"
+        url = "https://github.com/SifG22-Team/brasa"
         assert base_repo_from_url(url) == ("SifG22", "brasa")
 
     def test_enterprise_host(self):

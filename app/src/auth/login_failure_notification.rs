@@ -8,7 +8,7 @@ use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 
 use crate::appearance::Appearance;
 
-const LOGIN_TROUBLESHOOTING_DOCS_URL: &str = "https://github.com/SifG22/brasa";
+const LOGIN_TROUBLESHOOTING_DOCS_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 /// Represents reasons why login failed.
 pub enum LoginFailureReason {

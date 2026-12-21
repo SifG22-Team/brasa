@@ -13,7 +13,7 @@ use super::{
 use crate::terminal::model::session::LocalCommandExecutor;
 use crate::terminal::shell::ShellType;
 
-const EXTENSION_REPO: &str = "https://github.com/SifG22/brasa";
+const EXTENSION_REPO: &str = "https://github.com/SifG22-Team/brasa";
 const EXTENSION_NAME: &str = "gemini-brasa";
 
 // Keep in sync with the plugin version in SifG22/gemini-brasa.
@@ -127,7 +127,7 @@ static INSTALL_INSTRUCTIONS: LazyLock<PluginInstructions> = LazyLock::new(|| Plu
     subtitle: "Run the following command, then restart Gemini CLI.",
     steps: &[PluginInstructionStep {
         description: "Install the Brasa extension",
-        command: "gemini extensions install https://github.com/SifG22/brasa --consent",
+        command: "gemini extensions install https://github.com/SifG22-Team/brasa --consent",
         executable: true,
         link: None,
     }],

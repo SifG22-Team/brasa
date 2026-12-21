@@ -216,7 +216,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/SifG22/brasa/issues/new".to_string(),
+                                "https://github.com/SifG22-Team/brasa/issues/new".to_string(),
                             ));
                         })
                         .finish(),
@@ -226,7 +226,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/SifG22/brasa".to_string(),
+                                "https://github.com/SifG22-Team/brasa".to_string(),
                             ));
                         })
                         .finish(),
@@ -254,7 +254,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/SifG22/brasa/issues/new".to_string(),
+                                "https://github.com/SifG22-Team/brasa/issues/new".to_string(),
                             ));
                         })
                         .finish(),
@@ -264,7 +264,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/SifG22/brasa".to_string(),
+                                "https://github.com/SifG22-Team/brasa".to_string(),
                             ));
                         })
                         .finish(),

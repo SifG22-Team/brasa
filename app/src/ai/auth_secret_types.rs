@@ -37,9 +37,9 @@ pub fn learn_more_url_for_harness(harness: Harness) -> &'static str {
     }
 }
 
-const DEFAULT_LEARN_MORE_URL: &str = "https://github.com/SifG22/brasa";
-const CODEX_LEARN_MORE_URL: &str = "https://github.com/SifG22/brasa";
-const CLAUDE_LEARN_MORE_URL: &str = "https://github.com/SifG22/brasa";
+const DEFAULT_LEARN_MORE_URL: &str = "https://github.com/SifG22-Team/brasa";
+const CODEX_LEARN_MORE_URL: &str = "https://github.com/SifG22-Team/brasa";
+const CLAUDE_LEARN_MORE_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 pub fn build_managed_secret_value(
     info: &AuthSecretTypeInfo,

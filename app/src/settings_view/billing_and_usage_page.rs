@@ -3360,7 +3360,7 @@ impl BillingAndUsagePageView {
             .filter(|s| !s.trim().is_empty())
             .unwrap_or_else(|| current_user_email.clone());
 
-        // TODO: move sorting once per initial load or sort option change https://github.com/SifG22/brasa
+        // TODO: move sorting once per initial load or sort option change https://github.com/SifG22-Team/brasa
         sort_user_items_in_place(
             &mut user_information,
             &current_user_display_name,
@@ -3474,7 +3474,7 @@ impl BillingAndUsagePageView {
                 vec![
                     FormattedTextFragment::hyperlink(
                         "Contact support",
-                        "https://github.com/SifG22/brasa/issues",
+                        "https://github.com/SifG22-Team/brasa/issues",
                     ),
                     FormattedTextFragment::plain_text(" for more AI usage."),
                 ]

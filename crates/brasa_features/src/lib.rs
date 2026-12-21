@@ -152,7 +152,7 @@ pub enum FeatureFlag {
 
     /// Enables support for ACLs in Session Sharing. Should be disabled if the
     /// corresponding `use_acls` flag in the session sharing server is disabled.
-    /// https://github.com/SifG22/brasa
+    /// https://github.com/SifG22-Team/brasa
     SessionSharingAcls,
 
     /// Enables the full-screen "zen mode" setting, where we hide the tab bar if there's only one

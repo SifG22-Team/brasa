@@ -526,7 +526,7 @@ impl LaunchConfigSaveModal {
                     .ui_builder()
                     .link(
                         "Link to Documentation".to_string(),
-                        Some("https://github.com/SifG22/brasa".to_string()),
+                        Some("https://github.com/SifG22-Team/brasa".to_string()),
                         None,
                         self.mouse_states.documentation_link_state.clone(),
                     )

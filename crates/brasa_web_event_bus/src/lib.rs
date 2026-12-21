@@ -6,7 +6,7 @@ use wasm_bindgen::JsCast;
 
 /// Events emitted from Brasa on Web to the host JavaScript app.
 ///
-/// These must stay in sync with the [`BrasaEvent` TypeScript type](https://github.com/SifG22/brasa).
+/// These must stay in sync with the [`BrasaEvent` TypeScript type](https://github.com/SifG22-Team/brasa).
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum BrasaEvent {

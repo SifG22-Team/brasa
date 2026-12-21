@@ -255,7 +255,7 @@ impl Workflow {
 }
 
 /// Create a brasa-internal Workflow model from a public-facing workflow
-/// https://github.com/SifG22/brasa
+/// https://github.com/SifG22-Team/brasa
 impl From<brasa_workflows::Workflow> for Workflow {
     fn from(workflow: brasa_workflows::Workflow) -> Self {
         Workflow::Command {

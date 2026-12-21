@@ -33,8 +33,8 @@ use crate::view_components::action_button::{ActionButton, SecondaryTheme};
 use crate::workflows::WorkflowType;
 use crate::workflows::workflow::{Argument, ArgumentType, Workflow};
 
-const DOCS_URL: &str = "https://github.com/SifG22/brasa";
-const ENV_DOCS_URL: &str = "https://github.com/SifG22/brasa";
+const DOCS_URL: &str = "https://github.com/SifG22-Team/brasa";
+const ENV_DOCS_URL: &str = "https://github.com/SifG22-Team/brasa";
 const OZ_URL: &str = "https://oz.brasa.invalid";
 
 const CONTENT_MAX_WIDTH: f32 = 720.;

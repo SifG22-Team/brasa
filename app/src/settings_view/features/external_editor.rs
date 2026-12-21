@@ -361,7 +361,7 @@ impl View for ExternalEditorView {
             Some(AdditionalInfo {
                 mouse_state: self.markdown_viewer_mouse_state.clone(),
                 on_click_action: Some(ExternalEditorAction::OpenUrl(
-                    "https://github.com/SifG22/brasa".to_string(),
+                    "https://github.com/SifG22-Team/brasa".to_string(),
                 )),
                 secondary_text: None,
                 tooltip_override_text: None,

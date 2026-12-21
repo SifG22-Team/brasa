@@ -519,7 +519,7 @@ impl AccountWidget {
                             .ui_builder()
                             .link(
                                 "Contact support".into(),
-                                Some("https://github.com/SifG22/brasa/issues".into()),
+                                Some("https://github.com/SifG22-Team/brasa/issues".into()),
                                 None,
                                 self.ui_state_handles.enterprise_contact_us_link.clone(),
                             )
@@ -710,7 +710,7 @@ impl SettingsWidget for SettingsSyncWidget {
         let label_info = AdditionalInfo {
             mouse_state: self.tooltip_state.clone(),
             on_click_action: Some(MainPageAction::OpenUrl(
-                "https://github.com/SifG22/brasa".into(),
+                "https://github.com/SifG22-Team/brasa".into(),
             )),
             secondary_text: None,
             tooltip_override_text: None,

@@ -30,8 +30,8 @@ use crate::util::openable_file_type::{
 #[path = "open_in_brasa_tests.rs"]
 mod tests;
 
-const LEARN_MORE_MARKDOWN_URL: &str = "https://github.com/SifG22/brasa";
-const LEARN_MORE_CODE_URL: &str = "https://github.com/SifG22/brasa";
+const LEARN_MORE_MARKDOWN_URL: &str = "https://github.com/SifG22-Team/brasa";
+const LEARN_MORE_CODE_URL: &str = "https://github.com/SifG22-Team/brasa";
 
 /// A path to a file that can be opened in Brasa, along with its type.
 #[derive(Debug, Clone, PartialEq, Eq)]

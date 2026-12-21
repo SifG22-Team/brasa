@@ -63,19 +63,19 @@ pub fn sections(ctx: &mut ViewContext<ResourceCenterMainView>) -> Vec<Section> {
             ContentItem {
                 title: "Use your custom prompt",
                 description: "Set up Brasa to honor your PS1 setting",
-                url: "https://github.com/SifG22/brasa",
+                url: "https://github.com/SifG22-Team/brasa",
                 button_label: "View documentation",
             },
             ContentItem {
                 title: "Integrate Brasa with your IDE",
                 description: "Configure Brasa to launch from your most used development tools",
-                url: "https://github.com/SifG22/brasa",
+                url: "https://github.com/SifG22-Team/brasa",
                 button_label: "View documentation",
             },
             ContentItem {
                 title: "How Brasa uses Brasa",
                 description: "Learn how Brasa's engineering team uses their favorite features",
-                url: "https://github.com/SifG22/brasa",
+                url: "https://github.com/SifG22-Team/brasa",
                 button_label: "Read article",
             },
         ],
